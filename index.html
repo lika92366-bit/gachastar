@@ -7,29 +7,32 @@
   <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: radial-gradient(circle at top, #2b124c 0%, #120822 100%); color: #fff; min-height: 100vh; padding: 16px 16px 85px; display: flex; flex-direction: column; align-items: center; }
-    .header { text-align: center; margin-bottom: 14px; }
-    .header h1 { font-size: 26px; color: #ffcf56; }
-    .header p { font-size: 14px; color: #c7b8ea; margin-top: 4px; }
-    .screen { width: 100%; max-width: 420px; display: none; flex-direction: column; gap: 14px; }
+    body { background: radial-gradient(circle at top, #2b124c 0%, #120822 100%); color: #fff; min-height: 100vh; padding: 14px 16px 85px; display: flex; flex-direction: column; align-items: center; }
+    .header { text-align: center; margin-bottom: 12px; }
+    .header h1 { font-size: 24px; color: #ffcf56; }
+    .header p { font-size: 13px; color: #c7b8ea; margin-top: 2px; }
+    .screen { width: 100%; max-width: 420px; display: none; flex-direction: column; gap: 12px; }
     .screen.active { display: flex; }
-    .card-box { background: rgba(46, 22, 82, 0.8); border: 2px solid #9d4edd; border-radius: 20px; padding: 26px 16px; text-align: center; }
-    .card-box.rare { border-color: #ff4d94; box-shadow: 0 0 20px rgba(255, 77, 148, 0.4); }
-    .card-box.legendary { border-color: #ffcf56; box-shadow: 0 0 25px rgba(255, 207, 86, 0.5); }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; background: #6c757d; }
-    .badge.rare { background: #ff4d94; }
+    .card-box { background: rgba(46, 22, 82, 0.85); border: 2px solid #9d4edd; border-radius: 22px; padding: 18px 16px; text-align: center; transition: 0.3s; }
+    .card-box.empty { border-color: #6c757d; opacity: 0.9; }
+    .card-box.legendary { border-color: #ffcf56; box-shadow: 0 0 26px rgba(255, 207, 86, 0.5); }
+    .card-box.mythic { border-color: #ff4d94; box-shadow: 0 0 30px rgba(255, 77, 148, 0.65); }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 800; margin-bottom: 10px; background: #6c757d; }
     .badge.legendary { background: #ff9e00; color: #120822; }
-    .card-name { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-    .card-desc { font-size: 14px; color: #d8c8f8; }
+    .badge.mythic { background: linear-gradient(90deg, #ff4d94, #9d4edd); }
+    .char-img { width: 165px; height: 165px; border-radius: 18px; object-fit: cover; margin: 0 auto 10px; display: block; border: 2px solid rgba(255,255,255,0.2); background: #1d0c36; }
+    .card-name { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .card-desc { font-size: 13px; color: #d8c8f8; }
     .btn-main { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ff5e8e, #8338ec); cursor: pointer; }
-    .stats-bar { background: rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px; text-align: center; font-size: 14px; }
+    .btn-main:active { transform: scale(0.97); }
+    .stats-bar { background: rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 11px; text-align: center; font-size: 13px; }
     .aquarium { position: relative; width: 100%; height: 260px; background: linear-gradient(180deg, #0d3b66 0%, #071e3d 100%); border: 2px solid #00b4d8; border-radius: 20px; overflow: hidden; }
     .fish { position: absolute; font-size: 38px; transition: all 0.6s ease; user-select: none; }
     .food { position: absolute; font-size: 20px; pointer-events: none; }
-    .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.1); }
-    .panel h2 { font-size: 17px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
-    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
-    .top-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); margin-bottom: 6px; font-size: 14px; }
+    .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .panel h2 { font-size: 16px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
+    .top-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); margin-bottom: 6px; font-size: 13px; }
     .top-item.me { background: rgba(255, 77, 148, 0.25); border: 1px solid #ff4d94; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; background: #170a2b; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
     .nav-btn { background: none; border: none; color: #9d8ec7; display: flex; flex-direction: column; align-items: center; font-size: 13px; font-weight: 600; gap: 3px; cursor: pointer; width: 33.3%; }
@@ -40,18 +43,17 @@
 <body>
   <div class="header">
     <h1>✨ GachaStar ✨</h1>
-    <p id="greeting">Привет, игрок!</p>
+    <p id="greeting">Привет, влд!</p>
   </div>
 
   <div id="tab-profile" class="screen">
     <div class="panel">
       <h2>👤 ТВОЙ ПРОФИЛЬ</h2>
-      <div class="row"><span>Имя:</span><strong id="p-name">—</strong></div>
-      <div class="row"><span>Username:</span><strong id="p-user">—</strong></div>
+      <div class="row"><span>Имя:</span><div><strong id="p-name">влд</strong> <button onclick="changeName()" style="background:#8338ec;border:none;color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;margin-left:6px;">✏️</button></div></div>
       <div class="row"><span>Telegram ID:</span><strong id="p-id">—</strong></div>
-      <div class="row"><span>Карточек:</span><strong id="p-cards">0</strong></div>
+      <div class="row"><span>Персонажей:</span><strong id="p-cards">0</strong></div>
       <div class="row"><span>Покормлено рыбок:</span><strong id="p-fish">0</strong></div>
-      <div class="row"><span>Очки:</span><strong id="p-score" style="color:#ffcf56;">0 ⭐</strong></div>
+      <div class="row"><span>Звёзды (очки):</span><strong id="p-score" style="color:#ffcf56;">0 ⭐</strong></div>
     </div>
     <div class="panel">
       <h2>🏆 ТОП УЧАСТНИКОВ</h2>
@@ -61,12 +63,13 @@
 
   <div id="tab-gacha" class="screen active">
     <div id="card-box" class="card-box">
-      <div id="card-badge" class="badge">⚪ ОБЫЧНАЯ</div>
+      <div id="card-badge" class="badge">🎰 КАПСУЛА УДАЧИ</div>
+      <img id="card-img" class="char-img" src="https://dicebear.com" alt="Персонаж" />
       <div id="card-name" class="card-name">Нажми кнопку</div>
-      <div id="card-desc" class="card-desc">Выбей редкого персонажа!</div>
+      <div id="card-desc" class="card-desc">Испытай удачу и выбей персонажа!</div>
     </div>
-    <button class="btn-main" onclick="rollGacha()">🍀 Испытать удачу</button>
-    <div class="stats-bar" id="stats-bar">⚪ Обычных: 0 | 🌟 Редких: 0 | ⭐ Очки: 0</div>
+    <button class="btn-main" onclick="rollGacha()">🎰 Испытать удачу</button>
+    <div class="stats-bar" id="stats-bar">1★: 0 | 5★ Лег: 0 | 6★ Миф: 0 | ⭐ 0</div>
   </div>
 
   <div id="tab-fish" class="screen">
@@ -90,53 +93,79 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const u = tg?.initDataUnsafe?.user;
-    const me = { id: u?.id ? String(u.id) : '000000', name: u?.first_name || 'Ты (Игрок)', user: u?.username ? '@' + u.username : 'без ника' };
-    document.getElementById('greeting').textContent = `Привет, ${me.name}!`;
+    let st = JSON.parse(localStorage.getItem('gs_v4')) || {
+      name: u?.first_name || 'влд',
+      id: u?.id ? String(u.id) : '74829104',
+      c1: 0, c5: 0, c6: 0, f: 0, s: 0
+    };
 
-    let st = JSON.parse(localStorage.getItem('gs_v2')) || { c: 0, r: 0, f: 0, s: 0 };
-    const cards = [
-      { t: 'common', l: '⚪ ОБЫЧНАЯ', n: 'Звёздная пыль', d: 'Осколок галактики', p: 10 },
-      { t: 'common', l: '⚪ ОБЫЧНАЯ', n: 'Комета', d: 'Ледяная странница', p: 10 },
-      { t: 'rare', l: '🌟 РЕДКАЯ', n: 'Луна', d: 'Лунная ведьма', p: 50 },
-      { t: 'legendary', l: '👑 ЛЕГЕНДАРНАЯ', n: 'Селестия', d: 'Богиня созвездий', p: 150 }
+    const pool = [
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Кики', d: 'Тебе выпал: Кики (1★ обычный!)', p: 15, img: 'kiki.jpg', fb: 'https://dicebear.com' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Эндрю', d: 'Тебе выпал: Эндрю (1★ обычный!)', p: 15, img: 'andrew.jpg', fb: 'https://dicebear.com' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Юи', d: 'Тебе выпал: Юи (1★ обычный!)', p: 15, img: 'yui.jpg', fb: 'https://dicebear.com' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Микаэль', d: 'Тебе выпал: Микаэль (1★ обычный!)', p: 15, img: 'michael.jpg', fb: 'https://dicebear.com' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Ноа', d: 'Тебе выпал: Ноа (1★ обычный!)', p: 15, img: 'noah.jpg', fb: 'https://dicebear.com' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Тянь и Деон', d: 'Тебе выпал: Тянь и Деон (1★ обычный!)', p: 20, img: 'tian.jpg', fb: 'https://dicebear.com' },
+      { t: 'legendary', l: '5★ ЛЕГЕНДАРНЫЙ', n: 'Луни', d: '🌟 Тебе выпал: Луни (5★ Легендарный!)', p: 150, img: 'luni.jpg', fb: 'https://dicebear.com' },
+      { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, img: 'astra.jpg', fb: 'https://dicebear.com' }
     ];
 
+    function changeName() {
+      const n = prompt('Введи своё имя:', st.name);
+      if (n && n.trim()) { st.name = n.trim(); save(); }
+    }
+
     function save() {
-      localStorage.setItem('gs_v2', JSON.stringify(st));
-      document.getElementById('stats-bar').textContent = `⚪ Обычных: ${st.c} | 🌟 Редких: ${st.r} | ⭐ Очки: ${st.s}`;
-      document.getElementById('p-name').textContent = me.name;
-      document.getElementById('p-user').textContent = me.user;
-      document.getElementById('p-id').textContent = me.id;
-      document.getElementById('p-cards').textContent = st.c + st.r;
+      localStorage.setItem('gs_v4', JSON.stringify(st));
+      document.getElementById('greeting').textContent = `Привет, ${st.name}!`;
+      document.getElementById('p-name').textContent = st.name;
+      document.getElementById('p-id').textContent = st.id;
+      document.getElementById('p-cards').textContent = st.c1 + st.c5 + st.c6;
       document.getElementById('p-fish').textContent = st.f;
       document.getElementById('p-score').textContent = st.s + ' ⭐';
-      const top = [{ n: me.name, id: me.id, s: st.s, me: true }, { n: '@astra_queen', id: '518294012', s: 350 }, { n: '@kail_pro', id: '849201443', s: 210 }].sort((a, b) => b.s - a.s);
+      document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 5★ Лег: ${st.c5} | 6★ Миф: ${st.c6} | ⭐ ${st.s}`;
+      const top = [{ n: st.name, id: st.id, s: st.s, me: true }, { n: '@astra_queen', id: '518294012', s: 450 }, { n: '@kail_pro', id: '849201443', s: 250 }].sort((a, b) => b.s - a.s);
       document.getElementById('top-list').innerHTML = top.map((x, i) => `<div class="top-item ${x.me ? 'me' : ''}"><span>${i + 1}. ${x.n} (ID: ${x.id})</span><strong>${x.s} ⭐</strong></div>`).join('');
     }
 
     function rollGacha() {
       const rnd = Math.random();
-      const card = rnd < 0.1 ? cards[3] : rnd < 0.4 ? cards[2] : cards[Math.floor(Math.random() * 2)];
-      if (card.t === 'common') st.c++; else st.r++;
-      st.s += card.p;
-      document.getElementById('card-box').className = 'card-box ' + card.t;
-      document.getElementById('card-badge').className = 'badge ' + card.t;
-      document.getElementById('card-badge').textContent = card.l;
-      document.getElementById('card-name').textContent = card.n;
-      document.getElementById('card-desc').textContent = `${card.d} (+${card.p} ⭐)`;
+      const box = document.getElementById('card-box');
+      const badge = document.getElementById('card-badge');
+      const img = document.getElementById('card-img');
+
+      if (rnd < 0.22) {
+        box.className = 'card-box empty';
+        badge.className = 'badge';
+        badge.textContent = '💨 ПУСТО';
+        img.src = 'https://dicebear.com';
+        document.getElementById('card-name').textContent = 'Пустая капсула';
+        document.getElementById('card-desc').textContent = 'Упс! Капсула оказалась пустой, попробуй ещё раз!';
+        return;
+      }
+
+      let ch;
+      if (rnd < 0.29) { ch = pool[7]; st.c6++; }
+      else if (rnd < 0.42) { ch = pool[6]; st.c5++; }
+      else { ch = pool[Math.floor(Math.random() * 6)]; st.c1++; }
+
+      st.s += ch.p;
+      box.className = 'card-box ' + ch.t;
+      badge.className = 'badge ' + ch.t;
+      badge.textContent = ch.l;
+      img.onerror = () => { img.src = ch.fb; };
+      img.src = ch.img;
+      document.getElementById('card-name').textContent = ch.n;
+      document.getElementById('card-desc').textContent = `${ch.d} (+${ch.p} ⭐)`;
       save();
     }
 
     function feedFish(e) {
       const aq = document.getElementById('aquarium');
       const rect = aq.getBoundingClientRect();
-      const x = e.clientX - rect.left - 10;
-      const y = e.clientY - rect.top - 10;
+      const x = e.clientX - rect.left - 10, y = e.clientY - rect.top - 10;
       const food = document.createElement('div');
-      food.className = 'food';
-      food.textContent = '🍤';
-      food.style.left = x + 'px';
-      food.style.top = y + 'px';
+      food.className = 'food'; food.textContent = '🍤'; food.style.left = x + 'px'; food.style.top = y + 'px';
       aq.appendChild(food);
       const f = document.getElementById('fish' + (Math.floor(Math.random() * 3) + 1));
       f.style.left = Math.max(5, Math.min(82, (x / rect.width) * 100)) + '%';
