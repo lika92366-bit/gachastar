@@ -28,16 +28,20 @@
     .btn-main { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ff5e8e, #8338ec); cursor: pointer; }
     .btn-main:active { transform: scale(0.97); }
     .stats-bar { background: rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 11px; text-align: center; font-size: 13px; }
-    .aquarium { position: relative; width: 100%; height: 350px; background: linear-gradient(180deg, #10497e 0%, #061a36 100%); border: 2px solid #00b4d8; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 25px rgba(0, 180, 216, 0.3); }
+    .aquarium { position: relative; width: 100%; height: 350px; background: linear-gradient(180deg, #10497e 0%, #061a36 100%); border: 2px solid #00b4d8; border-radius: 20px; overflow: hidden; }
     .char-fish { position: absolute; display: flex; flex-direction: column; align-items: center; transition: left 0.8s ease, top 0.8s ease; user-select: none; pointer-events: none; }
     .char-fish-tag { font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.65); padding: 1px 6px; border-radius: 8px; margin-bottom: 2px; white-space: nowrap; }
-    .char-fish-body { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.45); position: relative; background: #2b124c; }
+    .char-fish-body { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; position: relative; background: #2b124c; }
     .char-fish-body img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
     .char-fish-tail { position: absolute; right: -12px; bottom: 8px; font-size: 16px; }
     .food { position: absolute; font-size: 20px; pointer-events: none; }
     .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1); }
     .panel h2 { font-size: 16px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
     .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
+    .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; background: rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
+    .buy-btn { background: linear-gradient(90deg, #00b4d8, #0077b6); border: none; color: #fff; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .buy-btn.owned { background: #2b9348; }
+    .gifts-shelf { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 6px; min-height: 36px; font-size: 26px; }
     .top-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); margin-bottom: 6px; font-size: 13px; }
     .top-item.me { background: rgba(255, 77, 148, 0.25); border: 1px solid #ff4d94; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; background: #170a2b; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
@@ -56,11 +60,23 @@
     <div class="panel">
       <h2>👤 ТВОЙ ПРОФИЛЬ</h2>
       <div class="row"><span>Имя:</span><div><strong id="p-name">влд</strong> <button onclick="changeName()" style="background:#8338ec;border:none;color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;margin-left:6px;">✏️</button></div></div>
-      <div class="row"><span>Telegram ID:</span><strong id="p-id">—</strong></div>
+      <div class="row"><span>Номер +888:</span><strong id="p-num" style="color:#48cae4;">Не куплен</strong></div>
       <div class="row"><span>Персонажей:</span><strong id="p-cards">0</strong></div>
-      <div class="row"><span>Покормлено рыбок:</span><strong id="p-fish">0</strong></div>
-      <div class="row"><span>Звёзды (очки):</span><strong id="p-score" style="color:#ffcf56;">0 ⭐</strong></div>
+      <div class="row"><span>Баланс звёзд:</span><strong id="p-score" style="color:#ffcf56;">0 ⭐</strong></div>
+      <div style="margin-top:8px;font-size:12px;color:#c7b8ea;text-align:center;">🎁 Витрина твоих подарков:</div>
+      <div class="gifts-shelf" id="gifts-shelf">Пока пусто</div>
     </div>
+
+    <div class="panel">
+      <h2>📱 Номера +888 (Fragment)</h2>
+      <div id="shop-nums"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎁 Звёздные подарки Telegram</h2>
+      <div id="shop-gifts"></div>
+    </div>
+
     <div class="panel">
       <h2>🏆 ТОП УЧАСТНИКОВ</h2>
       <div id="top-list"></div>
@@ -95,10 +111,11 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const u = tg?.initDataUnsafe?.user;
-    let st = JSON.parse(localStorage.getItem('gs_v6')) || {
+    let st = JSON.parse(localStorage.getItem('gs_v7')) || {
       name: u?.first_name || 'влд',
       id: u?.id ? String(u.id) : '74829104',
-      c1: 0, c3: 0, c5: 0, c6: 0, f: 0, s: 0
+      c1: 0, c3: 0, c5: 0, c6: 0, f: 0, s: 0,
+      num: 'Не куплен', ownedNums: [], gifts: []
     };
 
     const pool = [
@@ -112,15 +129,37 @@
       { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, img: 'Астра.jpg' }
     ];
 
+    const numsShop = [
+      { num: '+888 4921 038', price: 100 },
+      { num: '+888 7777 001', price: 300 },
+      { num: '+888 8888 888', price: 700 }
+    ];
+
+    const giftsShop = [
+      { emo: '🧸', name: 'Плюшевый мишка', price: 50 },
+      { emo: '🌹', name: 'Букет роз', price: 100 },
+      { emo: '🚀', name: 'Космо-ракета', price: 250 },
+      { emo: '💎', name: 'Алмазное сердце', price: 500 },
+      { emo: '👑', name: 'Корона GachaStar', price: 1000 }
+    ];
+
+    function buyNum(num, price) {
+      if (st.ownedNums.includes(num)) { st.num = num; save(); return; }
+      if (st.s < price) return alert('Не хватает звёзд ⭐!');
+      st.s -= price; st.ownedNums.push(num); st.num = num; save();
+    }
+
+    function buyGift(emo, price) {
+      if (st.s < price) return alert('Не хватает звёзд ⭐!');
+      st.s -= price; st.gifts.push(emo); save();
+    }
+
     function initAquarium() {
       const aq = document.getElementById('aquarium');
       aq.innerHTML = pool.map((ch, i) => `
         <div class="char-fish" id="cfish-${i}" style="left:${8 + (i % 4) * 22}%; top:${14 + Math.floor(i / 4) * 46}%;">
           <div class="char-fish-tag">${ch.n}</div>
-          <div class="char-fish-body">
-            <img src="${encodeURI(ch.img)}" alt="${ch.n}" />
-            <span class="char-fish-tail">🐟</span>
-          </div>
+          <div class="char-fish-body"><img src="${encodeURI(ch.img)}" alt="${ch.n}" /><span class="char-fish-tail">🐟</span></div>
         </div>
       `).join('');
     }
@@ -128,10 +167,7 @@
     setInterval(() => {
       pool.forEach((_, i) => {
         const el = document.getElementById('cfish-' + i);
-        if (el) {
-          el.style.left = (6 + Math.random() * 74) + '%';
-          el.style.top = (8 + Math.random() * 74) + '%';
-        }
+        if (el) { el.style.left = (6 + Math.random() * 74) + '%'; el.style.top = (8 + Math.random() * 74) + '%'; }
       });
     }, 2600);
 
@@ -141,66 +177,59 @@
     }
 
     function save() {
-      localStorage.setItem('gs_v6', JSON.stringify(st));
+      localStorage.setItem('gs_v7', JSON.stringify(st));
       document.getElementById('greeting').textContent = `Привет, ${st.name}!`;
       document.getElementById('p-name').textContent = st.name;
-      document.getElementById('p-id').textContent = st.id;
+      document.getElementById('p-num').textContent = st.num;
       document.getElementById('p-cards').textContent = st.c1 + st.c3 + st.c5 + st.c6;
-      document.getElementById('p-fish').textContent = st.f;
       document.getElementById('p-score').textContent = st.s + ' ⭐';
+      document.getElementById('gifts-shelf').textContent = st.gifts.length ? st.gifts.join(' ') : 'Пока пусто';
       document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 3★: ${st.c3} | 5★: ${st.c5} | 6★: ${st.c6} | ⭐ ${st.s}`;
-      const top = [{ n: st.name, id: st.id, s: st.s, me: true }, { n: '@astra_queen', id: '518294012', s: 450 }, { n: '@kail_pro', id: '849201443', s: 250 }].sort((a, b) => b.s - a.s);
-      document.getElementById('top-list').innerHTML = top.map((x, i) => `<div class="top-item ${x.me ? 'me' : ''}"><span>${i + 1}. ${x.n} (ID: ${x.id})</span><strong>${x.s} ⭐</strong></div>`).join('');
+
+      document.getElementById('shop-nums').innerHTML = numsShop.map(x => {
+        const has = st.ownedNums.includes(x.num);
+        return `<div class="shop-item"><strong>${x.num}</strong><button class="buy-btn ${has ? 'owned' : ''}" onclick="buyNum('${x.num}',${x.price})">${has ? (st.num === x.num ? 'Активен' : 'Надеть') : x.price + ' ⭐'}</button></div>`;
+      }).join('');
+
+      document.getElementById('shop-gifts').innerHTML = giftsShop.map(x => `
+        <div class="shop-item"><span>${x.emo} ${x.name}</span><button class="buy-btn" onclick="buyGift('${x.emo}',${x.price})">${x.price} ⭐</button></div>
+      `).join('');
+
+      const top = [{ n: st.name, num: st.num !== 'Не куплен' ? st.num : 'ID: ' + st.id, s: st.s, me: true }, { n: '@astra_queen', num: '+888 0000 777', s: 450 }, { n: '@kail_pro', num: 'ID: 849201443', s: 250 }].sort((a, b) => b.s - a.s);
+      document.getElementById('top-list').innerHTML = top.map((x, i) => `<div class="top-item ${x.me ? 'me' : ''}"><span>${i + 1}. ${x.n} (${x.num})</span><strong>${x.s} ⭐</strong></div>`).join('');
     }
 
     function rollGacha() {
       const rnd = Math.random();
-      const box = document.getElementById('card-box');
-      const badge = document.getElementById('card-badge');
-      const img = document.getElementById('card-img');
-
+      const box = document.getElementById('card-box'), badge = document.getElementById('card-badge'), img = document.getElementById('card-img');
       if (rnd < 0.18) {
-        box.className = 'card-box empty';
-        badge.className = 'badge';
-        badge.textContent = '💨 ПУСТО';
-        img.style.display = 'none';
+        box.className = 'card-box empty'; badge.className = 'badge'; badge.textContent = '💨 ПУСТО'; img.style.display = 'none';
         document.getElementById('card-name').textContent = 'Пустая капсула';
         document.getElementById('card-desc').textContent = 'Упс! Капсула оказалась пустой, попробуй ещё раз!';
         return;
       }
-
       let ch;
       if (rnd < 0.25) { ch = pool[7]; st.c6++; }
       else if (rnd < 0.38) { ch = pool[6]; st.c5++; }
       else if (rnd < 0.62) { ch = pool[4 + Math.floor(Math.random() * 2)]; st.c3++; }
       else { ch = pool[Math.floor(Math.random() * 4)]; st.c1++; }
-
       st.s += ch.p;
-      box.className = 'card-box ' + ch.t;
-      badge.className = 'badge ' + ch.t;
-      badge.textContent = ch.l;
-      img.style.display = 'block';
-      img.src = encodeURI(ch.img);
+      box.className = 'card-box ' + ch.t; badge.className = 'badge ' + ch.t; badge.textContent = ch.l;
+      img.style.display = 'block'; img.src = encodeURI(ch.img);
       document.getElementById('card-name').textContent = ch.n;
       document.getElementById('card-desc').textContent = `${ch.d} (+${ch.p} ⭐)`;
       save();
     }
 
     function feedFish(e) {
-      const aq = document.getElementById('aquarium');
-      const rect = aq.getBoundingClientRect();
+      const aq = document.getElementById('aquarium'), rect = aq.getBoundingClientRect();
       const x = e.clientX - rect.left - 10, y = e.clientY - rect.top - 10;
       const food = document.createElement('div');
       food.className = 'food'; food.textContent = '🍤'; food.style.left = x + 'px'; food.style.top = y + 'px';
       aq.appendChild(food);
-      const r1 = Math.floor(Math.random() * pool.length);
-      const r2 = (r1 + 1) % pool.length;
-      [r1, r2].forEach(idx => {
+      [Math.floor(Math.random() * pool.length), Math.floor(Math.random() * pool.length)].forEach(idx => {
         const f = document.getElementById('cfish-' + idx);
-        if (f) {
-          f.style.left = Math.max(5, Math.min(78, (x / rect.width) * 100)) + '%';
-          f.style.top = Math.max(8, Math.min(78, (y / rect.height) * 100)) + '%';
-        }
+        if (f) { f.style.left = Math.max(5, Math.min(78, (x / rect.width) * 100)) + '%'; f.style.top = Math.max(8, Math.min(78, (y / rect.height) * 100)) + '%'; }
       });
       setTimeout(() => { food.remove(); st.f++; st.s += 10; save(); }, 700);
     }
@@ -211,8 +240,7 @@
       document.getElementById('tab-' + t).classList.add('active');
       btn.classList.add('active');
     }
-    initAquarium();
-    save();
+    initAquarium(); save();
   </script>
 </body>
 </html>
