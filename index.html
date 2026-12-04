@@ -15,24 +15,26 @@
     .screen.active { display: flex; }
     .card-box { background: rgba(46, 22, 82, 0.85); border: 2px solid #9d4edd; border-radius: 22px; padding: 18px 16px; text-align: center; transition: 0.3s; }
     .card-box.empty { border-color: #6c757d; opacity: 0.9; }
-    .card-box.legendary { border-color: #ffcf56; box-shadow: 0 0 26px rgba(255, 207, 86, 0.5); }
+    .card-box.rare { border-color: #3a86ff; box-shadow: 0 0 22px rgba(58, 134, 255, 0.45); }
+    .card-box.legendary { border-color: #ffcf56; box-shadow: 0 0 26px rgba(255, 207, 86, 0.55); }
     .card-box.mythic { border-color: #ff4d94; box-shadow: 0 0 30px rgba(255, 77, 148, 0.65); }
     .badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 800; margin-bottom: 10px; background: #6c757d; }
+    .badge.rare { background: #3a86ff; }
     .badge.legendary { background: #ff9e00; color: #120822; }
     .badge.mythic { background: linear-gradient(90deg, #ff4d94, #9d4edd); }
-    .char-img { width: 165px; height: 165px; border-radius: 18px; object-fit: cover; margin: 0 auto 10px; display: block; border: 2px solid rgba(255,255,255,0.2); background: #1d0c36; }
+    .char-img { width: 175px; height: 175px; border-radius: 18px; object-fit: cover; margin: 0 auto 10px; display: block; border: 2px solid rgba(255,255,255,0.25); background: #1d0c36; }
     .card-name { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
     .card-desc { font-size: 13px; color: #d8c8f8; }
     .btn-main { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #ff5e8e, #8338ec); cursor: pointer; }
     .btn-main:active { transform: scale(0.97); }
     .stats-bar { background: rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 11px; text-align: center; font-size: 13px; }
-    .aquarium { position: relative; width: 100%; height: 340px; background: linear-gradient(180deg, #10497e 0%, #061a36 100%); border: 2px solid #00b4d8; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 25px rgba(0, 180, 216, 0.3); }
+    .aquarium { position: relative; width: 100%; height: 350px; background: linear-gradient(180deg, #10497e 0%, #061a36 100%); border: 2px solid #00b4d8; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 25px rgba(0, 180, 216, 0.3); }
     .char-fish { position: absolute; display: flex; flex-direction: column; align-items: center; transition: left 0.8s ease, top 0.8s ease; user-select: none; pointer-events: none; }
-    .char-fish-tag { font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.55); padding: 1px 6px; border-radius: 8px; margin-bottom: 2px; white-space: nowrap; }
-    .char-fish-body { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.4); position: relative; }
-    .char-fish-tail { position: absolute; right: -10px; font-size: 16px; }
-    .food { position: absolute; font-size: 20px; pointer-events: none; animation: pop 0.3s ease; }
-    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    .char-fish-tag { font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.65); padding: 1px 6px; border-radius: 8px; margin-bottom: 2px; white-space: nowrap; }
+    .char-fish-body { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.45); position: relative; background: #2b124c; }
+    .char-fish-body img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .char-fish-tail { position: absolute; right: -12px; bottom: 8px; font-size: 16px; }
+    .food { position: absolute; font-size: 20px; pointer-events: none; }
     .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1); }
     .panel h2 { font-size: 16px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
     .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
@@ -68,18 +70,18 @@
   <div id="tab-gacha" class="screen active">
     <div id="card-box" class="card-box">
       <div id="card-badge" class="badge">🎰 КАПСУЛА УДАЧИ</div>
-      <img id="card-img" class="char-img" src="" alt="Персонаж" />
+      <img id="card-img" class="char-img" src="Астра.jpg" alt="Персонаж" />
       <div id="card-name" class="card-name">Нажми кнопку</div>
       <div id="card-desc" class="card-desc">Испытай удачу и выбей персонажа!</div>
     </div>
     <button class="btn-main" onclick="rollGacha()">🎰 Испытать удачу</button>
-    <div class="stats-bar" id="stats-bar">1★: 0 | 5★ Лег: 0 | 6★ Миф: 0 | ⭐ 0</div>
+    <div class="stats-bar" id="stats-bar">1★: 0 | 3★: 0 | 5★: 0 | 6★: 0 | ⭐ 0</div>
   </div>
 
   <div id="tab-fish" class="screen">
     <div class="panel">
-      <h2>🐠 Аквариум героев (8 рыбок)</h2>
-      <p style="text-align:center; font-size:12px; color:#c7b8ea; margin-bottom:8px;">Тапай по воде, чтобы покормить чиби-рыбок (+10 ⭐)</p>
+      <h2>🐠 Аквариум героев</h2>
+      <p style="text-align:center; font-size:12px; color:#c7b8ea; margin-bottom:8px;">Тапай по воде, чтобы покормить рыбок-героев (+10 ⭐)</p>
       <div class="aquarium" id="aquarium" onclick="feedFish(event)"></div>
     </div>
   </div>
@@ -93,30 +95,31 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const u = tg?.initDataUnsafe?.user;
-    let st = JSON.parse(localStorage.getItem('gs_v5')) || {
+    let st = JSON.parse(localStorage.getItem('gs_v6')) || {
       name: u?.first_name || 'влд',
       id: u?.id ? String(u.id) : '74829104',
-      c1: 0, c5: 0, c6: 0, f: 0, s: 0
+      c1: 0, c3: 0, c5: 0, c6: 0, f: 0, s: 0
     };
 
     const pool = [
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Кики', d: 'Тебе выпал: Кики (1★ обычный!)', p: 15, img: 'kiki.jpg', col: '#7ae582', emo: '🌿' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Эндрю', d: 'Тебе выпал: Эндрю (1★ обычный!)', p: 15, img: 'andrew.jpg', col: '#f4d58d', emo: '📱' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Юи', d: 'Тебе выпал: Юи (1★ обычный!)', p: 15, img: 'yui.jpg', col: '#ffccd5', emo: '🏖️' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Микаэль', d: 'Тебе выпал: Микаэль (1★ обычный!)', p: 15, img: 'michael.jpg', col: '#a2d2ff', emo: '🐕' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Ноа', d: 'Тебе выпал: Ноа (1★ обычный!)', p: 15, img: 'noah.jpg', col: '#dee2e6', emo: '👓' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Тянь и Деон', d: 'Тебе выпал: Тянь и Деон (1★ обычный!)', p: 20, img: 'tian.jpg', col: '#cdb4db', emo: '💞' },
-      { t: 'legendary', l: '5★ ЛЕГЕНДАРНЫЙ', n: 'Луни', d: '🌟 Тебе выпал: Луни (5★ Легендарный!)', p: 150, img: 'luni.jpg', col: '#3a86ff', emo: '🧢' },
-      { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, img: 'astra.jpg', col: '#ff4d94', emo: '🦋' }
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Кики', d: 'Тебе выпал: Кики (1★ обычный!)', p: 15, img: 'Кики.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Микаэль', d: 'Тебе выпал: Микаэль (1★ обычный!)', p: 15, img: 'Микаэль.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Ноа', d: 'Тебе выпал: Ноа (1★ обычный!)', p: 15, img: 'Ноа.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Тянь и Деон', d: 'Тебе выпал: Тянь и Деон (1★ обычный!)', p: 20, img: 'Тянь и Деон.jpg' },
+      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Кэйл', d: '✨ Тебе выпал: Кэйл (3★ Редкий!)', p: 60, img: 'Кэйл.jpg' },
+      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Никс', d: '✨ Тебе выпал: Никс (3★ Редкий!)', p: 60, img: 'Никс.jpg' },
+      { t: 'legendary', l: '5★ ЛЕГЕНДАРНЫЙ', n: 'Луни', d: '🌟 Тебе выпал: Луни (5★ Легендарный!)', p: 150, img: 'Луни' },
+      { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, img: 'Астра.jpg' }
     ];
 
     function initAquarium() {
       const aq = document.getElementById('aquarium');
       aq.innerHTML = pool.map((ch, i) => `
-        <div class="char-fish" id="cfish-${i}" style="left:${10 + (i % 4) * 21}%; top:${15 + Math.floor(i / 4) * 45}%;">
+        <div class="char-fish" id="cfish-${i}" style="left:${8 + (i % 4) * 22}%; top:${14 + Math.floor(i / 4) * 46}%;">
           <div class="char-fish-tag">${ch.n}</div>
-          <div class="char-fish-body" style="background:${ch.col};">
-            ${ch.emo}<span class="char-fish-tail">🐟</span>
+          <div class="char-fish-body">
+            <img src="${encodeURI(ch.img)}" alt="${ch.n}" />
+            <span class="char-fish-tail">🐟</span>
           </div>
         </div>
       `).join('');
@@ -126,8 +129,8 @@
       pool.forEach((_, i) => {
         const el = document.getElementById('cfish-' + i);
         if (el) {
-          el.style.left = (8 + Math.random() * 72) + '%';
-          el.style.top = (10 + Math.random() * 72) + '%';
+          el.style.left = (6 + Math.random() * 74) + '%';
+          el.style.top = (8 + Math.random() * 74) + '%';
         }
       });
     }, 2600);
@@ -138,14 +141,14 @@
     }
 
     function save() {
-      localStorage.setItem('gs_v5', JSON.stringify(st));
+      localStorage.setItem('gs_v6', JSON.stringify(st));
       document.getElementById('greeting').textContent = `Привет, ${st.name}!`;
       document.getElementById('p-name').textContent = st.name;
       document.getElementById('p-id').textContent = st.id;
-      document.getElementById('p-cards').textContent = st.c1 + st.c5 + st.c6;
+      document.getElementById('p-cards').textContent = st.c1 + st.c3 + st.c5 + st.c6;
       document.getElementById('p-fish').textContent = st.f;
       document.getElementById('p-score').textContent = st.s + ' ⭐';
-      document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 5★ Лег: ${st.c5} | 6★ Миф: ${st.c6} | ⭐ ${st.s}`;
+      document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 3★: ${st.c3} | 5★: ${st.c5} | 6★: ${st.c6} | ⭐ ${st.s}`;
       const top = [{ n: st.name, id: st.id, s: st.s, me: true }, { n: '@astra_queen', id: '518294012', s: 450 }, { n: '@kail_pro', id: '849201443', s: 250 }].sort((a, b) => b.s - a.s);
       document.getElementById('top-list').innerHTML = top.map((x, i) => `<div class="top-item ${x.me ? 'me' : ''}"><span>${i + 1}. ${x.n} (ID: ${x.id})</span><strong>${x.s} ⭐</strong></div>`).join('');
     }
@@ -156,7 +159,7 @@
       const badge = document.getElementById('card-badge');
       const img = document.getElementById('card-img');
 
-      if (rnd < 0.22) {
+      if (rnd < 0.18) {
         box.className = 'card-box empty';
         badge.className = 'badge';
         badge.textContent = '💨 ПУСТО';
@@ -167,16 +170,17 @@
       }
 
       let ch;
-      if (rnd < 0.29) { ch = pool[7]; st.c6++; }
-      else if (rnd < 0.42) { ch = pool[6]; st.c5++; }
-      else { ch = pool[Math.floor(Math.random() * 6)]; st.c1++; }
+      if (rnd < 0.25) { ch = pool[7]; st.c6++; }
+      else if (rnd < 0.38) { ch = pool[6]; st.c5++; }
+      else if (rnd < 0.62) { ch = pool[4 + Math.floor(Math.random() * 2)]; st.c3++; }
+      else { ch = pool[Math.floor(Math.random() * 4)]; st.c1++; }
 
       st.s += ch.p;
       box.className = 'card-box ' + ch.t;
       badge.className = 'badge ' + ch.t;
       badge.textContent = ch.l;
       img.style.display = 'block';
-      img.src = ch.img;
+      img.src = encodeURI(ch.img);
       document.getElementById('card-name').textContent = ch.n;
       document.getElementById('card-desc').textContent = `${ch.d} (+${ch.p} ⭐)`;
       save();
