@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GachaStar</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #1a0b2e, #3b185f);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    h1 { color: #ff85c0; margin-bottom: 5px; }
+    .sub { color: #d8b4fe; font-size: 14px; margin-bottom: 20px; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #ff85c0;
+      border-radius: 20px;
+      padding: 25px 15px;
+      margin: 20px auto;
+      max-width: 320px;
+      box-shadow: 0 8px 25px rgba(255, 133, 192, 0.25);
+    }
+    .rarity {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      background: #ff4d94;
+    }
+    .char-name { font-size: 24px; font-weight: bold; margin: 10px 0; }
+    .btn {
+      background: linear-gradient(90deg, #ff4d94, #a855f7);
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 15px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 10px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .stats {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #e9d5ff;
+      background: rgba(0,0,0,0.25);
+      padding: 12px;
+      border-radius: 12px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ GachaStar ✨</h1>
+  <div class="sub" id="user-greeting">Привет, игрок!</div>
+
+  <div class="card-box">
+    <div class="rarity" id="card-rarity">ГОТОВО К КРУТКЕ</div>
+    <div class="char-name" id="card-name">🎰 Нажми кнопку ниже</div>
+    <div id="card-desc">Выбей редкого персонажа!</div>
+  </div>
+
+  <button class="btn" onclick="spinGacha()">🍀 Испытать удачу</button>
+
+  <div class="stats">
+    ⚪️ Обычных карт: <b id="common-count">0</b> &nbsp;|&nbsp; 🌟 Редких: <b id="rare-count">0</b>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      document.getElementById('user-greeting').innerText = 'Игрок: ' + tg.initDataUnsafe.user.first_name;
+    }
+
+    const cards = [
+      { name: 'Астра', rarity: '🌟 РЕДКАЯ', desc: 'Звёздная хранительница', isRare: true },
+      { name: 'Никс', rarity: '🌟 РЕДКАЯ', desc: 'Тень ночного города', isRare: true },
+      { name: 'Кэйл', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Искатель приключений', isRare: false },
+      { name: 'Кики', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Весёлый механик', isRare: false },
+      { name: 'Луна', rarity: '🌟 РЕДКАЯ', desc: 'Лунная ведьма', isRare: true },
+      { name: 'Рей', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Странник ветров', isRare: false }
+    ];
+
+    let common = Number(localStorage.getItem('gs_common') || 0);
+    let rare = Number(localStorage.getItem('gs_rare') || 0);
+    updateStats();
+
+    function spinGacha() {
+      const card = cards[Math.floor(Math.random() * cards.length)];
+      document.getElementById('card-rarity').innerText = card.rarity;
+      document.getElementById('card-name').innerText = card.name;
+      document.getElementById('card-desc').innerText = card.desc;
+      if (card.isRare) rare++; else common++;
+      localStorage.setItem('gs_common', common);
+      localStorage.setItem('gs_rare', rare);
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('common-count').innerText = common;
+      document.getElementById('rare-count').innerText = rare;
+    }
+  </script>
+</body>
+</html>
