@@ -1,183 +1,78 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GachaStar</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    body {
-      margin: 0;
-      padding: 18px;
-      font-family: sans-serif;
-      background: linear-gradient(135deg, #1a0b2e, #3b185f);
-      color: #fff;
-      text-align: center;
-      min-height: 100vh;
-      box-sizing: border-box;
+').textContent = playerInfo.username;
+      document.getElementById('prof-id').textContent = playerInfo.id;
+      document.getElementById('prof-rolls').textContent = state.common + state.rare + state.leg;
+      document.getElementById('prof-common').textContent = state.common;
+      document.getElementById('prof-rare').textContent = state.rare;
+      document.getElementById('prof-leg').textContent = state.leg;
+      document.getElementById('prof-score').textContent = state.score + ' ⭐';
+      renderTop();
     }
-    h1 { color: #ff85c0; margin: 5px 0; font-size: 26px; }
-    .sub { color: #d8b4fe; font-size: 13px; margin-bottom: 15px; }
-    .card-box {
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid #ff85c0;
-      border-radius: 20px;
-      padding: 20px 15px;
-      margin: 12px auto;
-      max-width: 340px;
-      box-shadow: 0 8px 25px rgba(255, 133, 192, 0.25);
-    }
-    .rarity {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 8px;
-      background: #ff4d94;
-    }
-    .char-name { font-size: 22px; font-weight: bold; margin: 8px 0; }
-    .btn {
-      background: linear-gradient(90deg, #ff4d94, #a855f7);
-      border: none;
-      color: white;
-      padding: 14px 25px;
-      font-size: 17px;
-      font-weight: bold;
-      border-radius: 15px;
-      cursor: pointer;
-      width: 100%;
-      max-width: 340px;
-      margin-top: 8px;
-    }
-    .btn:active { transform: scale(0.97); }
-    .stats, .top-box {
-      margin: 15px auto 0;
-      font-size: 14px;
-      color: #e9d5ff;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 12px;
-      border-radius: 15px;
-      max-width: 340px;
-      box-sizing: border-box;
-    }
-    .top-title {
-      font-weight: bold;
-      color: #ff85c0;
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 10px;
-      border-radius: 10px;
-      margin-bottom: 5px;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 13px;
-    }
-    .top-row.me {
-      background: rgba(255, 77, 148, 0.35);
-      border: 1px solid #ff85c0;
-      font-weight: bold;
-      color: #fff;
-    }
-    .player-info { text-align: left; }
-    .player-id { font-size: 11px; color: #c084fc; }
-  </style>
-</head>
-<body>
-  <h1>✨ GachaStar ✨</h1>
-  <div class="sub" id="user-greeting">Привет, игрок!</div>
 
-  <div class="card-box">
-    <div class="rarity" id="card-rarity">ГОТОВО К КРУТКЕ</div>
-    <div class="char-name" id="card-name">🎰 Нажми кнопку ниже</div>
-    <div id="card-desc">Выбей редкого персонажа!</div>
-  </div>
+    function renderTop() {
+      const bots = [
+        { name: '@astra_queen', id: '518294012', score: 350 },
+        { name: '@kail_pro', id: '849201443', score: 210 },
+        { name: '@nix_shadow', id: '391048271', score: 120 },
+        { name: '@luna_star', id: '672910482', score: 60 }
+      ];
+      const all = [{ name: `${playerInfo.name} (${playerInfo.username})`, id: playerInfo.id, score: state.score, isMe: true }, ...bots].sort((a, b) => b.score - a.score);
+      document.getElementById('top-list').innerHTML = all.map((p, idx) => `
+        <div class="top-item ${p.isMe ? 'me' : ''}">
+          <div class="top-info">
+            <span class="top-name">${idx + 1}. ${p.name}</span>
+            <span class="top-id">ID: ${p.id}</span>
+          </div>
+          <span class="top-score">${p.score} ⭐</span>
+        </div>
+      `).join('');
+    }
 
-  <button class="btn" id="spin-btn">🍀 Испытать удачу</button>
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
 
-  <div class="stats">
-    ⚪️ Обычных: <b id="common-count">0</b> &nbsp;|&nbsp; 🌟 Редких: <b id="rare-count">0</b> &nbsp;|&nbsp; ⭐️ Очки: <b id="score-count">0</b>
-  </div>
+    let gameTimer = null, spawnTimer = null;
+    function startMiniGame() {
+      const area = document.getElementById('game-area');
+      const hud = document.getElementById('game-hud');
+      area.innerHTML = '';
+      let timeLeft = 15, caught = 0;
+      hud.textContent = `Время: ${timeLeft}с | Поймано: ${caught}`;
+      spawnTimer = setInterval(() => {
+        const star = document.createElement('div');
+        star.className = 'star-target';
+        star.textContent = Math.random() > 0.2 ? '⭐' : '🌟';
+        star.style.left = Math.random() * 80 + '%';
+        star.style.top = Math.random() * 75 + '%';
+        star.onclick = () => {
+          caught++;
+          state.score += 15;
+          saveState();
+          hud.textContent = `Время: ${timeLeft}с | Поймано: ${caught}`;
+          if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+          star.remove();
+        };
+        area.appendChild(star);
+        setTimeout(() => star.remove(), 1100);
+      }, 550);
 
-  <div class="top-box">
-    <div class="top-title">🏆 ТОП УЧАСТНИКОВ</div>
-    <div id="leaderboard"></div>
-  </div>
-
-  <script>
-    var myName = 'Ты (Игрок)';
-    var myId = '000000';
-
-    try {
-      if (window.Telegram && window.Telegram.WebApp) {
-        var tg = window.Telegram.WebApp;
-        tg.expand();
-        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-          var u = tg.initDataUnsafe.user;
-          myName = u.username ? '@' + u.username : u.first_name;
-          myId = String(u.id);
-          document.getElementById('user-greeting').innerText = 'Игрок: ' + myName + ' (ID: ' + myId + ')';
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        hud.textContent = `Время: ${timeLeft}с | Поймано: ${caught}`;
+        if (timeLeft <= 0) {
+          clearInterval(gameTimer);
+          clearInterval(spawnTimer);
+          area.innerHTML = `<div style="text-align:center;"><p style="font-size:18px; margin-bottom:12px;">Время вышло! +${caught * 15} ⭐</p><button class="btn-main" style="width:auto; padding:12px 24px;" onclick="startMiniGame()">🔄 Сыграть ещё</button></div>`;
         }
-      }
-    } catch (e) {}
-
-    var cards = [
-      { name: 'Астра', rarity: '🌟 РЕДКАЯ', desc: 'Звёздная хранительница', isRare: true },
-      { name: 'Никс', rarity: '🌟 РЕДКАЯ', desc: 'Тень ночного города', isRare: true },
-      { name: 'Кэйл', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Искатель приключений', isRare: false },
-      { name: 'Кики', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Весёлый механик', isRare: false },
-      { name: 'Луна', rarity: '🌟 РЕДКАЯ', desc: 'Лунная ведьма', isRare: true },
-      { name: 'Рей', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Странник ветров', isRare: false }
-    ];
-
-    var rivals = [
-      { name: '@astra_queen', id: '518294012', score: 350 },
-      { name: '@kail_pro', id: '849201443', score: 210 },
-      { name: '@nix_shadow', id: '391048271', score: 120 },
-      { name: '@luna_star', id: '672910482', score: 60 },
-      { name: '@kiki_meow', id: '904817263', score: 20 }
-    ];
-
-    var common = Number(localStorage.getItem('gs_common') || 0);
-    var rare = Number(localStorage.getItem('gs_rare') || 0);
-
-    function updateUI() {
-      var myScore = common * 10 + rare * 50;
-      document.getElementById('common-count').innerText = common;
-      document.getElementById('rare-count').innerText = rare;
-      document.getElementById('score-count').innerText = myScore;
-
-      var allPlayers = rivals.concat([{ name: myName, id: myId, score: myScore, isMe: true }]);
-      allPlayers.sort(function(a, b) { return b.score - a.score; });
-
-      var medals = ['🥇', '🥈', '🥉'];
-      var html = '';
-      for (var i = 0; i < allPlayers.length; i++) {
-        var p = allPlayers[i];
-        var place = medals[i] || (i + 1) + '.';
-        html += '<div class="top-row ' + (p.isMe ? 'me' : '') + '">' +
-                '<div class="player-info"><div>' + place + ' ' + p.name + '</div>' +
-                '<div class="player-id">ID: ' + p.id + '</div></div>' +
-                '<div><b>' + p.score + ' ⭐️</b></div></div>';
-      }
-      document.getElementById('leaderboard').innerHTML = html;
+      }, 1000);
     }
-
-    document.getElementById('spin-btn').onclick = function() {
-      var card = cards[Math.floor(Math.random() * cards.length)];
-      document.getElementById('card-rarity').innerText = card.rarity;
-      document.getElementById('card-name').innerText = card.name;
-      document.getElementById('card-desc').innerText = card.desc;
-      if (card.isRare) rare++; else common++;
-      localStorage.setItem('gs_common', common);
-      localStorage.setItem('gs_rare', rare);
-      updateUI();
-    };
-
+    updateUI();
+  </script>
+</body>
+</html>
     updateUI();
   </script>
 </body>
