@@ -39,22 +39,30 @@
     .food { position: absolute; font-size: 20px; pointer-events: none; z-index: 5; }
     .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1); }
     .panel h2 { font-size: 16px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
-    .prof-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .prof-ava { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #ffcf56; background: #1d0c36; }
+    .arena-vs { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 10px 0; text-align: center; }
+    .fighter { flex: 1; background: rgba(255,255,255,0.06); padding: 10px 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); }
+    .fighter img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 2px solid #ffcf56; margin-bottom: 5px; }
+    .prof-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .prof-ava { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #ffcf56; background: #1d0c36; }
+    .xp-wrap { background: rgba(255,255,255,0.1); border-radius: 10px; height: 10px; overflow: hidden; margin: 6px 0 10px; }
+    .xp-fill { background: linear-gradient(90deg, #00b4d8, #ffcf56); height: 100%; transition: width 0.4s; }
     .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; }
     .coll-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
     .coll-item { text-align: center; font-size: 11px; opacity: 0.35; cursor: pointer; }
     .coll-item.unlocked { opacity: 1; }
     .coll-item.fav img { border: 2px solid #ff4d94; box-shadow: 0 0 10px #ff4d94; }
     .coll-item img { width: 54px; height: 54px; border-radius: 12px; object-fit: cover; border: 1px solid #ffcf56; display: block; margin: 0 auto 3px; }
+    .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ach-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 9px; font-size: 12px; opacity: 0.45; border: 1px solid transparent; }
+    .ach-card.done { opacity: 1; border-color: #ffcf56; background: rgba(255, 207, 86, 0.12); }
     .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 8px; font-size: 13px; gap: 8px; }
     .buy-btn { background: linear-gradient(90deg, #ff5e8e, #8338ec); border: none; color: #fff; padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .buy-btn.owned { background: #2b9348; }
     .top-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); margin-bottom: 6px; font-size: 13px; }
     .top-item.me { background: rgba(255, 77, 148, 0.25); border: 1px solid #ff4d94; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; background: #170a2b; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
-    .nav-btn { background: none; border: none; color: #9d8ec7; display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 600; gap: 3px; cursor: pointer; width: 25%; }
-    .nav-btn span { font-size: 21px; }
+    .nav-btn { background: none; border: none; color: #9d8ec7; display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; gap: 3px; cursor: pointer; width: 20%; }
+    .nav-btn span { font-size: 20px; }
     .nav-btn.active { color: #ffcf56; }
   </style>
 </head>
@@ -68,16 +76,25 @@
       <h2>👤 ТВОЙ ПРОФИЛЬ</h2>
       <div class="prof-head">
         <img id="p-ava" class="prof-ava" src="Астра.jpg" alt="Ава" />
-        <div>
+        <div style="flex:1;">
           <div><strong id="p-name" style="font-size:16px;">влд</strong> <button onclick="changeName()" style="background:#8338ec;border:none;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;margin-left:4px;">✏️</button></div>
           <div id="p-title" style="font-size:12px;color:#48cae4;margin-top:2px;">Новичок</div>
-          <div id="p-fav" style="font-size:11px;color:#ffcf56;margin-top:2px;">💖 Фаворит: не выбран</div>
+          <div id="p-lvl-txt" style="font-size:11px;color:#ffcf56;margin-top:3px;">Уровень 1 (0/100 XP)</div>
+          <div class="xp-wrap"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
         </div>
       </div>
       <div class="row"><span>Баланс звёзд:</span><strong id="p-score" style="color:#ffcf56;">0 ⭐</strong></div>
       <div class="row"><span>Чемпион аквариума:</span><strong id="p-champ">Пока никто</strong></div>
-      <div style="margin-top:10px;font-size:12px;color:#ffcf56;text-align:center;font-weight:700;">🃏 Коллекция (<span id="p-coll-cnt">0</span>/8) — нажми для авы:</div>
+      <div style="margin-top:10px;font-size:12px;color:#ffcf56;text-align:center;font-weight:700;">🃏 Коллекция (<span id="p-coll-cnt">0</span>/8) — нажми для авы/битвы:</div>
       <div class="coll-grid" id="coll-grid"></div>
+    </div>
+    <div class="panel">
+      <h2>🎯 ЗАДАНИЯ ДНЯ</h2>
+      <div id="quests-list"></div>
+    </div>
+    <div class="panel">
+      <h2>🏅 ДОСТИЖЕНИЯ</h2>
+      <div class="ach-grid" id="ach-grid"></div>
     </div>
     <div class="panel">
       <h2>🏆 ТОП УЧАСТНИКОВ</h2>
@@ -89,10 +106,31 @@
       <div id="card-badge" class="badge">🎰 КАПСУЛА УДАЧИ</div>
       <img id="card-img" class="char-img" src="Астра.jpg" alt="Персонаж" />
       <div id="card-name" class="card-name">Нажми кнопку</div>
-      <div id="card-desc" class="card-desc">Доступно 2 крутки в час!</div>
+      <div id="card-desc" class="card-desc">Доступно 2 крутки раз в 2 часа!</div>
     </div>
     <button class="btn-main" id="roll-btn" onclick="rollGacha()">🎰 Испытать удачу (2/2)</button>
     <div class="stats-bar" id="stats-bar">1★: 0 | 3★: 0 | 5★: 0 | 6★: 0 | ⭐ 0</div>
+  </div>
+  <div id="tab-battle" class="screen">
+    <div class="panel">
+      <h2>⚔️ АРЕНА ЗВЁЗД</h2>
+      <p style="text-align:center;font-size:12px;color:#c7b8ea;">Ставка: 30 ⭐ • Победа: +65 ⭐ (выбери бойца в Профиле!)</p>
+      <div class="arena-vs">
+        <div class="fighter">
+          <img id="b-my-img" src="Астра.jpg" />
+          <div id="b-my-name" style="font-weight:700;font-size:13px;">Боец</div>
+          <div id="b-my-pwr" style="font-size:11px;color:#ffcf56;">Сила: 100</div>
+        </div>
+        <div style="font-size:22px;font-weight:900;color:#ff4d94;">VS</div>
+        <div class="fighter">
+          <img id="b-en-img" src="Никс.jpg" />
+          <div id="b-en-name" style="font-weight:700;font-size:13px;">@kail_pro</div>
+          <div id="b-en-pwr" style="font-size:11px;color:#48cae4;">Сила: ???</div>
+        </div>
+      </div>
+      <div class="stats-bar" id="battle-log" style="margin-bottom:10px;">Нажми кнопку, чтобы начать бой!</div>
+      <button class="btn-main" onclick="startBattle()">⚔️ Сразиться (ставка 30 ⭐)</button>
+    </div>
   </div>
   <div id="tab-fish" class="screen">
     <div class="panel">
@@ -111,6 +149,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn" onclick="switchTab('profile', this)"><span>👤</span>Профиль</button>
     <button class="nav-btn active" onclick="switchTab('gacha', this)"><span>🎰</span>Крутки</button>
+    <button class="nav-btn" onclick="switchTab('battle', this)"><span>⚔️</span>Битва</button>
     <button class="nav-btn" onclick="switchTab('fish', this)"><span>🐠</span>Рыбки</button>
     <button class="nav-btn" onclick="switchTab('shop', this)"><span>🛍️</span>Магазин</button>
   </nav>
@@ -121,17 +160,18 @@
     let st = JSON.parse(localStorage.getItem('gs_v11')) || {
       name: u?.first_name || 'влд', c1: 0, c3: 0, c5: 0, c6: 0, s: 0,
       unlocked: [], fav: '', rollsLeft: 2, resetAt: 0,
-      title: 'Новичок', goldFood: false, noEmpty: false, eats: {}
+      title: 'Новичок', goldFood: false, noEmpty: false, eats: {}, xp: 0, qClaimed: [], wins: 0
     };
+    st.xp = st.xp || 0; st.qClaimed = st.qClaimed || []; st.wins = st.wins || 0;
     const pool = [
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Кики', d: 'Тебе выпал: Кики (1★ обычный!)', p: 15, img: 'Кики.jpg' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Микаэль', d: 'Тебе выпал: Микаэль (1★ обычный!)', p: 15, img: 'Микаэль.jpg' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Ноа', d: 'Тебе выпал: Ноа (1★ обычный!)', p: 15, img: 'Ноа.jpg' },
-      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Тянь и Деон', d: 'Тебе выпал: Тянь и Деон (1★ обычный!)', p: 20, img: 'Тянь и Деон.jpg' },
-      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Кэйл', d: '✨ Тебе выпал: Кэйл (3★ Редкий!)', p: 60, img: 'Кэйл.jpg' },
-      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Никс', d: '✨ Тебе выпал: Никс (3★ Редкий!)', p: 60, img: 'Никс.jpg' },
-      { t: 'legendary', l: '5★ ЛЕГЕНДАРНЫЙ', n: 'Луни', d: '🌟 Тебе выпал: Луни (5★ Легендарный!)', p: 150, img: 'Луни' },
-      { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, img: 'Астра.jpg' }
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Кики', d: 'Тебе выпал: Кики (1★ обычный!)', p: 15, pwr: 110, img: 'Кики.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Микаэль', d: 'Тебе выпал: Микаэль (1★ обычный!)', p: 15, pwr: 115, img: 'Микаэль.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Ноа', d: 'Тебе выпал: Ноа (1★ обычный!)', p: 15, pwr: 120, img: 'Ноа.jpg' },
+      { t: 'common', l: '1★ ОБЫЧНЫЙ', n: 'Тянь и Деон', d: 'Тебе выпал: Тянь и Деон (1★ обычный!)', p: 20, pwr: 130, img: 'Тянь и Деон.jpg' },
+      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Кэйл', d: '✨ Тебе выпал: Кэйл (3★ Редкий!)', p: 60, pwr: 185, img: 'Кэйл.jpg' },
+      { t: 'rare', l: '3★ РЕДКИЙ', n: 'Никс', d: '✨ Тебе выпал: Никс (3★ Редкий!)', p: 60, pwr: 190, img: 'Никс.jpg' },
+      { t: 'legendary', l: '5★ ЛЕГЕНДАРНЫЙ', n: 'Луни', d: '🌟 Тебе выпал: Луни (5★ Легендарный!)', p: 150, pwr: 260, img: 'Луни' },
+      { t: 'mythic', l: '6★ МИФИЧЕСКАЯ', n: 'Астра', d: '🌿 Тебе выпала: Астра (6★ Мифическая!)', p: 300, pwr: 340, img: 'Астра.jpg' }
     ];
     let fishPos = [{x:10,y:10},{x:58,y:12},{x:14,y:33},{x:60,y:35},{x:10,y:56},{x:58,y:58},{x:18,y:78},{x:62,y:78}];
     function initAquarium() {
@@ -164,30 +204,63 @@
       else {
         btn.disabled = true;
         const sec = Math.max(1, Math.ceil((st.resetAt - now) / 1000));
-        btn.textContent = `⏳ Новые крутки через ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+        const h = Math.floor(sec / 3600), m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0'), s = String(sec % 60).padStart(2, '0');
+        btn.textContent = `⏳ Новые крутки через ${h}:${m}:${s}`;
       }
     }
     setInterval(checkCooldown, 1000);
     function setFav(n) { if (!st.unlocked.includes(n)) return alert('Сначала выбей этого героя!'); st.fav = n; save(); }
+    function claimQuest(id, rew) { if (st.qClaimed.includes(id)) return; st.qClaimed.push(id); st.s += rew; st.xp += 30; save(); }
     function buyItem(t) {
-      if (t === 'reset') { if (st.s < 80) return alert('Не хватает звёзд ⭐!'); st.s -= 80; st.rollsLeft = 2; st.resetAt = 0; }
+      if (t === 'reset') { if (st.s < 450) return alert('Не хватает звёзд (нужно 450 ⭐)!'); st.s -= 450; st.rollsLeft = 2; st.resetAt = 0; }
       else if (t === 'food') { if (st.goldFood || st.s < 180) return alert('Не хватает звёзд или куплено!'); st.s -= 180; st.goldFood = true; }
       else if (t === 'title') { if (st.title !== 'Новичок' || st.s < 250) return alert('Не хватает звёзд или куплено!'); st.s -= 250; st.title = 'Повелитель Гачи 👑'; }
       else if (t === 'amulet') { if (st.noEmpty || st.s < 350) return alert('Не хватает звёзд или куплено!'); st.s -= 350; st.noEmpty = true; }
       save();
     }
     function changeName() { const n = prompt('Введи имя:', st.name); if (n && n.trim()) { st.name = n.trim(); save(); } }
+    function getMyFighter() {
+      const unlockedObjs = pool.filter(c => st.unlocked.includes(c.n));
+      return pool.find(c => c.n === st.fav) || unlockedObjs.sort((a, b) => b.pwr - a.pwr)[0] || pool[0];
+    }
+    function startBattle() {
+      if (st.s < 30) return alert('Для ставки нужно минимум 30 ⭐! Покорми рыбок или покрути капсулы.');
+      st.s -= 30;
+      const my = getMyFighter();
+      const enemies = ['@astra_queen', '@kail_pro', '@nix_shadow', '@luna_star', '@star_hunter'];
+      const enNick = enemies[Math.floor(Math.random() * enemies.length)];
+      const enChar = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('b-en-img').src = encodeURI(enChar.img);
+      document.getElementById('b-en-name').textContent = `${enNick} (${enChar.n})`;
+      const myScore = my.pwr + Math.floor(Math.random() * 90);
+      const enScore = enChar.pwr + Math.floor(Math.random() * 90);
+      document.getElementById('b-en-pwr').textContent = `Итог боя: ${enScore}`;
+      if (myScore >= enScore) {
+        st.s += 65; st.xp += 20; st.wins++;
+        document.getElementById('battle-log').textContent = `🏆 Победа (${myScore} vs ${enScore})! Выигрыш: +65 ⭐!`;
+      } else {
+        st.xp += 5;
+        document.getElementById('battle-log').textContent = `💥 Поражение (${myScore} vs ${enScore}). Ставка 30 ⭐ сгорела!`;
+      }
+      save();
+    }
     function save() {
       localStorage.setItem('gs_v11', JSON.stringify(st));
       document.getElementById('greeting').textContent = `Привет, ${st.name}!`;
       document.getElementById('p-name').textContent = st.name;
       document.getElementById('p-title').textContent = st.title;
+      const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
+      document.getElementById('p-lvl-txt').textContent = `Уровень ${lvl} (${curXp}/100 XP)`;
+      document.getElementById('xp-fill').style.width = curXp + '%';
       document.getElementById('p-score').textContent = st.s + ' ⭐';
       document.getElementById('shop-bal').textContent = `Твой баланс: ${st.s} ⭐`;
       document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 3★: ${st.c3} | 5★: ${st.c5} | 6★: ${st.c6} | ⭐ ${st.s}`;
-      const favObj = pool.find(c => c.n === st.fav) || pool[7];
-      document.getElementById('p-ava').src = encodeURI(favObj.img);
-      document.getElementById('p-fav').textContent = st.fav ? `💖 Фаворит: ${st.fav}` : '💖 Фаворит: нажми на героя ниже';
+      const myF = getMyFighter();
+      document.getElementById('p-ava').src = encodeURI(myF.img);
+      document.getElementById('b-my-img').src = encodeURI(myF.img);
+      document.getElementById('b-my-name').textContent = `${st.name} (${myF.n})`;
+      document.getElementById('b-my-pwr').textContent = `Базовая сила: ${myF.pwr}`;
+      const totalEats = Object.values(st.eats).reduce((a, b) => a + b, 0);
       const champ = Object.entries(st.eats).sort((a, b) => b[1] - a[1])[0];
       document.getElementById('p-champ').textContent = champ ? `${champ[0]} (${champ[1]} 🍤)` : 'Пока никто';
       document.getElementById('p-coll-cnt').textContent = st.unlocked.length;
@@ -196,25 +269,41 @@
           <img src="${encodeURI(ch.img)}" /><div>${ch.n}</div>
         </div>
       `).join('');
+      const quests = [
+        { id: 'q1', t: '💖 Выбери фаворита на аву', done: !!st.fav, rew: 40 },
+        { id: 'q2', t: '⚔️ Победи 2 раза на Арене', done: st.wins >= 2, rew: 60 },
+        { id: 'q3', t: '🃏 Собери 4 разных героя', done: st.unlocked.length >= 4, rew: 80 }
+      ];
+      document.getElementById('quests-list').innerHTML = quests.map(q => {
+        const cl = st.qClaimed.includes(q.id);
+        return `<div class="shop-item"><span>${q.t}</span><button class="buy-btn ${cl ? 'owned' : ''}" ${(!q.done || cl) ? 'disabled' : ''} onclick="claimQuest('${q.id}',${q.rew})">${cl ? 'Получено' : (q.done ? '+' + q.rew + ' ⭐' : 'В процессе')}</button></div>`;
+      }).join('');
+      const achs = [
+        { t: '🃏 Коллекционер', d: 'Открыто 4+ героев', ok: st.unlocked.length >= 4 },
+        { t: '🌟 Легендарка', d: 'Выбит Луни (5★)', ok: st.unlocked.includes('Луни') },
+        { t: '⚔️ Гладиатор', d: '5 побед в Битве', ok: st.wins >= 5 },
+        { t: '🍤 Шеф-повар', d: '10 кормлений в воде', ok: totalEats >= 10 }
+      ];
+      document.getElementById('ach-grid').innerHTML = achs.map(a => `<div class="ach-card ${a.ok ? 'done' : ''}"><strong>${a.t}</strong><div style="font-size:11px;color:#c7b8ea;margin-top:2px;">${a.d}</div></div>`).join('');
       document.getElementById('shop-list').innerHTML = `
-        <div class="shop-item"><div><strong>⚡ Сброс таймера (+2 крутки)</strong><div style="font-size:11px;color:#c7b8ea;">Крутить прямо сейчас</div></div><button class="buy-btn" onclick="buyItem('reset')">80 ⭐</button></div>
+        <div class="shop-item"><div><strong>⚡ Сброс таймера (+2 крутки)</strong><div style="font-size:11px;color:#c7b8ea;">Редкий свиток ускорения 2-часового таймера</div></div><button class="buy-btn" onclick="buyItem('reset')">450 ⭐</button></div>
         <div class="shop-item"><div><strong>🍤 Супер-корм x2</strong><div style="font-size:11px;color:#c7b8ea;">Победа рыбки даёт +20 ⭐</div></div><button class="buy-btn ${st.goldFood ? 'owned' : ''}" onclick="buyItem('food')">${st.goldFood ? 'Куплено' : '180 ⭐'}</button></div>
         <div class="shop-item"><div><strong>👑 Титул «Повелитель Гачи»</strong><div style="font-size:11px;color:#c7b8ea;">Статус в профиле и топе</div></div><button class="buy-btn ${st.title !== 'Новичок' ? 'owned' : ''}" onclick="buyItem('title')">${st.title !== 'Новичок' ? 'Куплено' : '250 ⭐'}</button></div>
         <div class="shop-item"><div><strong>🍀 Амулет без пустых капсул</strong><div style="font-size:11px;color:#c7b8ea;">100% герой в каждой крутке</div></div><button class="buy-btn ${st.noEmpty ? 'owned' : ''}" onclick="buyItem('amulet')">${st.noEmpty ? 'Куплено' : '350 ⭐'}</button></div>
       `;
-      const top = [{ n: `${st.name} [${st.title}]`, s: st.s, me: true }, { n: '@astra_queen [Повелитель Гачи 👑]', s: 450 }, { n: '@kail_pro [Новичок]', s: 250 }].sort((a, b) => b.s - a.s);
+      const top = [{ n: `${st.name} [Ур.${lvl}]`, s: st.s, me: true }, { n: '@astra_queen [Ур.5]', s: 450 }, { n: '@kail_pro [Ур.3]', s: 250 }].sort((a, b) => b.s - a.s);
       document.getElementById('top-list').innerHTML = top.map((x, i) => `<div class="top-item ${x.me ? 'me' : ''}"><span>${i + 1}. ${x.n}</span><strong>${x.s} ⭐</strong></div>`).join('');
       checkCooldown();
     }
     function rollGacha() {
       if (st.rollsLeft <= 0) return;
-      st.rollsLeft--;
-      if (st.rollsLeft === 0) st.resetAt = Date.now() + 3600000;
+      st.rollsLeft--; st.xp += 25;
+      if (st.rollsLeft === 0) st.resetAt = Date.now() + 7200000;
       const rnd = Math.random(), box = document.getElementById('card-box'), badge = document.getElementById('card-badge'), img = document.getElementById('card-img');
       if (!st.noEmpty && rnd < 0.18) {
         box.className = 'card-box empty'; badge.className = 'badge'; badge.textContent = '💨 ПУСТО'; img.style.display = 'none';
         document.getElementById('card-name').textContent = 'Пустая капсула';
-        document.getElementById('card-desc').textContent = 'Упс! Капсула пустая, попробуй позже!';
+        document.getElementById('card-desc').textContent = 'Упс! Капсула пустая, попробуй через 2 часа!';
         save(); return;
       }
       let ch;
@@ -256,7 +345,7 @@
         const winName = pool[winIdx].n;
         st.eats[winName] = (st.eats[winName] || 0) + 1;
         const pts = st.goldFood ? 20 : 10;
-        st.s += pts;
+        st.s += pts; st.xp += 10;
         document.getElementById('fish-hint').textContent = `🏆 Первым съел ${winName}! (+${pts} ⭐)`;
         racers.forEach(r => document.getElementById('cfish-' + r.i).classList.remove('racing', 'winner'));
         racingNow = false; save();
