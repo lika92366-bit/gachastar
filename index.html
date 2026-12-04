@@ -97,7 +97,7 @@
     <div id="card-desc">Выбей редкого персонажа!</div>
   </div>
 
-  <button class="btn" onclick="spinGacha()">🍀 Испытать удачу</button>
+  <button class="btn" id="spin-btn">🍀 Испытать удачу</button>
 
   <div class="stats">
     ⚪️ Обычных: <b id="common-count">0</b> &nbsp;|&nbsp; 🌟 Редких: <b id="rare-count">0</b> &nbsp;|&nbsp; ⭐️ Очки: <b id="score-count">0</b>
@@ -109,19 +109,23 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    var myName = 'Ты (Игрок)';
+    var myId = '000000';
 
-    let myName = 'Ты (Игрок)';
-    let myId = '000000';
-    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      const u = tg.initDataUnsafe.user;
-      myName = u.username ? '@' + u.username : u.first_name;
-      myId = String(u.id);
-      document.getElementById('user-greeting').innerText = 'Игрок: ' + myName + ' (ID: ' + myId + ')';
-    }
+    try {
+      if (window.Telegram && window.Telegram.WebApp) {
+        var tg = window.Telegram.WebApp;
+        tg.expand();
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+          var u = tg.initDataUnsafe.user;
+          myName = u.username ? '@' + u.username : u.first_name;
+          myId = String(u.id);
+          document.getElementById('user-greeting').innerText = 'Игрок: ' + myName + ' (ID: ' + myId + ')';
+        }
+      }
+    } catch (e) {}
 
-    const cards = [
+    var cards = [
       { name: 'Астра', rarity: '🌟 РЕДКАЯ', desc: 'Звёздная хранительница', isRare: true },
       { name: 'Никс', rarity: '🌟 РЕДКАЯ', desc: 'Тень ночного города', isRare: true },
       { name: 'Кэйл', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Искатель приключений', isRare: false },
@@ -130,7 +134,7 @@
       { name: 'Рей', rarity: '⚪️ ОБЫЧНАЯ', desc: 'Странник ветров', isRare: false }
     ];
 
-    const rivals = [
+    var rivals = [
       { name: '@astra_queen', id: '518294012', score: 350 },
       { name: '@kail_pro', id: '849201443', score: 210 },
       { name: '@nix_shadow', id: '391048271', score: 120 },
@@ -138,12 +142,33 @@
       { name: '@kiki_meow', id: '904817263', score: 20 }
     ];
 
-    let common = Number(localStorage.getItem('gs_common') || 0);
-    let rare = Number(localStorage.getItem('gs_rare') || 0);
-    updateUI();
+    var common = Number(localStorage.getItem('gs_common') || 0);
+    var rare = Number(localStorage.getItem('gs_rare') || 0);
 
-    function spinGacha() {
-      const card = cards[Math.floor(Math.random() * cards.length)];
+    function updateUI() {
+      var myScore = common * 10 + rare * 50;
+      document.getElementById('common-count').innerText = common;
+      document.getElementById('rare-count').innerText = rare;
+      document.getElementById('score-count').innerText = myScore;
+
+      var allPlayers = rivals.concat([{ name: myName, id: myId, score: myScore, isMe: true }]);
+      allPlayers.sort(function(a, b) { return b.score - a.score; });
+
+      var medals = ['🥇', '🥈', '🥉'];
+      var html = '';
+      for (var i = 0; i < allPlayers.length; i++) {
+        var p = allPlayers[i];
+        var place = medals[i] || (i + 1) + '.';
+        html += '<div class="top-row ' + (p.isMe ? 'me' : '') + '">' +
+                '<div class="player-info"><div>' + place + ' ' + p.name + '</div>' +
+                '<div class="player-id">ID: ' + p.id + '</div></div>' +
+                '<div><b>' + p.score + ' ⭐️</b></div></div>';
+      }
+      document.getElementById('leaderboard').innerHTML = html;
+    }
+
+    document.getElementById('spin-btn').onclick = function() {
+      var card = cards[Math.floor(Math.random() * cards.length)];
       document.getElementById('card-rarity').innerText = card.rarity;
       document.getElementById('card-name').innerText = card.name;
       document.getElementById('card-desc').innerText = card.desc;
@@ -151,34 +176,9 @@
       localStorage.setItem('gs_common', common);
       localStorage.setItem('gs_rare', rare);
       updateUI();
-    }
+    };
 
-    function updateUI() {
-      const myScore = common * 10 + rare * 50;
-      document.getElementById('common-count').innerText = common;
-      document.getElementById('rare-count').innerText = rare;
-      document.getElementById('score-count').innerText = myScore;
-
-      const allPlayers = [
-        ...rivals,
-        { name: myName, id: myId, score: myScore, isMe: true }
-      ].sort((a, b) => b.score - a.score);
-
-      const medals = ['🥇', '🥈', '🥉'];
-      const board = document.getElementById('leaderboard');
-      board.innerHTML = allPlayers.map((p, index) => {
-        const place = medals[index] || (index + 1) + '.';
-        return `
-          <div class="top-row ${p.isMe ? 'me' : ''}">
-            <div class="player-info">
-              <div>${place} ${p.name}</div>
-              <div class="player-id">ID: ${p.id}</div>
-            </div>
-            <div><b>${p.score} ⭐️</b></div>
-          </div>
-        `;
-      }).join('');
-    }
+    updateUI();
   </script>
 </body>
 </html>
