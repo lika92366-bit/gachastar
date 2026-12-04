@@ -38,15 +38,18 @@
     .panel { background: rgba(36, 17, 66, 0.85); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.1); }
     .panel h2 { font-size: 16px; text-align: center; color: #ffcf56; margin-bottom: 10px; }
     .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 14px; }
-    .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; background: rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
-    .buy-btn { background: linear-gradient(90deg, #00b4d8, #0077b6); border: none; color: #fff; padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .sub-btn { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #c7b8ea; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .sub-btn.active { background: linear-gradient(90deg, #ff5e8e, #8338ec); color: #fff; border-color: transparent; }
+    .shop-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: rgba(255,255,255,0.06); border-radius: 12px; margin-bottom: 8px; font-size: 14px; }
+    .buy-btn { background: linear-gradient(90deg, #00b4d8, #0077b6); border: none; color: #fff; padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
     .buy-btn.owned { background: #2b9348; }
     .gifts-shelf { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 6px; min-height: 36px; font-size: 26px; }
     .top-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); margin-bottom: 6px; font-size: 13px; }
     .top-item.me { background: rgba(255, 77, 148, 0.25); border: 1px solid #ff4d94; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; background: #170a2b; border-top: 1px solid rgba(255, 255, 255, 0.15); display: flex; justify-content: space-around; align-items: center; z-index: 100; }
-    .nav-btn { background: none; border: none; color: #9d8ec7; display: flex; flex-direction: column; align-items: center; font-size: 13px; font-weight: 600; gap: 3px; cursor: pointer; width: 33.3%; }
-    .nav-btn span { font-size: 22px; }
+    .nav-btn { background: none; border: none; color: #9d8ec7; display: flex; flex-direction: column; align-items: center; font-size: 12px; font-weight: 600; gap: 3px; cursor: pointer; width: 25%; }
+    .nav-btn span { font-size: 21px; }
     .nav-btn.active { color: #ffcf56; }
   </style>
 </head>
@@ -66,17 +69,6 @@
       <div style="margin-top:8px;font-size:12px;color:#c7b8ea;text-align:center;">🎁 Витрина твоих подарков:</div>
       <div class="gifts-shelf" id="gifts-shelf">Пока пусто</div>
     </div>
-
-    <div class="panel">
-      <h2>📱 Номера +888 (Fragment)</h2>
-      <div id="shop-nums"></div>
-    </div>
-
-    <div class="panel">
-      <h2>🎁 Звёздные подарки Telegram</h2>
-      <div id="shop-gifts"></div>
-    </div>
-
     <div class="panel">
       <h2>🏆 ТОП УЧАСТНИКОВ</h2>
       <div id="top-list"></div>
@@ -102,16 +94,30 @@
     </div>
   </div>
 
+  <div id="tab-shop" class="screen">
+    <div class="panel">
+      <h2>🛍️ МАГАЗИН</h2>
+      <div class="stats-bar" style="margin-bottom:12px;" id="shop-bal">Твой баланс: 0 ⭐</div>
+      <div class="sub-tabs">
+        <button class="sub-btn active" id="sub-btn-num" onclick="switchShop('num')">📱 Номер</button>
+        <button class="sub-btn" id="sub-btn-gift" onclick="switchShop('gift')">🎁 Подарки за зв</button>
+      </div>
+      <div id="shop-nums"></div>
+      <div id="shop-gifts" style="display:none;"></div>
+    </div>
+  </div>
+
   <nav class="bottom-nav">
     <button class="nav-btn" onclick="switchTab('profile', this)"><span>👤</span>Профиль</button>
     <button class="nav-btn active" onclick="switchTab('gacha', this)"><span>🎰</span>Крутки</button>
     <button class="nav-btn" onclick="switchTab('fish', this)"><span>🐠</span>Рыбки</button>
+    <button class="nav-btn" onclick="switchTab('shop', this)"><span>🛍️</span>Магазин</button>
   </nav>
   <script>
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
     const u = tg?.initDataUnsafe?.user;
-    let st = JSON.parse(localStorage.getItem('gs_v7')) || {
+    let st = JSON.parse(localStorage.getItem('gs_v8')) || {
       name: u?.first_name || 'влд',
       id: u?.id ? String(u.id) : '74829104',
       c1: 0, c3: 0, c5: 0, c6: 0, f: 0, s: 0,
@@ -132,7 +138,8 @@
     const numsShop = [
       { num: '+888 4921 038', price: 100 },
       { num: '+888 7777 001', price: 300 },
-      { num: '+888 8888 888', price: 700 }
+      { num: '+888 8888 888', price: 700 },
+      { num: '+888 0000 000', price: 1500 }
     ];
 
     const giftsShop = [
@@ -142,6 +149,13 @@
       { emo: '💎', name: 'Алмазное сердце', price: 500 },
       { emo: '👑', name: 'Корона GachaStar', price: 1000 }
     ];
+
+    function switchShop(sub) {
+      document.getElementById('sub-btn-num').classList.toggle('active', sub === 'num');
+      document.getElementById('sub-btn-gift').classList.toggle('active', sub === 'gift');
+      document.getElementById('shop-nums').style.display = sub === 'num' ? 'block' : 'none';
+      document.getElementById('shop-gifts').style.display = sub === 'gift' ? 'block' : 'none';
+    }
 
     function buyNum(num, price) {
       if (st.ownedNums.includes(num)) { st.num = num; save(); return; }
@@ -177,12 +191,13 @@
     }
 
     function save() {
-      localStorage.setItem('gs_v7', JSON.stringify(st));
+      localStorage.setItem('gs_v8', JSON.stringify(st));
       document.getElementById('greeting').textContent = `Привет, ${st.name}!`;
       document.getElementById('p-name').textContent = st.name;
       document.getElementById('p-num').textContent = st.num;
       document.getElementById('p-cards').textContent = st.c1 + st.c3 + st.c5 + st.c6;
       document.getElementById('p-score').textContent = st.s + ' ⭐';
+      document.getElementById('shop-bal').textContent = `Твой баланс: ${st.s} ⭐`;
       document.getElementById('gifts-shelf').textContent = st.gifts.length ? st.gifts.join(' ') : 'Пока пусто';
       document.getElementById('stats-bar').textContent = `1★: ${st.c1} | 3★: ${st.c3} | 5★: ${st.c5} | 6★: ${st.c6} | ⭐ ${st.s}`;
 
