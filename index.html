@@ -686,6 +686,7 @@
 
   function petMascot() {
     st.worldPetActions = (st.worldPetActions || 0) + 1;
+    localStorage.setItem("gs_v9", JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
     if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
