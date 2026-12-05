@@ -532,6 +532,21 @@
       </div>
     </div>
 
+    <div class="feature-card" id="gachastar-support">
+      <div class="feature-title">💜 ПОДДЕРЖАТЬ GACHASTAR</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:4px 0 12px">Если тебе нравится проект, можешь поддержать его Telegram Stars ⭐</p>
+      <div class="hub-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <button class="hub-btn" onclick="donateStars(25)"><span>⭐</span><b>25 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" onclick="donateStars(50)"><span>⭐</span><b>50 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" onclick="donateStars(100)"><span>🌟</span><b>100 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" onclick="donateStars(150)"><span>🌟</span><b>150 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" onclick="donateStars(200)"><span>💜</span><b>200 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" onclick="donateStars(300)"><span>💜</span><b>300 звёзд</b><small>Поддержать</small></button>
+        <button class="hub-btn" style="grid-column:1/-1" onclick="donateStars(400)"><span>👑</span><b>400 звёзд</b><small>Большая поддержка</small></button>
+      </div>
+      <p style="font-size:10px;color:var(--muted);text-align:center;margin:10px 0 0">Платежи пока не подключены. При выборе суммы звёзды не списываются.</p>
+    </div>
+
     <div class="feature-card" id="gachastar-premium">
       <div class="feature-title">💜 GACHASTAR PREMIUM</div>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin:4px 0 12px">Особые возможности и украшения для твоего профиля</p>
@@ -760,7 +775,16 @@
     }
   }
 
-  function buyPremiumTest(days) {
+  function donateStars(amount) {
+  const message = 'Поддержка на ' + amount + ' Telegram Stars пока не подключена. Сейчас звёзды не списываются. Для настоящего доната нужно подключить платёжный счёт Telegram-бота.';
+  if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.showAlert) {
+    window.Telegram.WebApp.showAlert(message);
+  } else {
+    alert(message);
+  }
+}
+
+function buyPremiumTest(days) {
     const d = Number(days);
     if (![7,30,90].includes(d)) return;
     const base = Math.max(Date.now(), Number(st.premiumUntil)||0);
