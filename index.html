@@ -654,7 +654,7 @@
 
   let raw = JSON.parse(localStorage.getItem("gs_v9_" + UID) || "null") || {};
   let st = {
-    stars: Number(raw.stars) || 410,
+    stars: raw.stars !== undefined ? Math.max(0, Number(raw.stars) || 0) : 100,
     xp: Number(raw.xp) || 20,
     unl: Array.isArray(raw.unl) ? raw.unl : ["luni", "kiki", "mik", "noa"],
     decors: Array.isArray(raw.decors) ? raw.decors : ["weed"],
@@ -970,8 +970,8 @@
     walker.classList.add("paused", "happy");
     showPetMessage(petName+" приятно! Спасибо за ласку 💗");
     if (Date.now() - st.lastPet >= 3600000) {
-      st.lastPet = Date.now(); st.stars += 10; addXP(15); save();
-      showPetMessage("Не трогай меня! 😾💢  +10 ⭐ +15 XP", true);
+      st.lastPet = Date.now(); st.stars += 2; addXP(8); save();
+      showPetMessage("Спасибо за внимание! 💗 +2 ⭐ +8 XP", true);
     }
     petMotionTimer = setTimeout(resetAstraWalk, 1900);
   }
@@ -1140,13 +1140,13 @@
 
   function claimDaily() {
     if (Date.now() - st.lastDaily < 86400000) return alert("⏳ Ежедневный бонус уже получен! Возвращайся завтра.");
-    st.lastDaily = Date.now(); st.stars += 40; addXP(25); save();
-    alert("🎁 Ты забрал ежедневный бонус: +40 ⭐ и +25 XP!");
+    st.lastDaily = Date.now(); st.stars += 20; addXP(15); save();
+    alert("🎁 Ты забрал ежедневный бонус: +20 ⭐ и +15 XP!");
   }
 
   function copyRef() {
     if (navigator.clipboard) navigator.clipboard.writeText("Заходи в GachaStar! Мой ID: " + UID);
-    if (!st.refClaimed) { st.refClaimed = true; st.stars += 30; save(); alert("🔗 ID скопирован! Бонус +30 ⭐ зачислен!"); }
+    if (!st.refClaimed) { st.refClaimed = true; st.stars += 10; save(); alert("🔗 ID скопирован! Бонус +10 ⭐ зачислен!"); }
     else alert("🔗 Твой ID (" + UID + ") скопирован!");
   }
 
@@ -1263,7 +1263,7 @@
   function spawnBubble() {
     const box = document.getElementById("aqua-list"), b = document.createElement("div");
     b.className = "gold-bub"; b.innerText = "⭐"; b.style.left = (10 + Math.random()*75) + "%";
-    b.onclick = () => { b.remove(); st.stars += 10; addXP(5); save(); document.getElementById("fish-status").innerText = "🫧 Ты лопнул золотой пузырёк (+10 ⭐)!"; };
+    b.onclick = () => { b.remove(); const today = new Date().toDateString(); if (st.bubbleRewardDate !== today) { st.bubbleRewardDate = today; st.bubbleRewardCount = 0; } if ((st.bubbleRewardCount || 0) >= 10) { document.getElementById("fish-status").innerText = "🫧 На сегодня все бонусные пузырьки собраны. Возвращайся завтра!"; return; } st.bubbleRewardCount = (st.bubbleRewardCount || 0) + 1; st.stars += 2; addXP(2); save(); document.getElementById("fish-status").innerText = "🫧 Ты лопнул золотой пузырёк (+2 ⭐)!"; };
     box.appendChild(b); setTimeout(() => b.remove(), 6000);
   }
 
@@ -1430,9 +1430,9 @@
 
   function drawQuests() {
     const qs = [
-      { id: "q1", t: "🍤 Покорми рыбок 3 раза", cur: st.qFeed, max: 3, rew: 25 },
-      { id: "q2", t: "🎰 Сделай 3 крутки карточек", cur: st.qSpin, max: 3, rew: 35 },
-      { id: "q3", t: "💣 Сыграй 1 PvP-битву", cur: st.qPvp, max: 1, rew: 40 }
+      { id: "q1", t: "🍤 Покорми рыбок 3 раза", cur: st.qFeed, max: 3, rew: 10 },
+      { id: "q2", t: "🎰 Сделай 3 крутки карточек", cur: st.qSpin, max: 3, rew: 15 },
+      { id: "q3", t: "💣 Сыграй 1 PvP-битву", cur: st.qPvp, max: 1, rew: 20 }
     ];
     document.getElementById("quest-list").innerHTML = qs.map(q => {
       const done = st.qDone[q.id], ok = q.cur >= q.max;
@@ -1464,11 +1464,11 @@
 
 
   const WORLD_EVENTS = [
-    {t:"🌠 Звёздный дождь",d:"Сегодня над GachaStar пролетает звёздный дождь. Персонажи загадали желания!",r:35},
-    {t:"📦 Посылка без адреса",d:"У двери твоей комнаты появилась загадочная коробка. Кажется, внутри что-то полезное.",r:30},
-    {t:"🐾 День хорошего настроения",d:"Сегодня персонажи особенно общительные. Загляни к ним и подними им настроение!",r:25},
-    {t:"🪄 Маленькое чудо",d:"В мире GachaStar сегодня немного магии. Кто знает, какие секреты откроются?",r:40},
-    {t:"🌙 Тихая ночь",d:"Ночью кто-то оставил для тебя небольшой подарок. Забери его!",r:30}
+    {t:"🌠 Звёздный дождь",d:"Сегодня над GachaStar пролетает звёздный дождь. Персонажи загадали желания!",r:15},
+    {t:"📦 Посылка без адреса",d:"У двери твоей комнаты появилась загадочная коробка. Кажется, внутри что-то полезное.",r:12},
+    {t:"🐾 День хорошего настроения",d:"Сегодня персонажи особенно общительные. Загляни к ним и подними им настроение!",r:10},
+    {t:"🪄 Маленькое чудо",d:"В мире GachaStar сегодня немного магии. Кто знает, какие секреты откроются?",r:15},
+    {t:"🌙 Тихая ночь",d:"Ночью кто-то оставил для тебя небольшой подарок. Забери его!",r:10}
   ];
   const WORLD_ROOM_SHOP = [
     {id:"sofa",name:"Мягкий диван",ico:"🛋️",price:90},
@@ -1538,8 +1538,8 @@
     if(st.worldBoxDate===new Date().toDateString())return;
     const prize=worldBoxPrize();st.worldBoxDate=new Date().toDateString();st.worldBoxPick=i;
     const found=i===prize;
-    if(found){st.stars+=35;addXP(15);document.getElementById("world-find-status").innerText="🌟 Нашла! В коробочке +35 ⭐ и +15 XP!";}
-    else{st.stars+=5;document.getElementById("world-find-status").innerText="📦 Здесь только маленький утешительный подарок: +5 ⭐. Попробуй завтра!";}
+    if(found){st.stars+=15;addXP(10);document.getElementById("world-find-status").innerText="🌟 Нашла! В коробочке +15 ⭐ и +10 XP!";}
+    else{st.stars+=3;document.getElementById("world-find-status").innerText="📦 Здесь маленький утешительный подарок: +3 ⭐. Попробуй завтра!";}
     for(let n=0;n<3;n++){const b=document.getElementById("world-box-"+n);b.disabled=true;b.innerText=n===prize?"⭐":"📦";}
     save();
   }
@@ -1587,7 +1587,7 @@
     st.astraBond = Math.min(1000, (st.astraBond || 0) + points);
     const after = Math.floor(st.astraBond / 10);
     if (after > before && after > 0) {
-      st.mail.push({id:"bond_"+after,title:"💗 Новая ступень дружбы",text:"Астра стала тебе ещё ближе! Уровень дружбы: "+(after+1)+".",reward:after*5,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+      st.mail.push({id:"bond_"+after,title:"💗 Новая ступень дружбы",text:"Астра стала тебе ещё ближе! Уровень дружбы: "+(after+1)+".",reward:after*2,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
     }
     save();
   }
@@ -1603,7 +1603,7 @@
     const mailbox = document.getElementById("mailbox-list");
     mailbox.innerHTML = st.mail.length ? st.mail.slice().reverse().map(m => '<div class="mail-row"><b>'+m.title+'</b><p>'+m.text+'</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted)">'+(m.date||"")+' • '+(m.claimed?"Получено":"Подарок: "+m.reward+" ⭐")+'</span>'+(m.claimed?'<b style="color:#22c55e">✓</b>':'<button class="btn btn-s" onclick="claimMail(\''+m.id+'\')">Забрать</button>')+'</div></div>').join("") : '<p style="font-size:12px;color:var(--muted);text-align:center">Пока писем нет. Загляни позже!</p>';
     const today = new Date().toDateString();
-    const rewards = [20,30,40,50,60,80,150];
+    const rewards = [10,15,20,25,30,35,50];
     const claimedToday = st.loginClaimDate === today;
     document.getElementById("login-calendar").innerHTML = rewards.map((r,i) => '<div class="calendar-day '+(i<st.loginStreak?'done':'')+'"><b>День '+(i+1)+'</b><div style="font-size:17px;margin:3px 0">'+(i===6?'🎁':'⭐')+'</div><span>+'+r+' ⭐</span></div>').join("");
     document.getElementById("login-streak").innerText = "Серия: "+st.loginStreak+" дней";
@@ -1622,7 +1622,7 @@
     const today=new Date().toDateString(); if(st.loginClaimDate===today)return;
     const yesterday=new Date(Date.now()-86400000).toDateString();
     st.loginStreak = st.loginLastDate===yesterday ? (st.loginStreak%7)+1 : 1;
-    const rewards=[20,30,40,50,60,80,150], reward=rewards[st.loginStreak-1];
+    const rewards=[10,15,20,25,30,35,50], reward=rewards[st.loginStreak-1];
     st.loginLastDate=today; st.loginClaimDate=today; st.stars+=reward; addXP(15+st.loginStreak*3); save();
     alert("🗓️ День "+st.loginStreak+"! Получено +"+reward+" ⭐ и XP!");
   }
@@ -1745,10 +1745,10 @@
     screen.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function closeAstraGame(){document.getElementById("astra-game-screen").hidden=true;activeAstraGame="";memoryVisible=false;}
-  function catchAstraStar(){if(activeAstraGame!=="catch")return;catchCount++;const p=document.getElementById("catch-progress");if(p)p.innerText=catchCount+" / 5";const stage=document.getElementById("astra-game-stage");if(catchCount>=5){stage.innerHTML='<div style="font-size:42px">🌟✨🌟</div><b>Все звёзды пойманы!</b>';finishAstraMiniGame("catch",12+Math.floor(Math.random()*9),"Ты поймала все 5 звёзд!");}else{const btn=stage.querySelector(".catch-star-btn");if(btn){btn.style.transform="translate("+((catchCount%2)?28:-24)+"px,"+((catchCount%2)?-10:12)+"px) rotate("+((catchCount*37)%70-35)+"deg)";btn.innerText=catchCount%2?"🌟":"⭐";}}}
-  function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px">💗</div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px">🐾</div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?18:6,good?"Настроение угадано!":"Попытка засчитана!");}
+  function catchAstraStar(){if(activeAstraGame!=="catch")return;catchCount++;const p=document.getElementById("catch-progress");if(p)p.innerText=catchCount+" / 5";const stage=document.getElementById("astra-game-stage");if(catchCount>=5){stage.innerHTML='<div style="font-size:42px">🌟✨🌟</div><b>Все звёзды пойманы!</b>';finishAstraMiniGame("catch",5+Math.floor(Math.random()*5),"Ты поймала все 5 звёзд!");}else{const btn=stage.querySelector(".catch-star-btn");if(btn){btn.style.transform="translate("+((catchCount%2)?28:-24)+"px,"+((catchCount%2)?-10:12)+"px) rotate("+((catchCount*37)%70-35)+"deg)";btn.innerText=catchCount%2?"🌟":"⭐";}}}
+  function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px">💗</div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px">🐾</div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?10:3,good?"Настроение угадано!":"Попытка засчитана!");}
   function hideAstraMemory(){if(activeAstraGame!=="memory"||!memoryVisible)return;memoryVisible=false;document.getElementById("astra-game-stage").innerHTML='<div style="width:100%;text-align:center;font-size:13px">Какой символ ты запомнила?</div>'+MINI_MEMORY_SYMBOLS.map((x,i)=>'<button class="game-choice" onclick="answerAstraMemory('+i+')">'+x+'</button>').join("");}
-  function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"🎉":"💫")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?20:5,good?"Память не подвела!":"Попытка завершена!");}
+  function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"🎉":"💫")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?12:3,good?"Память не подвела!":"Попытка завершена!");}
 
 
   const ASTRA_RECIPES = [
@@ -1814,12 +1814,12 @@
   function removeLocalFriend(index){if(!Array.isArray(st.localFriends))return;st.localFriends.splice(index,1);save();}
   function setAstraTrait(id){const t=ASTRA_TRAITS.find(x=>x.id===id);if(!t)return;st.petTrait=id;save();showPetMessage(t.line);}
   function generateAstraDream(){const dreams=["Астре приснилось, что вы вместе собирали упавшие звёзды.","Астра увидела во сне огромный сад из цветов и мягких облаков.","Астре приснилась тёплая комната, где всегда ждут друзья.","Астра летала среди планет и нашла сияющий кристалл."];const d=dreams[(Date.now()+st.petDreams.length)%dreams.length];st.petDreams.push(d);st.petDreams=st.petDreams.slice(-20);save();addAstraDiary(d);document.getElementById("astra-dream").innerText=d;}
-  function claimAstraSeason(season){if(st.eventClaimed===season)return;st.eventClaimed=season;st.stars+=25;addXP(10);save();addAstraDiary("Получена награда сезонного события: "+season+".");}
+  function claimAstraSeason(season){if(st.eventClaimed===season)return;st.eventClaimed=season;st.stars+=10;addXP(10);save();addAstraDiary("Получена награда сезонного события: "+season+".");}
 
   function ensureWelcomeMail() {
     if(st.mailWelcomeSent)return;
     st.mailWelcomeSent=true;
-    st.mail.push({id:"welcome_"+UID,title:"🌟 Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:50,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+    st.mail.push({id:"welcome_"+UID,title:"🌟 Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
   }
   ensureWelcomeMail();
 
