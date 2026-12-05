@@ -148,6 +148,35 @@
     .pet-accessory-display{position:absolute;z-index:5;left:50%;top:25px;transform:translateX(-50%);font-size:35px;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
     .pet-evolution-label{position:absolute;z-index:5;right:8px;bottom:8px;background:#201638dd;border:1px solid #ffd166;border-radius:20px;padding:5px 9px;font-size:10px;color:#ffd166}
     .mini-game-result{font-size:11px;text-align:center;color:var(--gold);min-height:18px;margin-top:7px}
+    .room-illustration{height:205px;min-height:205px;padding:0;overflow:hidden;background:linear-gradient(180deg,#30264f 0%,#6e5689 72%,#9a7892 73%);border:1px solid #aa91c9;position:relative}
+    .room-window{position:absolute;top:24px;left:18px;width:66px;height:76px;border:5px solid #d6c6ef;border-radius:8px;background:linear-gradient(145deg,#283d70,#8ab4d6);box-shadow:0 0 16px #a9c8ff66}
+    .room-window:before,.room-window:after{content:"";position:absolute;background:#d6c6ef}.room-window:before{width:4px;top:0;bottom:0;left:27px}.room-window:after{height:4px;left:0;right:0;top:33px}
+    .room-window i{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff1b8;right:7px;top:8px;box-shadow:0 0 12px #fff1b8}
+    .room-wall-art{position:absolute;right:13px;top:20px;color:#e8d9ff99;font-size:9px;letter-spacing:2px}
+    .room-furniture{position:absolute;z-index:2;left:10px;right:10px;bottom:28px;height:105px;display:flex;align-items:flex-end;justify-content:space-around;gap:8px}
+    .room-piece{position:relative;display:block;flex:0 0 auto;filter:drop-shadow(0 5px 3px #17102466)}
+    .room-bed{width:82px;height:48px;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#f2d9ff 0 35%,#9d78bd 36%);border-bottom:7px solid #65477f}
+    .room-bed:before{content:"";position:absolute;left:8px;top:-10px;width:30px;height:18px;border-radius:8px;background:#fff0fa}
+    .room-sofa{width:90px;height:39px;border-radius:15px 15px 7px 7px;background:linear-gradient(#e9a9d0,#a34f94);border-bottom:8px solid #663a71}
+    .room-sofa:before{content:"";position:absolute;left:-7px;right:-7px;bottom:0;height:26px;border-radius:12px;background:#c879b5;z-index:-1}
+    .room-books{width:45px;height:55px;border-bottom:7px solid #8a674e;background:linear-gradient(90deg,#e7b66b 0 30%,#87b6d2 30% 60%,#c68cb7 60%);border-radius:3px 3px 0 0}
+    .room-lamp-piece{width:38px;height:65px}
+    .room-lamp-piece:before{content:"";position:absolute;left:5px;top:0;width:29px;height:27px;border-radius:50% 50% 8px 8px;background:#ffe8a6;box-shadow:0 0 18px #ffe8a688}
+    .room-lamp-piece:after{content:"";position:absolute;left:16px;top:25px;width:7px;height:34px;background:#c8b3e2;box-shadow:0 32px 0 8px #705b86}
+    .room-plush{width:43px;height:43px;border-radius:48% 48% 42% 42%;background:#e5b6d4;border:3px solid #f6d8ed}
+    .room-plush:before{content:"•  •";white-space:pre;position:absolute;left:9px;top:13px;color:#56344e;font-size:13px}
+    .room-plant{width:36px;height:40px;border-radius:4px 4px 10px 10px;background:linear-gradient(#bd8b69 0 55%,#8d5b50 56%);clip-path:polygon(15% 48%,85% 48%,100% 100%,0 100%)}
+    .room-plant:before{content:"";position:absolute;left:8px;top:-18px;width:23px;height:30px;border-radius:100% 0 100% 0;background:#77bd91;transform:rotate(-25deg);box-shadow:-12px 7px 0 -3px #4d9d78,10px 10px 0 -3px #9bd39b}
+    .room-cloud{width:70px;height:25px;border-radius:30px;background:#e6e3ff;box-shadow:10px -12px 0 -2px #e6e3ff,-12px -8px 0 -4px #e6e3ff}
+    .room-moon{width:42px;height:42px;border-radius:50%;background:#ffe5a0;box-shadow:inset -10px -2px 0 #c6a9dc,0 0 15px #ffe5a077}
+    .room-floor-rug{position:absolute;z-index:1;bottom:22px;left:20%;width:60%;height:20px;border-radius:50%;background:#c78eb766;border:2px solid #e8c1e866}
+    .astra-game-screen{margin-top:12px;padding:12px;border:1px solid #9476ba;border-radius:15px;background:linear-gradient(160deg,#211b3c,#44305f)}
+    .astra-game-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--gold)}
+    .astra-game-instructions{text-align:center;font-size:12px;min-height:34px;margin:10px 0}
+    .astra-game-stage{min-height:150px;border-radius:13px;background:radial-gradient(circle at 50% 20%,#62518b,#241d43 72%);border:1px solid #76629f;position:relative;padding:12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+    .catch-star-btn{font-size:42px;width:66px;height:66px;border-radius:50%;border:2px solid #ffe7a0;background:#59457c;box-shadow:0 0 20px #ffe38b66}
+    .game-choice{min-width:64px;min-height:54px;font-size:25px;border-radius:12px;border:1px solid #a68bc9;background:#51406f;color:white}
+    .game-meter{width:100%;height:9px;border-radius:9px;background:#17132a;overflow:hidden;margin:6px 0}.game-meter span{display:block;height:100%;background:#f7d56d;width:0}
 
   </style>
 </head>
@@ -273,18 +302,23 @@
     </div>
     <div class="feature-card">
       <div class="feature-title">🏡 КОМНАТА АСТРЫ</div>
-      <div class="astra-room-scene"><div id="astra-room-items" class="astra-room-items">🪟 🛏️</div></div>
+      <div class="astra-room-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">ASTRA’S ROOM</div><div id="astra-room-items" class="room-furniture"><div class="room-piece room-bed"></div><div class="room-piece room-plant"></div></div><div class="world-floor"></div></div>
       <div id="astra-room-shop" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🎮 МИНИ-ИГРЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">У каждой игры отдельная награда раз в день.</p>
+      <div class="feature-title">🎮 ИГРОВАЯ КОМНАТА АСТРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Выбери игру — откроется отдельное игровое поле. За каждую игру награда раз в день.</p>
       <div class="astra-extra-grid">
-        <div class="astra-extra-item"><b>🌟 Лови звезду</b><p>Поймай звёздочку!</p><button class="btn btn-s" onclick="playAstraMiniGame('catch')">Играть</button></div>
-        <div class="astra-extra-item"><b>🔮 Угадай настроение</b><p>Какое настроение у Астры?</p><div style="display:flex;gap:4px"><button class="btn btn-s" onclick="playAstraMiniGame('mood',0)">😸</button><button class="btn btn-s" onclick="playAstraMiniGame('mood',1)">😴</button><button class="btn btn-s" onclick="playAstraMiniGame('mood',2)">😾</button></div></div>
-        <div class="astra-extra-item" style="grid-column:1/-1"><b>🧠 Запомни символ</b><p id="memory-game-prompt">Нажми «Показать символ»</p><button class="btn btn-s" onclick="showAstraMemorySymbol()">Показать символ</button><div style="display:flex;gap:5px;margin-top:6px"><button class="btn btn-s" onclick="guessAstraMemory(0)">⭐</button><button class="btn btn-s" onclick="guessAstraMemory(1)">🌙</button><button class="btn btn-s" onclick="guessAstraMemory(2)">💎</button></div></div>
+        <div class="astra-extra-item"><b>🌟 Лови звёзды</b><p>Поймай 5 звёзд на поле!</p><button class="btn btn-s" onclick="openAstraGame('catch')">Начать игру</button></div>
+        <div class="astra-extra-item"><b>🔮 Настроение Астры</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
+        <div class="astra-extra-item" style="grid-column:1/-1"><b>🧠 Проверка памяти</b><p>Запомни символ и найди его после скрытия.</p><button class="btn btn-s" onclick="openAstraGame('memory')">Начать игру</button></div>
       </div>
-      <div id="astra-mini-result" class="mini-game-result"></div>
+      <div id="astra-game-screen" class="astra-game-screen" hidden>
+        <div class="astra-game-top"><b id="astra-game-title">Игра</b><button class="btn btn-s" onclick="closeAstraGame()">Закрыть ✕</button></div>
+        <p id="astra-game-instructions" class="astra-game-instructions"></p>
+        <div id="astra-game-stage" class="astra-game-stage"></div>
+        <div id="astra-game-result" class="mini-game-result"></div>
+      </div>
     </div>
     <div class="feature-card">
       <div class="feature-title">📖 ДНЕВНИК АСТРЫ</div>
@@ -416,7 +450,7 @@
     </div>
     <div class="card">
       <div class="title">🏡 ТВОЙ УГОЛОК</div>
-      <div class="world-scene"><div class="world-furniture" id="world-room-items"><span>🪟</span><span>🪴</span></div><div class="world-floor"></div></div>
+      <div class="world-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">GACHASTAR HOME</div><div class="room-furniture" id="world-room-items"><div class="room-piece room-plant"> </div></div><div class="world-floor"></div></div>
       <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Покупай предметы за звёзды — они останутся у тебя.</p>
       <div id="world-room-shop"></div>
     </div>
@@ -1371,7 +1405,7 @@
     document.getElementById("world-event-text").innerText=ev.d;
     const eb=document.getElementById("world-event-btn");
     eb.disabled=st.worldEventClaimed; eb.innerText=st.worldEventClaimed?"Награда получена ✓":"Забрать +"+ev.r+" ⭐";
-    document.getElementById("world-room-items").innerHTML='<span>🪟</span><span>🪴</span>'+st.worldRoomItems.map(id=>{const x=WORLD_ROOM_SHOP.find(a=>a.id===id);return x?'<span title="'+x.name+'">'+x.ico+'</span>':""}).join("");
+    document.getElementById("world-room-items").innerHTML=st.worldRoomItems.map(id=>{const cls={sofa:"room-sofa",lamp:"room-lamp-piece",books:"room-books",plush:"room-plush",plant:"room-plant",moon:"room-moon"}[id];return cls?'<div class="room-piece '+cls+'" title="'+(WORLD_ROOM_SHOP.find(a=>a.id===id)?.name||"")+'"></div>':""}).join("")+'<div class="room-floor-rug"></div>';
     document.getElementById("world-room-shop").innerHTML=WORLD_ROOM_SHOP.map(x=>{
       const owned=st.worldRoomItems.includes(x.id);
       return '<div class="item"><div><b>'+x.ico+' '+x.name+'</b><br><span style="font-size:11px;color:var(--muted)">'+(owned?"Уже в твоей комнате":"Украшение для комнаты")+'</span></div>'+(owned?'<b style="color:#10b981">Есть ✓</b>':'<button class="btn btn-s" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
@@ -1560,7 +1594,7 @@
       ASTRA_ACCESSORIES.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraAccessory===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'accessory\',\''+x.id+'\')">'+(st.astraAccessory===x.id?"Выбрано ✓":x.price===0||st.ownedAstraAccessories?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("");
     }
     const room=document.getElementById("astra-room-items");
-    if(room)room.innerHTML='🪟 '+(st.astraRoomItems||[]).map(id=>{const x=ASTRA_ROOM.find(a=>a.id===id);return x?'<span title="'+x.name+'">'+x.ico+'</span>':""}).join(" ")+' 🧸';
+    if(room){const classes={bed:"room-bed",books:"room-books",lamp:"room-lamp-piece",plush:"room-plush",cloud:"room-cloud",plant:"room-plant"};room.innerHTML=(st.astraRoomItems||[]).map(id=>{const x=ASTRA_ROOM.find(a=>a.id===id),cls=classes[id];return x&&cls?'<div class="room-piece '+cls+'" title="'+x.name+'"></div>':""}).join("")+'<div class="room-floor-rug"></div>';}
     const shop=document.getElementById("astra-room-shop");
     if(shop)shop.innerHTML=ASTRA_ROOM.map(x=>{const owned=(st.astraRoomItems||[]).includes(x.id);return '<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(owned?"Уже в комнате":x.price+" ⭐")+'</span><button class="btn btn-s" '+(owned?"disabled":"onclick=\"buyAstraRoomItem('"+x.id+"')\"")+'>'+(owned?"Куплено ✓":"Купить")+'</button></div>'}).join("");
     const diary=document.getElementById("astra-diary");
@@ -1608,25 +1642,22 @@
     st.miniGameClaims[id]=true;st.stars+=reward;addXP(8);save();
     const out=document.getElementById("astra-mini-result");if(out)out.innerText=message+" +"+reward+" ⭐";
   }
-  function playAstraMiniGame(id,choice) {
+  let activeAstraGame="",catchCount=0,moodAnswer=0,memoryAnswer=-1,memoryVisible=false;
+  function openAstraGame(id) {
     renderAstraMiniState();
-    if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
-    if(id==="catch"){const reward=8+Math.floor(Math.random()*8);finishAstraMiniGame(id,reward,"🌟 Ты поймала звезду!");}
-    if(id==="mood"){const target=(new Date().getDate()+new Date().getMonth())%3;const good=Number(choice)===target;finishAstraMiniGame(id,good?15:5,good?"💗 Ты угадала настроение!":"Астра всё равно благодарит за игру!");}
+    const screen=document.getElementById("astra-game-screen"),stage=document.getElementById("astra-game-stage"),title=document.getElementById("astra-game-title"),hint=document.getElementById("astra-game-instructions"),out=document.getElementById("astra-game-result");
+    if(st.miniGameClaims[id]){alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");return;}
+    activeAstraGame=id;out.innerText="";screen.hidden=false;
+    if(id==="catch"){catchCount=0;title.innerText="🌟 Лови звёзды";hint.innerText="Нажимай на звёздочку 5 раз, пока она появляется на поле.";stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Поймано: <b id="catch-progress">0 / 5</b></div><button class="catch-star-btn" onclick="catchAstraStar()">⭐</button>';}
+    if(id==="mood"){moodAnswer=(new Date().getDate()+new Date().getMonth())%3;const clues=["Астра сегодня полна энергии и хочет играть!","Астра зевает и мечтает немного поспать.","Астра немного сердится и хочет побыть одна."];title.innerText="🔮 Настроение Астры";hint.innerText=clues[moodAnswer];stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Какое у неё настроение?</div>'+["😸 Весёлая","😴 Сонная","😾 Сердитая"].map((x,i)=>'<button class="game-choice" onclick="answerAstraMood('+i+')">'+x+'</button>').join("");}
+    if(id==="memory"){memoryAnswer=(new Date().getDate()*7+new Date().getMonth())%3;memoryVisible=true;title.innerText="🧠 Проверка памяти";hint.innerText="Запомни символ, затем нажми «Скрыть» и выбери его из вариантов.";stage.innerHTML='<div id="memory-symbol" style="font-size:58px;width:100%;text-align:center">'+MINI_MEMORY_SYMBOLS[memoryAnswer]+'</div><button class="btn btn-s" onclick="hideAstraMemory()">Скрыть символ</button>';}
+    screen.scrollIntoView({behavior:"smooth",block:"center"});
   }
-  function showAstraMemorySymbol() {
-    renderAstraMiniState();
-    if(st.miniGameClaims.memory)return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
-    astraMemoryTarget=(new Date().getDate()*7+new Date().getMonth())%3;astraMemoryShown=true;
-    const el=document.getElementById("memory-game-prompt");if(el)el.innerText="Запомни: "+MINI_MEMORY_SYMBOLS[astraMemoryTarget];
-  }
-  function guessAstraMemory(choice) {
-    if(!astraMemoryShown)return alert("Сначала нажми «Показать символ»!");
-    astraMemoryShown=false;
-    const good=Number(choice)===astraMemoryTarget;
-    const el=document.getElementById("memory-game-prompt");if(el)el.innerText=good?"Верно! 🎉":"Не угадала — попробуй завтра!";
-    finishAstraMiniGame("memory",good?20:5,good?"🧠 Отличная память!":"Хорошая попытка!");
-  }
+  function closeAstraGame(){document.getElementById("astra-game-screen").hidden=true;activeAstraGame="";memoryVisible=false;}
+  function catchAstraStar(){if(activeAstraGame!=="catch")return;catchCount++;const p=document.getElementById("catch-progress");if(p)p.innerText=catchCount+" / 5";const stage=document.getElementById("astra-game-stage");if(catchCount>=5){stage.innerHTML='<div style="font-size:42px">🌟✨🌟</div><b>Все звёзды пойманы!</b>';finishAstraMiniGame("catch",12+Math.floor(Math.random()*9),"Ты поймала все 5 звёзд!");}else{const btn=stage.querySelector(".catch-star-btn");if(btn){btn.style.transform="translate("+((catchCount%2)?28:-24)+"px,"+((catchCount%2)?-10:12)+"px) rotate("+((catchCount*37)%70-35)+"deg)";btn.innerText=catchCount%2?"🌟":"⭐";}}}
+  function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px">💗</div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px">🐾</div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?18:6,good?"Настроение угадано!":"Попытка засчитана!");}
+  function hideAstraMemory(){if(activeAstraGame!=="memory"||!memoryVisible)return;memoryVisible=false;document.getElementById("astra-game-stage").innerHTML='<div style="width:100%;text-align:center;font-size:13px">Какой символ ты запомнила?</div>'+MINI_MEMORY_SYMBOLS.map((x,i)=>'<button class="game-choice" onclick="answerAstraMemory('+i+')">'+x+'</button>').join("");}
+  function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"🎉":"💫")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?20:5,good?"Память не подвела!":"Попытка завершена!");}
 
   function ensureWelcomeMail() {
     if(st.mailWelcomeSent)return;
