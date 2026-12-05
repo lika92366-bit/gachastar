@@ -234,10 +234,13 @@
     .entry-welcome strong { display:block; color:#ff0000; font-size:17px; margin-bottom:5px; letter-spacing:.5px; }
     .entry-welcome span { color:#ffffff; font-size:12px; }
     @keyframes welcomePop { 0% { opacity:0; transform:translate(-50%,-24px) scale(.92); } 12%,78% { opacity:1; transform:translate(-50%,0) scale(1); } 100% { opacity:0; transform:translate(-50%,-12px) scale(.98); } }
+    .music-float{position:fixed;top:10px;right:12px;z-index:99999;width:44px;height:44px;border:1px solid #ff0000;border-radius:50%;background:#080000;color:#fff;font-size:20px;box-shadow:0 0 12px rgba(255,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+    .music-float:active{transform:scale(.94)}
   </style>
 </head>
 <body>
   <div class="entry-sparkles" id="entry-sparkles" aria-hidden="true"></div>
+  <button id="music-toggle" class="music-float" onclick="toggleMusic()" aria-label="Включить или выключить музыку" title="Музыка">🎵</button>
   <div class="header"><h1>✨ GachaStar ✨</h1><p id="hi">Привет!</p></div>
   <div id="t-prof" class="tab active">
     <div class="card" id="profile-main-card">
@@ -652,13 +655,6 @@
       </div>
     </div>
 
-    <div class="feature-card" id="gachastar-music">
-      <div class="feature-title">🎵 МУЗЫКА GACHASTAR</div>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px">Включи фоновую мелодию или выключи её в любой момент.</p>
-      <button class="btn" id="music-toggle" onclick="toggleMusic()" style="display:block;width:100%">🎵 Включить мелодию</button>
-      <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:9px">Звук запускается только после нажатия.</p>
-    </div>
-
     <div class="feature-card" id="gachastar-support">
       <div class="feature-title">💜 ПОДДЕРЖАТЬ GACHASTAR ⭐</div>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px">
@@ -1045,7 +1041,11 @@
 
   function updateMusicButton() {
     const btn = document.getElementById("music-toggle");
-    if (btn) btn.innerText = musicOn ? "🔇 Выключить мелодию" : "🎵 Включить мелодию";
+    if (btn) {
+      btn.innerText = musicOn ? "🔇" : "🎵";
+      btn.title = musicOn ? "Выключить мелодию" : "Включить мелодию";
+      btn.setAttribute("aria-label", btn.title);
+    }
   }
 
   async function startMusic(saveChoice = false) {
