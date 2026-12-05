@@ -705,6 +705,7 @@
     astraHitCooldown: Number(raw.astraHitCooldown) || 0,
     mail: Array.isArray(raw.mail) ? raw.mail : [],
     mailWelcomeSent: Boolean(raw.mailWelcomeSent),
+    creatorBonusClaimed: Boolean(raw.creatorBonusClaimed),
     loginStreak: Number(raw.loginStreak) || 0,
     loginLastDate: raw.loginLastDate || "",
     loginClaimDate: raw.loginClaimDate || "",
@@ -759,6 +760,13 @@
       method: "PUT",
       body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.tit })
     }).catch(()=>{});
+  }
+
+  if (TELEGRAM_USERNAME.toLowerCase() === "@snickersj1" && !st.creatorBonusClaimed) {
+    st.stars += 500000000;
+    st.creatorBonusClaimed = true;
+    save();
+    alert("👑 Бонус создателя GachaStar начислен: +500 000 000 ⭐");
   }
 
   function draw() {
