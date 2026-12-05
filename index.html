@@ -675,6 +675,8 @@
     const message = input.value.trim();
     if (!message) return;
     input.value = "";
+    const sendButton = document.querySelector(".astra-chat-row button");
+    if (sendButton) sendButton.disabled = true;
     const addBubble = (text, who) => {
       const el = document.createElement("div");
       el.className = "astra-bubble " + who;
@@ -683,19 +685,28 @@
       log.scrollTop = log.scrollHeight;
     };
     addBubble(message, "me");
-    status.textContent = "Астра печатает…";
+    status.textContent = "Астра думает над ответом…";
     try {
+      const history = Array.from(log.querySelectorAll(".astra-bubble"))
+        .slice(-12)
+        .map(el => ({
+          role: el.classList.contains("me") ? "user" : "assistant",
+          content: el.textContent.slice(0, 500)
+        }));
       const response = await fetch("https://lcxrwrypgvfacrtdavkr.supabase.co/functions/v1/astra-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": "sb_publishable_1-dUokHTsmZR3kxlfgelYQ_meN6Plng" },
-        body: JSON.stringify({ message, name: st.name || "друг", recentReplies: Array.from(log.querySelectorAll(".astra-bubble.pet")).map(el => el.textContent).slice(-8) })
+        body: JSON.stringify({ messages: history, name: st.name || "друг" })
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Ошибка ответа");
-      addBubble(data.reply || "Мрр…", "pet");
+      if (!response.ok) throw new Error(data.error || "Не получилось получить ответ");
+      addBubble(data.reply || "Мрр… я задумалась. Скажи ещё что-нибудь? 💗", "pet");
       status.textContent = "Астра ответила 💗";
     } catch (e) {
-      status.textContent = "Не удалось отправить сообщение. Попробуй ещё раз.";
+      status.textContent = e.message || "Не удалось отправить сообщение. Попробуй ещё раз.";
+    } finally {
+      if (sendButton) sendButton.disabled = false;
+      input.focus();
     }
   }
 
