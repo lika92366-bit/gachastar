@@ -192,7 +192,7 @@
     <button onclick="go('shop',this)"><span>🛍️</span>Магазин</button>
   </nav>
 <script>
-  const DB = "https://firebaseio.com"; 
+  const DB = "https://gachastar-2ffe2-default-rtdb.firebaseio.com"; 
   const tg = window.Telegram?.WebApp; 
   if (tg) tg.expand();
   const u = tg?.initDataUnsafe?.user || { id: 10000 + Math.floor(Math.random()*90000), first_name: "Астра" };
@@ -219,7 +219,7 @@
     { bg: "#0b1526", card: "#12223d", card2: "#193054" }
   ];
 
-  let raw = JSON.parse(localStorage.getItem("gs_v6") || "null") || {};
+  let raw = JSON.parse(localStorage.getItem("gs_v7") || "null") || {};
   let st = {
     stars: Number(raw.stars) || 410,
     unl: Array.isArray(raw.unl) ? raw.unl : ["luni", "kiki", "mik", "noa"],
@@ -264,16 +264,14 @@
   function foodCost() { return [0, 100, 200, 350, 500, 700][st.foodLvl] || 9999; }
 
   function save() {
-    localStorage.setItem("gs_v6", JSON.stringify(st));
+    localStorage.setItem("gs_v7", JSON.stringify(st));
     draw();
-    if (DB !== "https://firebaseio.com" && !DB.includes("ТВОЙ")) {
-      const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
-      const avaToSave = (st.customAva && st.customAva.length < 40000) ? st.customAva : f.img;
-      fetch(DB + "/users/" + UID + ".json", {
-        method: "PUT",
-        body: JSON.stringify({ name: st.name, stars: st.stars, img: avaToSave, tit: st.tit })
-      }).catch(()=>{});
-    }
+    const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
+    const avaToSave = (st.customAva && st.customAva.length < 40000) ? st.customAva : f.img;
+    fetch(DB + "/users/" + UID + ".json", {
+      method: "PUT",
+      body: JSON.stringify({ name: st.name, stars: st.stars, img: avaToSave, tit: st.tit })
+    }).catch(()=>{});
   }
   function draw() {
     document.getElementById("hi").innerText = "Привет, " + st.name + "!";
@@ -474,7 +472,6 @@
     }, 2800);
   }
   async function makeBet() {
-    if (DB === "https://firebaseio.com") return alert("⚠️ Для настоящих боёв между игроками впиши ссылку своей базы Firebase в переменную DB в начале скрипта!");
     const b = parseInt(document.getElementById("bet").value);
     if (!b || b < 10 || st.stars < b) return alert("Неверная ставка (мин. 10 ⭐) или мало звёзд!");
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
@@ -485,15 +482,17 @@
 
   async function loadPvp() {
     const el = document.getElementById("pvp-list");
-    if (DB === "https://firebaseio.com") { el.innerHTML = "<p style='color:var(--pink);font-size:12px;text-align:center;'>Вставь ссылку Firebase в код (строка DB), чтобы видеть вызовы реальных игроков.</p>"; return; }
-    const d = await (await fetch(DB + "/duels.json")).json();
-    if (!d) { el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Открытых вызовов пока нет. Создай свой первым!</p>"; return; }
-    el.innerHTML = Object.entries(d).map(([k, v]) => `
-      <div class="item">
-        <div style="display:flex;align-items:center;"><img src="${v.img || 'Луни.jpg'}" class="top-ava">
-        <div><b>${v.un}</b> (${v.fn}, сила ${v.p})<br><span style="color:var(--gold);font-size:12px">Ставка: ${v.b} ⭐</span></div></div>
-        ${v.uid===UID ? `<button class="btn btn-s" style="background:#475569" onclick="delB('${k}',${v.b})">Отмена</button>` : `<button class="btn btn-s" onclick="accB('${k}')">Принять бой</button>`}
-      </div>`).join("");
+    el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Загрузка вызовов...</p>";
+    try {
+      const d = await (await fetch(DB + "/duels.json")).json();
+      if (!d) { el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Открытых вызовов пока нет. Создай свой первым!</p>"; return; }
+      el.innerHTML = Object.entries(d).map(([k, v]) => `
+        <div class="item">
+          <div style="display:flex;align-items:center;"><img src="${v.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
+          <div><b>${v.un}</b> (${v.fn}, сила ${v.p})<br><span style="color:var(--gold);font-size:12px">Ставка: ${v.b} ⭐</span></div></div>
+          ${v.uid===UID ? `<button class="btn btn-s" style="background:#475569" onclick="delB('${k}',${v.b})">Отмена</button>` : `<button class="btn btn-s" onclick="accB('${k}')">Принять бой</button>`}
+        </div>`).join("");
+    } catch(e) { el.innerHTML = "<p style='color:var(--pink);font-size:12px;text-align:center;'>Ошибка соединения с базой.</p>"; }
   }
 
   async function delB(k, b) { await fetch(DB + "/duels/" + k + ".json", { method: "DELETE" }); st.stars += b; save(); loadPvp(); }
@@ -520,16 +519,18 @@
 
   async function loadTop() {
     const el = document.getElementById("top-list");
-    if (DB === "https://firebaseio.com") { el.innerHTML = "<p style='color:var(--pink);font-size:12px;text-align:center;'>Подключи Firebase в коде, чтобы загрузить рейтинг реальных игроков.</p>"; return; }
-    const d = await (await fetch(DB + "/users.json")).json();
-    if (!d) return;
-    const arr = Object.entries(d).map(([id, x]) => ({ id, ...x })).sort((a, b) => b.stars - a.stars);
-    el.innerHTML = arr.map((x, i) => `
-      <div class="item ${x.id===UID?'me':''}">
-        <div style="display:flex;align-items:center;"><b>${i+1}.</b><img src="${x.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
-        <div><div style="font-weight:bold;font-size:13px;">${x.name}</div><div style="font-size:11px;color:var(--gold);">${x.tit || 'Игрок'}</div></div></div>
-        <b style="color:var(--gold)">${x.stars} ⭐</b>
-      </div>`).join("");
+    el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Загрузка рейтинга...</p>";
+    try {
+      const d = await (await fetch(DB + "/users.json")).json();
+      if (!d) { el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Пока никого нет в рейтинге.</p>"; return; }
+      const arr = Object.entries(d).map(([id, x]) => ({ id, ...x })).sort((a, b) => b.stars - a.stars);
+      el.innerHTML = arr.map((x, i) => `
+        <div class="item ${x.id===UID?'me':''}">
+          <div style="display:flex;align-items:center;"><b>${i+1}.</b><img src="${x.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
+          <div><div style="font-weight:bold;font-size:13px;">${x.name}</div><div style="font-size:11px;color:var(--gold);">${x.tit || 'Игрок'}</div></div></div>
+          <b style="color:var(--gold)">${x.stars} ⭐</b>
+        </div>`).join("");
+    } catch(e) { el.innerHTML = "<p style='color:var(--pink);font-size:12px;text-align:center;'>Ошибка загрузки Топа.</p>"; }
   }
 
   function drawQuests() {
