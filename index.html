@@ -532,34 +532,7 @@
       </div>
     </div>
 
-    <div class="feature-card" id="gachastar-support">
-      <div class="feature-title">💜 ПОДДЕРЖАТЬ GACHASTAR</div>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:4px 0 12px">Если тебе нравится проект, можешь поддержать его Telegram Stars ⭐</p>
-      <div class="hub-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-        <button class="hub-btn" onclick="donateStars(25)"><span>⭐</span><b>25 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" onclick="donateStars(50)"><span>⭐</span><b>50 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" onclick="donateStars(100)"><span>🌟</span><b>100 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" onclick="donateStars(150)"><span>🌟</span><b>150 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" onclick="donateStars(200)"><span>💜</span><b>200 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" onclick="donateStars(300)"><span>💜</span><b>300 звёзд</b><small>Поддержать</small></button>
-        <button class="hub-btn" style="grid-column:1/-1" onclick="donateStars(400)"><span>👑</span><b>400 звёзд</b><small>Большая поддержка</small></button>
-      </div>
-      <p style="font-size:10px;color:var(--muted);text-align:center;margin:10px 0 0">Платежи пока не подключены. При выборе суммы звёзды не списываются.</p>
-    </div>
-
-    <div class="feature-card" id="gachastar-premium">
-      <div class="feature-title">💜 GACHASTAR PREMIUM</div>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:4px 0 12px">Особые возможности и украшения для твоего профиля</p>
-      <div id="premium-status" style="font-size:12px;text-align:center;padding:9px;border-radius:10px;background:var(--soft);margin:8px 0">VIP не активен</div>
-      <div class="item"><div><b>👑 VIP на 7 дней</b><br><span style="font-size:12px;color:var(--muted)">49 ₽ · тест</span></div><button class="btn btn-s" onclick="buyPremiumTest(7)">Тест</button></div>
-      <div class="item"><div><b>💎 VIP на 30 дней</b><br><span style="font-size:12px;color:var(--muted)">99 ₽ · тест</span></div><button class="btn btn-s" onclick="buyPremiumTest(30)">Тест</button></div>
-      <div class="item"><div><b>🌟 VIP на 90 дней</b><br><span style="font-size:12px;color:var(--muted)">249 ₽ · тест</span></div><button class="btn btn-s" onclick="buyPremiumTest(90)">Тест</button></div>
-      <div style="font-size:11px;color:var(--muted);line-height:1.6;margin:10px 2px">✨ Идеи Premium: эксклюзивные рамки и фоны, особый декор комнат, редкие образы питомцев и украшения профиля.</div>
-      <button class="btn btn-s" style="width:100%;opacity:.75" disabled>Покупки пока не подключены</button>
-      <p style="font-size:10px;color:var(--muted);text-align:center;margin:8px 0 0">Цены предварительные. Оплата и выдача VIP пока недоступны.</p>
-    </div>
-
-    <div class="card"><div class="title">✨ НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
+        <div class="card"><div class="title">✨ НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
     <div class="card">
       <div class="title">🏅 ДОСТИЖЕНИЯ</div>
       <div class="badge-grid" id="badges-list"></div>
@@ -744,8 +717,6 @@
     petDreams: Array.isArray(raw.petDreams)?raw.petDreams:[],
     petTrait: raw.petTrait||"playful",
     eventClaimed: raw.eventClaimed||"",
-    premiumUntil: Number(raw.premiumUntil)||0,
-    premiumTestMode: Boolean(raw.premiumTestMode)
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -763,38 +734,6 @@
   function pow(h) { return h.p + (st.bp?.[h.id] || 0); }
   function foodReward() { return 5 + (st.foodLvl - 1) * 2; }
   function foodCost() { return [0, 100, 200, 350, 500, 700][st.foodLvl] || 9999; }
-  function renderPremiumStatus() {
-    const el = document.getElementById("premium-status");
-    if (!el) return;
-    const left = Number(st.premiumUntil) - Date.now();
-    if (left > 0) {
-      const days = Math.ceil(left / 86400000);
-      el.innerHTML = "👑 VIP активен · осталось примерно " + days + " дн." + (st.premiumTestMode ? " <span style='color:var(--muted)'>(тест)</span>" : "");
-    } else {
-      el.textContent = "VIP не активен";
-    }
-  }
-
-  function donateStars(amount) {
-  const message = 'Поддержка на ' + amount + ' Telegram Stars пока не подключена. Сейчас звёзды не списываются. Для настоящего доната нужно подключить платёжный счёт Telegram-бота.';
-  if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.showAlert) {
-    window.Telegram.WebApp.showAlert(message);
-  } else {
-    alert(message);
-  }
-}
-
-function buyPremiumTest(days) {
-    const d = Number(days);
-    if (![7,30,90].includes(d)) return;
-    const base = Math.max(Date.now(), Number(st.premiumUntil)||0);
-    st.premiumUntil = base + d * 86400000;
-    st.premiumTestMode = true;
-    save();
-    renderPremiumStatus();
-    alert("ТЕСТОВЫЙ РЕЖИМ: VIP на " + d + " дней включён только в этом аккаунте и на этом устройстве. Деньги не списывались, Telegram Stars не переводились.");
-  }
-
   function save() {
     st.name = TELEGRAM_NAME;
     st.customAva = "";
@@ -813,7 +752,6 @@ function buyPremiumTest(days) {
     document.getElementById("p-username").innerText = TELEGRAM_USERNAME;
     document.getElementById("p-tit").innerText = st.tit;
     document.getElementById("stars").innerText = st.stars;
-    renderPremiumStatus();
     document.getElementById("p-wl").innerText = `${st.wins} / ${st.losses}`;
     document.getElementById("p-shield").innerText = st.shield ? "Активен 🛡️" : "Нет";
     document.getElementById("p-shield").style.color = st.shield ? "#10b981" : "var(--muted)";
