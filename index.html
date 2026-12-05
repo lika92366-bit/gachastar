@@ -818,6 +818,7 @@
     petSleepUntil: Number(raw.petSleepUntil) || 0,
     petOverfedUntil: Number(raw.petOverfedUntil) || 0,
     petPersonalStates: raw.petPersonalStates && typeof raw.petPersonalStates === "object" ? raw.petPersonalStates : {},
+    petStatsById: raw.petStatsById && typeof raw.petStatsById === "object" ? raw.petStatsById : {},
     champ: raw.champ || "Микаэль",
     themeIdx: Number(raw.themeIdx) || 0,
     qDate: raw.qDate || new Date().toDateString(),
@@ -886,6 +887,20 @@
     petGiftAt: raw.petGiftAt && typeof raw.petGiftAt==="object" ? raw.petGiftAt : {},
     eventClaimed: raw.eventClaimed||"",
   };
+
+  // У каждого питомца собственные голод, усталость и сон.
+  // Старые показатели сохраняем за Астрой.
+  const legacyPetStats = {hunger:Number(st.petHunger),hungerAt:Number(st.petHungerAt)||Date.now(),fatigue:Number(st.petFatigue),fatigueAt:Number(st.petFatigueAt)||Date.now(),sleepUntil:Number(st.petSleepUntil)||0,overfedUntil:Number(st.petOverfedUntil)||0};
+  if (!st.petStatsById.ast) st.petStatsById.ast = legacyPetStats;
+  const petStatDefaults = () => ({hunger:100,hungerAt:Date.now(),fatigue:100,fatigueAt:Date.now(),sleepUntil:0,overfedUntil:0});
+  const petStatMap = {petHunger:"hunger",petHungerAt:"hungerAt",petFatigue:"fatigue",petFatigueAt:"fatigueAt",petSleepUntil:"sleepUntil",petOverfedUntil:"overfedUntil"};
+  Object.keys(petStatMap).forEach((key) => {
+    const statKey=petStatMap[key]; delete st[key];
+    Object.defineProperty(st,key,{enumerable:true,configurable:true,
+      get(){const id=st.companionId||"ast";if(!st.petStatsById[id])st.petStatsById[id]=petStatDefaults();return st.petStatsById[id][statKey];},
+      set(value){const id=st.companionId||"ast";if(!st.petStatsById[id])st.petStatsById[id]=petStatDefaults();st.petStatsById[id][statKey]=Number(value)||0;}
+    });
+  });
 
   // Персональные уровни для аккаунтов создателя и его девушки.
   const accountName = String(TELEGRAM_USERNAME || "").toLowerCase();
