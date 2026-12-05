@@ -708,6 +708,7 @@
     creatorBonusClaimed: Boolean(raw.creatorBonusClaimed),
     girlfriendBonusClaimed: Boolean(raw.girlfriendBonusClaimed),
     asmoNyxBonusClaimed: Boolean(raw.asmoNyxBonusClaimed),
+    asmoNyxExtra50Claimed: Boolean(raw.asmoNyxExtra50Claimed),
     loginStreak: Number(raw.loginStreak) || 0,
     loginLastDate: raw.loginLastDate || "",
     loginClaimDate: raw.loginClaimDate || "",
@@ -783,6 +784,13 @@
     st.asmoNyxBonusClaimed = true;
     save();
     alert("⭐ Бонус игрока @asmo_nyx начислен: +100 ⭐");
+  }
+
+  if (TELEGRAM_USERNAME.toLowerCase() === "@asmo_nyx" && !st.asmoNyxExtra50Claimed) {
+    st.stars += 50;
+    st.asmoNyxExtra50Claimed = true;
+    save();
+    alert("⭐ Дополнительный бонус @asmo_nyx: +50 ⭐");
   }
 
   function draw() {
