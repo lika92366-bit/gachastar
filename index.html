@@ -529,7 +529,6 @@
       <div class="hub-grid">
         <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
-        <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец, гардероб и комната</small></button>
       </div>
     </div>
 
@@ -553,6 +552,9 @@
       <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
       <div class="cosmetic-grid" id="cosmetic-shop"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <button class="hub-btn" style="width:100%;min-height:74px" onclick="go('astra')"><span>🐾</span><b>Астра</b></button>
     </div>
   </div>
 
@@ -838,18 +840,19 @@
     if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
+    const petName = (typeof getCurrentPet === "function" ? getCurrentPet().n : "Питомец");
     if (st.petOverfedUntil > now) {
       walker.classList.add("paused","overfed");
-      showPetMessage("Я обиделась! Не буду с тобой говорить 😾", true, true);
+      showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться 😾", true, true);
     } else if (st.petSleepUntil > now) {
       walker.classList.add("paused","sleeping");
-      showPetMessage("Zzz... 💤", false, true);
+      showPetMessage(petName+" спит... 💤", false, true);
     } else if (st.petFatigue <= 20) {
       walker.classList.add("paused","tired");
-      showPetMessage("Я так устала... 🥱", false, true);
+      showPetMessage(petName+" очень устал(а)... 🥱", false, true);
     } else if (st.petHunger <= 20) {
       walker.classList.add("paused","angry");
-      showPetMessage("где моя еда!ᕙ( ᗒᗣᗕ )ᕗ", true, true);
+      showPetMessage("Где моя еда!ᕙ( ᗒᗣᗕ )ᕗ", true, true);
     } else {
       const bubble=document.getElementById("pet-say");
       if (bubble) { bubble.innerText=""; bubble.classList.remove("angry"); }
@@ -1769,7 +1772,7 @@
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){const allowed=id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;save();}
+  function selectCompanion(id){const allowed=id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}save();}
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
