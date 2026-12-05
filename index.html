@@ -208,7 +208,11 @@
     .entry-sparkles { position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden; }
     .entry-sparkle { position:absolute; top:-30px; color:#ff0000; font-size:18px; opacity:0; text-shadow:0 0 10px #ff0000; animation:entryFall 2.8s ease-in forwards; }
     @keyframes entryFall { 0% { transform:translateY(-20px) rotate(0deg) scale(.5); opacity:0; } 15% { opacity:.95; } 85% { opacity:.8; } 100% { transform:translateY(105vh) rotate(260deg) scale(1.15); opacity:0; } }
-    .entry-welcome { position:fixed; z-index:10001; top:18px; left:50%; transform:translate(-50%,-24px) scale(.92); width:calc(100% - 32px); max-width:390px; padding:16px 18px; border:2px solid #ff0000; border-radius:18px; background:#000000; color:#ffffff; text-align:center; box-shadow:0 0 22px rgba(255,0,0,.5); opacity:0; pointer-events:none; animation:welcomePop 4.2s ease forwards; }
+    .entry-welcome { position:fixed; z-index:10001; top:18px; left:50%; transform:translate(-50%,-24px) scale(.92); width:calc(100% - 32px); max-width:390px; padding:16px 18px; border:2px solid #ff0000; border-radius:18px; background:#000000; color:#ffffff; text-align:center; box-shadow:0 0 22px rgba(255,0,0,.5); opacity:0; pointer-events:none; animation:welcomePop 4.2s ease forwards, welcomeGlow 1.1s ease-in-out 3; overflow:hidden; }
+    .entry-welcome .welcome-decor { display:block; color:#ff0000; font-size:19px; letter-spacing:9px; margin-bottom:7px; animation:welcomeSpark 1s ease-in-out infinite alternate; }
+    .entry-welcome .welcome-sub { display:block; color:#ff6666; font-size:11px; margin-top:7px; letter-spacing:2px; }
+    @keyframes welcomeGlow { 0%,100% { box-shadow:0 0 12px rgba(255,0,0,.35); } 50% { box-shadow:0 0 30px rgba(255,0,0,.95), inset 0 0 16px rgba(255,0,0,.15); } }
+    @keyframes welcomeSpark { from { transform:scale(.92); opacity:.65; } to { transform:scale(1.08); opacity:1; } }
     .entry-welcome strong { display:block; color:#ff0000; font-size:17px; margin-bottom:5px; letter-spacing:.5px; }
     .entry-welcome span { color:#ffffff; font-size:12px; }
     @keyframes welcomePop { 0% { opacity:0; transform:translate(-50%,-24px) scale(.92); } 12%,78% { opacity:1; transform:translate(-50%,0) scale(1); } 100% { opacity:0; transform:translate(-50%,-12px) scale(.98); } }
@@ -2042,7 +2046,7 @@
     setTimeout(() => { layer.innerHTML = ""; }, 4000);
     const welcome = document.createElement("div");
     welcome.className = "entry-welcome";
-    welcome.innerHTML = '<strong>♥ ДОБРО ПОЖАЛОВАТЬ ♥</strong><span></span>';
+    welcome.innerHTML = '<i class="welcome-decor">✦ ♥ ✧ ♥ ✦</i><strong>♥ ДОБРО ПОЖАЛОВАТЬ ♥</strong><span></span><small class="welcome-sub">✧ GACHASTAR ✧</small>';
     welcome.querySelector("span").textContent = (TELEGRAM_NAME || "Игрок") + ", рады видеть тебя в GachaStar!";
     document.body.appendChild(welcome);
     setTimeout(() => welcome.remove(), 4400);
