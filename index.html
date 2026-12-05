@@ -448,6 +448,27 @@
   </div>
 
   <div id="t-pvp" class="tab">
+    <div class="card" style="border:1.5px solid var(--pink)">
+      <div class="title">💘 ШИПОМЁТ — СЛУЧАЙНАЯ ПАРА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Найди случайного игрока, узнай вашу совместимость и заходи в общую комнату — можно общаться и угарать 😭</p>
+      <button class="btn" id="ship-find-btn" style="width:100%" onclick="findRandomShip()">🎲 Найти мне пару</button>
+      <button class="btn btn-s" id="ship-optout-btn" style="width:100%;margin-top:7px" onclick="toggleShipOptOut()">🚫 Не добавлять меня в шипы: выкл.</button>
+      <div id="ship-room-list" style="margin-top:10px"><p style="font-size:11px;color:var(--muted);text-align:center">Твои шип-комнаты появятся здесь 💗</p></div>
+      <div id="ship-room-view" style="display:none;margin-top:12px">
+        <div class="item" style="display:block">
+          <div id="ship-room-title" style="font-weight:bold;text-align:center;color:var(--pink)">💞 Ваша пара</div>
+          <div id="ship-room-score" style="font-size:18px;font-weight:bold;text-align:center;color:var(--gold);margin:8px 0"></div>
+          <div id="ship-room-joke" style="font-size:11px;text-align:center;color:var(--muted)"></div>
+        </div>
+        <div class="chat-box" id="ship-chat-box" style="min-height:150px;max-height:240px">Загрузка переписки...</div>
+        <div class="bet-row" style="margin-bottom:5px">
+          <input type="text" id="ship-chat-inp" class="inp" maxlength="180" placeholder="Напиши что-нибудь смешное 😭">
+          <button class="btn btn-s" onclick="sendShipMessage()">➤</button>
+        </div>
+        <p style="font-size:10px;color:var(--muted);text-align:center">Не отправляй личные данные. Общайся уважительно 💗</p>
+        <button class="btn btn-s" style="width:100%" onclick="closeShipRoom()">← К моим шипам</button>
+      </div>
+    </div>
     <div class="card">
       <div class="title">💣 СУНДУКИ С ЛОВУШКОЙ (PVP)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Спрячь бомбу в один из 3 сундуков или разминируй чужой!</p>
@@ -794,6 +815,7 @@
     name: TELEGRAM_NAME,
     adminGiftDate: raw.adminGiftDate || "",
     adminInvisible: Boolean(raw.adminInvisible),
+    shipOptOut: raw.shipOptOut === true,
     adminFrame: Boolean(raw.adminFrame),
     customAva: raw.customAva || "",
     tit: raw.tit || "Повелитель Гачи 👑",
@@ -933,7 +955,7 @@
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit, invisible: st.adminInvisible })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
     }).catch(()=>{});
   }
 
@@ -1837,6 +1859,109 @@
     }
   }
 
+  let activeShipRoomId = "";
+  let shipMessageTimer = null;
+  function shipEscape(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function updateShipOptOutUI() {
+    const b = document.getElementById("ship-optout-btn");
+    if (b) b.innerText = st.shipOptOut ? "🚫 Не добавлять меня в шипы: ВКЛ." : "💗 Не добавлять меня в шипы: выкл.";
+  }
+  function toggleShipOptOut() {
+    st.shipOptOut = !st.shipOptOut;
+    save(); updateShipOptOutUI();
+    alert(st.shipOptOut ? "Хорошо! Другие игроки не смогут случайно выбрать тебя для шипа." : "Готово! Теперь тебя снова можно выбрать для шипа 💗");
+  }
+  function shipJoke(score) {
+    if(score===100) return "СУДЬБА СВЕЛА ВАС. Даже генератор в шоке 😭";
+    if(score>=85) return "Тут уже подозрительно много химии 👀";
+    if(score>=65) return "Есть вайб! Не спугните его.";
+    if(score>=40) return "Дружеский хаос — тоже совместимость.";
+    if(score>=20) return "Ну… хотя бы мемы сможете обсудить.";
+    return "Генератор явно сегодня вредничает 💀";
+  }
+  async function findRandomShip() {
+    if(st.shipOptOut) return alert("Сначала выключи запрет на шипы, если хочешь найти пару.");
+    const btn=document.getElementById("ship-find-btn");
+    if(btn) btn.disabled=true;
+    try {
+      const data=await (await fetch(DB+"/users.json")).json();
+      const candidates=Object.entries(data||{}).filter(([id,p])=>id!==UID && p && p.shipOptOut!==true && (p.username||p.name));
+      if(!candidates.length) return alert("Пока нет других игроков, которых можно добавить в шип. Попробуй позже!");
+      const [otherId,other]=candidates[Math.floor(Math.random()*candidates.length)];
+      const me={name:TELEGRAM_NAME,username:TELEGRAM_USERNAME,img:TELEGRAM_AVATAR||((HEROES.find(x=>x.id===st.fgt)||HEROES[0]).img)};
+      const them={name:other.name||"Игрок",username:other.username||"",img:other.img||"Луни.jpg"};
+      const score=Math.floor(Math.random()*101);
+      const room={members:{[UID]:me,[otherId]:them},score,created:Date.now(),messages:{}};
+      const response=await fetch(DB+"/shipRooms.json",{method:"POST",body:JSON.stringify(room)});
+      const result=await response.json();
+      if(!result||!result.name) throw new Error("Не удалось создать комнату");
+      await openShipRoom(result.name);
+      await loadShipRooms();
+    } catch(e) { alert("Не получилось создать шип-комнату. Попробуй ещё раз позже."); }
+    finally { if(btn) btn.disabled=false; updateShipOptOutUI(); }
+  }
+  async function loadShipRooms() {
+    const list=document.getElementById("ship-room-list");
+    if(!list) return;
+    updateShipOptOutUI();
+    try {
+      const data=await (await fetch(DB+"/shipRooms.json")).json();
+      const rooms=Object.entries(data||{}).filter(([id,r])=>r&&r.members&&r.members[UID])
+        .sort((a,b)=>(Number(b[1].created)||0)-(Number(a[1].created)||0));
+      if(!rooms.length) { list.innerHTML='<p style="font-size:11px;color:var(--muted);text-align:center">Пока нет шипов. Нажми «Найти мне пару» 🎲</p>'; return; }
+      list.innerHTML='<div style="font-size:12px;font-weight:bold;margin:8px 0">💌 Твои шип-комнаты</div>'+rooms.slice(0,12).map(([id,r])=>{
+        const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
+        const p=partner?partner[1]:{name:"Игрок"};
+        return '<div class="item"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div><button class="btn btn-s" onclick="openShipRoom(\''+id+'\')">Открыть чат</button></div>';
+      }).join("");
+    } catch(e) { list.innerHTML='<p style="font-size:11px;color:var(--muted)">Не удалось загрузить шипы.</p>'; }
+  }
+  async function openShipRoom(id) {
+    try {
+      const r=await (await fetch(DB+"/shipRooms/"+encodeURIComponent(id)+".json")).json();
+      if(!r||!r.members||!r.members[UID]) return alert("Эта комната тебе недоступна.");
+      activeShipRoomId=id;
+      const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
+      const p=partner?partner[1]:{name:"Игрок"};
+      document.getElementById("ship-room-title").innerText="💞 "+TELEGRAM_NAME+" × "+(p.name||"Игрок");
+      document.getElementById("ship-room-score").innerText=(Number(r.score)||0)+"% совместимости";
+      document.getElementById("ship-room-joke").innerText=shipJoke(Number(r.score)||0);
+      document.getElementById("ship-room-view").style.display="block";
+      document.getElementById("ship-room-list").style.display="none";
+      await loadShipMessages();
+    } catch(e) { alert("Не удалось открыть чат."); }
+  }
+  function closeShipRoom() {
+    activeShipRoomId="";
+    document.getElementById("ship-room-view").style.display="none";
+    document.getElementById("ship-room-list").style.display="block";
+    loadShipRooms();
+  }
+  async function loadShipMessages() {
+    if(!activeShipRoomId) return;
+    const box=document.getElementById("ship-chat-box");
+    try {
+      const data=await (await fetch(DB+"/shipChats/"+encodeURIComponent(activeShipRoomId)+".json")).json();
+      const msgs=Object.values(data||{}).sort((a,b)=>(Number(a.created)||0)-(Number(b.created)||0)).slice(-60);
+      box.innerHTML=msgs.length?msgs.map(m=>'<div class="chat-msg"><b style="color:var(--gold)">'+shipEscape(m.name)+':</b> '+shipEscape(m.text)+'</div>').join(""):'<span style="color:var(--muted)">Пока тихо… Напиши первым(ой) 😭</span>';
+      box.scrollTop=box.scrollHeight;
+    } catch(e) { box.innerHTML='<span style="color:var(--muted)">Не удалось загрузить сообщения.</span>'; }
+  }
+  async function sendShipMessage() {
+    const inp=document.getElementById("ship-chat-inp"),txt=(inp.value||"").trim();
+    if(!txt||!activeShipRoomId) return;
+    if(txt.length>180) return alert("Сообщение слишком длинное.");
+    try {
+      const r=await (await fetch(DB+"/shipRooms/"+encodeURIComponent(activeShipRoomId)+".json")).json();
+      if(!r||!r.members||!r.members[UID]) return alert("Ты больше не участник этой комнаты.");
+      await fetch(DB+"/shipChats/"+encodeURIComponent(activeShipRoomId)+".json",{method:"POST",body:JSON.stringify({uid:UID,name:TELEGRAM_NAME,text:txt,created:Date.now()})});
+      inp.value="";
+      await loadShipMessages();
+    } catch(e) { alert("Не удалось отправить сообщение."); }
+  }
+
   function playSlot() {
     if (st.stars < 20) return alert("Нужно 20 ⭐!");
     st.stars -= 20; save();
@@ -2450,7 +2575,7 @@
     const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
-    if (id === "pvp") { loadPvp(); loadChat(); }
+    if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
     if (id === "top") loadTop();
     if (id === "staff") { /* список команды статический */ }
     if (id === "quest") drawQuests();
@@ -2461,6 +2586,7 @@
 
   loadCommunityUpdates();
   setInterval(loadCommunityUpdates, 60000);
+  setInterval(() => { const tab=document.getElementById("t-pvp"); if(tab&&tab.classList.contains("active")) { if(activeShipRoomId) loadShipMessages(); else loadShipRooms(); } }, 5000);
   resetWorldDaily();
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
