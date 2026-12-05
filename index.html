@@ -8,7 +8,7 @@
   <style>
     :root { --bg: #130f26; --card: #1e183b; --card2: #2a2252; --gold: #ffd166; --pink: #ff5d8f; --purple: #7b2cbf; --muted: #a09abc; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background-color: var(--bg); background-image: linear-gradient(rgba(12,9,24,0.42), rgba(12,9,24,0.58)), url("https://i.ibb.co/yFYV5Kjc/IMG-20261205-213726-653.jpg"); background-position: center center; background-size: cover; background-repeat: no-repeat; background-attachment: fixed; color: #fff; padding: 12px 12px 82px; }
+    body { background-color: var(--bg); background-image: url("https://i.ibb.co/yFYV5Kjc/IMG-20261205-213726-653.jpg"); background-position: center top; background-size: cover; background-repeat: no-repeat; background-attachment: scroll; color: #fff; padding: 12px 12px 82px; }
     .header { text-align: center; margin-bottom: 12px; }
     .header h1 { color: var(--gold); font-size: 23px; text-shadow: 0 0 12px rgba(255,209,102,0.3); }
     .header p { color: var(--muted); font-size: 12px; }
@@ -188,6 +188,15 @@
     .trait-choice{border:1px solid #806aa8;border-radius:12px;background:var(--card2);color:white;padding:10px;font-size:12px}
     .trait-choice.selected{border:2px solid var(--gold);color:var(--gold)}
 
+
+    /* Прозрачные панели, чтобы обои оставались видны */
+    .card, .feature-card { background: rgba(30,24,59,.62) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .hub-btn, .item, .stats-bar, .hunger-box, .chat-box, .mail-row,
+    .calendar-day, .cosmetic-item, .astra-chat, .astra-extra-item,
+    .world-event, .world-quest, .world-chat-log, .badge-item,
+    .story-panel, .trait-choice { background-color: rgba(42,34,82,.58) !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .nav { background: rgba(24,19,51,.76) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+    .header p { text-shadow: 0 1px 4px rgba(0,0,0,.8); }
   </style>
 </head>
 <body>
