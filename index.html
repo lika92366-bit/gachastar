@@ -198,9 +198,15 @@
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-fatigue-fill"></div></div>
         <div style="font-size:10px;color:var(--muted);margin-top:5px">Чем меньше процент, тем сильнее Астра хочет спать.</div>
       </div>
+      <div class="pet-hunger" style="margin-top:8px">
+        <div class="pet-hunger-head"><b>🤝 Доверие Астры</b><span id="astra-trust-text">50 / 100</span></div>
+        <div class="pet-hunger-track"><div class="pet-hunger-fill" id="astra-trust-fill" style="background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);width:50%"></div></div>
+        <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Астра пока присматривается к тебе.</div>
+      </div>
       <div class="pet-actions">
         <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
         <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()">🍤 Покормить</button>
+        <button class="btn btn-s" style="background:#9f334f" onclick="hitAstra()">👊 Ударить</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
       <div class="astra-chat">
@@ -551,6 +557,9 @@
     worldPetActions: Number(raw.worldPetActions) || 0,
     worldStickers: Array.isArray(raw.worldStickers) ? raw.worldStickers : [],
     astraBond: Number(raw.astraBond) || 0,
+    astraTrust: raw.astraTrust !== undefined ? Math.max(0,Math.min(100,Number(raw.astraTrust))) : 50,
+    astraIgnoreUntil: Number(raw.astraIgnoreUntil) || 0,
+    astraHitCooldown: Number(raw.astraHitCooldown) || 0,
     mail: Array.isArray(raw.mail) ? raw.mail : [],
     mailWelcomeSent: Boolean(raw.mailWelcomeSent),
     loginStreak: Number(raw.loginStreak) || 0,
@@ -601,6 +610,7 @@
     document.getElementById("col-cnt").innerText = st.unl.length;
     updatePetHungerUI();
     updatePetFatigueUI();
+    updateAstraTrustUI();
     renderNewFeatures();
 
     const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
@@ -681,7 +691,6 @@
     if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
-    addAstraBond(1);
     if (st.petOverfedUntil > now) {
       walker.classList.add("paused","overfed");
       showPetMessage("Я обиделась! Не буду с тобой говорить 😾", true, true);
@@ -742,9 +751,40 @@
     applyAstraMood();
   }
 
+  function updateAstraTrustUI() {
+    const trust=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
+    const label=document.getElementById("astra-trust-text"),fill=document.getElementById("astra-trust-fill"),status=document.getElementById("astra-trust-status");
+    if(label)label.innerText=trust+" / 100";
+    if(fill)fill.style.width=trust+"%";
+    if(status)status.innerText=trust>=80?"💞 Астра тебе очень доверяет!":trust>=60?"💗 Вы подружились!":trust>=40?"🙂 Астра постепенно привыкает к тебе.":trust>=20?"😿 Астра осторожничает и пока не доверяет.":"💔 Астра сильно обижена и держится подальше.";
+  }
+  function changeAstraTrust(delta) {
+    st.astraTrust=Math.max(0,Math.min(100,(Number(st.astraTrust)||0)+delta));
+    updateAstraTrustUI(); save();
+  }
+  function hitAstra() {
+    const now=Date.now();
+    if(now<(st.astraHitCooldown||0)) {
+      const sec=Math.ceil((st.astraHitCooldown-now)/1000);
+      showPetMessage("Я не хочу сейчас даже разговаривать... 😿 ("+sec+" сек.)",true,true); return;
+    }
+    st.astraHitCooldown=now+30000;
+    st.astraIgnoreUntil=now+60000;
+    changeAstraTrust(-25);
+    const walker=document.getElementById("pet-walker");
+    if(petMotionTimer)clearTimeout(petMotionTimer);
+    walker.classList.remove("happy","eating","overfed","tired","sleeping");
+    walker.classList.add("paused","angry");
+    showPetMessage("Ай! Мне неприятно... Я не хочу с тобой общаться. 😿",true,true);
+    save();
+    petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused");applyAstraMood();},3500);
+  }
+
   function petMascot() {
+    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage("Астра пока не хочет, чтобы её трогали... 😿",true,true);return;}
     st.worldPetActions = (st.worldPetActions || 0) + 1;
     addAstraBond(2);
+    changeAstraTrust(4);
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
     if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
@@ -761,13 +801,15 @@
 
   function feedAstra() {
     const now = Date.now();
+    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage("Я пока обижена. Дай мне немного времени... 😿",true,true);return;}
     if (st.petOverfedUntil > now) {
       const minutes = Math.ceil((st.petOverfedUntil - now) / 60000);
       showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
       return;
     }
     const overfed = st.petHunger >= 70;
-    if (overfed) st.petOverfedUntil = now + 20 * 60 * 1000;
+    if (overfed) { st.petOverfedUntil = now + 20 * 60 * 1000; changeAstraTrust(-6); }
+    else changeAstraTrust(3);
     st.petHunger = Math.min(100, st.petHunger + 35);
     st.petHungerAt = now;
     st.petFatigue = Math.min(100, st.petFatigue + 5);
@@ -901,6 +943,7 @@
     input.value = "";
     if (sendButton) sendButton.disabled = true;
     addAstraBubble(message, "me");
+    if(Date.now()>=(st.astraIgnoreUntil||0)){addAstraBond(1);changeAstraTrust(1);}
     addAstraBond(1);
     status.textContent = "Астра печатает…";
     window.setTimeout(() => {
