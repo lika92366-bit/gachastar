@@ -284,36 +284,28 @@
     <div class="card">
       <div class="title" id="pet-card-title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
       <div class="pet-switch-wrap"><span>Выбрать питомца:</span><div id="pet-switcher" class="pet-switcher"></div></div>
-      <div class="astra-chat">
-        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;">💬 Поговорить с питомцем</b>
-        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! ✨</div></div>
-        <div class="astra-chat-row">
-          <input id="astra-chat-input" maxlength="500" placeholder="Напиши питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
-          <button onclick="sendAstraMessage()">➤</button>
-        </div>
-        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение 💗</div>
-      </div>
+
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
-        <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Астра"></div></div>
+        <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Питомец"></div></div>
         <span class="pet-accessory-display" id="pet-accessory-display"></span>
         <span class="pet-evolution-label" id="pet-evolution-label">Астра • обычная форма</span>
         <div class="pet-food" id="pet-food">🍤</div>
       </div>
       <div class="pet-hunger">
-        <div class="pet-hunger-head"><b>🍽️ Голод Астры</b><span id="pet-hunger-text">100%</span></div>
+        <div class="pet-hunger-head"><b id="pet-hunger-title">🍽️ Голод питомца</b><span id="pet-hunger-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-hunger-fill"></div></div>
       </div>
-      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()">😴 Усталость Астры</button>
+      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()"><span id="pet-fatigue-title">😴 Усталость питомца</span></button>
       <div class="pet-hunger" id="pet-fatigue-panel" hidden>
-        <div class="pet-hunger-head"><b>Насколько Астра устала</b><span id="pet-fatigue-text">100%</span></div>
+        <div class="pet-hunger-head"><b id="pet-fatigue-panel-title">Насколько питомец устал</b><span id="pet-fatigue-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-fatigue-fill"></div></div>
         <div style="font-size:10px;color:var(--muted);margin-top:5px">Чем меньше процент, тем сильнее Астра хочет спать.</div>
       </div>
       <div class="pet-hunger" style="margin-top:8px">
-        <div class="pet-hunger-head"><b>🤝 Доверие Астры</b><span id="astra-trust-text">50 / 100</span></div>
+        <div class="pet-hunger-head"><b id="pet-trust-title">🤝 Доверие питомца</b><span id="astra-trust-text">50 / 100</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="astra-trust-fill" style="background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);width:50%"></div></div>
-        <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Астра пока присматривается к тебе.</div>
+        <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Питомец пока присматривается к тебе.</div>
       </div>
       <div class="pet-actions">
         <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
@@ -324,6 +316,15 @@
         <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()">💤 Дремать рядом</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
+      <div class="astra-chat">
+        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;">💬 Поговорить с питомцем</b>
+        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! ✨</div></div>
+        <div class="astra-chat-row">
+          <input id="astra-chat-input" maxlength="500" placeholder="Напиши питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
+          <button onclick="sendAstraMessage()">➤</button>
+        </div>
+        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение 💗</div>
+      </div>
    </div>
   </div>
   <div id="t-astra" class="tab">
@@ -890,8 +891,11 @@
   // Старые показатели сохраняем за Астрой.
   const legacyPetStats = {hunger:Number(st.petHunger),hungerAt:Number(st.petHungerAt)||Date.now(),fatigue:Number(st.petFatigue),fatigueAt:Number(st.petFatigueAt)||Date.now(),sleepUntil:Number(st.petSleepUntil)||0,overfedUntil:Number(st.petOverfedUntil)||0};
   if (!st.petStatsById.ast) st.petStatsById.ast = legacyPetStats;
-  const petStatDefaults = () => ({hunger:100,hungerAt:Date.now(),fatigue:100,fatigueAt:Date.now(),sleepUntil:0,overfedUntil:0});
-  const petStatMap = {petHunger:"hunger",petHungerAt:"hungerAt",petFatigue:"fatigue",petFatigueAt:"fatigueAt",petSleepUntil:"sleepUntil",petOverfedUntil:"overfedUntil"};
+  const petStatDefaults = () => ({hunger:100,hungerAt:Date.now(),fatigue:100,fatigueAt:Date.now(),sleepUntil:0,overfedUntil:0,trust:0,trustGainAt:0});
+  if(!st.petStatsById.ast)st.petStatsById.ast={};
+  if(st.petStatsById.ast.trust===undefined)st.petStatsById.ast.trust=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
+  if(st.petStatsById.ast.trustGainAt===undefined)st.petStatsById.ast.trustGainAt=0;
+  const petStatMap = {petHunger:"hunger",petHungerAt:"hungerAt",petFatigue:"fatigue",petFatigueAt:"fatigueAt",petSleepUntil:"sleepUntil",petOverfedUntil:"overfedUntil",astraTrust:"trust"};
   Object.keys(petStatMap).forEach((key) => {
     const statKey=petStatMap[key]; delete st[key];
     Object.defineProperty(st,key,{enumerable:true,configurable:true,
@@ -1289,16 +1293,19 @@
   }
 
   function updateAstraTrustUI() {
-    const trust=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
-    const label=document.getElementById("astra-trust-text"),fill=document.getElementById("astra-trust-fill"),status=document.getElementById("astra-trust-status");
+    const trust=Math.max(0,Math.min(100,Number(st.astraTrust)||0)),name=currentPetName();
+    const label=document.getElementById("astra-trust-text"),fill=document.getElementById("astra-trust-fill"),status=document.getElementById("astra-trust-status"),title=document.getElementById("pet-trust-title");
     if(label)label.innerText=trust+" / 100";
     if(fill)fill.style.width=trust+"%";
-    if(status)status.innerText=trust>=80?"💞 Астра тебе очень доверяет!":trust>=60?"💗 Вы подружились!":trust>=40?"🙂 Астра постепенно привыкает к тебе.":trust>=20?"😿 Астра осторожничает и пока не доверяет.":"💔 Астра сильно обижена и держится подальше.";
+    if(title)title.innerText="🤝 Доверие "+name;
+    if(status)status.innerText=trust>=80?"💞 "+name+" тебе очень доверяет!":trust>=60?"💗 "+name+" считает тебя близким другом.":trust>=40?"🙂 "+name+" постепенно привыкает к тебе.":trust>=20?"😿 "+name+" пока осторожничает.":"💔 "+name+" пока почти не доверяет.";
   }
   function changeAstraTrust(delta) {
-    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
-    st.astraTrust=Math.max(0,Math.min(100,before+delta));
-    if(delta!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие Астры заметно выросло.":"Доверие Астры снизилось. Ей нужно немного заботы.");
+    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0)),now=Date.now(),stats=st.petStatsById[st.companionId||"ast"]||(st.petStatsById[st.companionId||"ast"]=petStatDefaults());
+    let amount=Number(delta)||0;
+    if(amount>0){if(now-(Number(stats.trustGainAt)||0)<300000)return;amount=1;stats.trustGainAt=now;}
+    st.astraTrust=Math.max(0,Math.min(100,before+amount));
+    if(amount!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие "+currentPetName()+" постепенно выросло.":"Доверие "+currentPetName()+" снизилось. Ей нужно немного заботы.");
     updateAstraTrustUI(); save();
   }
   function hitAstra() {
@@ -2377,9 +2384,14 @@
     if(title)title.innerText="🐾 ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
     if(sprite){sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";}
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
+    const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
+    if(hungerTitle)hungerTitle.innerText="🍽️ Голод "+pet.n;
+    if(fatigueTitle)fatigueTitle.innerText="😴 Усталость "+pet.n;
+    if(fatiguePanelTitle)fatiguePanelTitle.innerText="Насколько "+pet.n+" устал(а)";
+    updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}renderPetSwitcher();loadAstraChat();save();}
+  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}renderPetSwitcher();loadAstraChat();updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();save();}
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
