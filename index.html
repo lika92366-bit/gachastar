@@ -471,7 +471,13 @@
         </div>
         <b style="color:var(--gold);">Админ</b>
       </div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Здесь будет отображаться команда проекта.</p>
+      <div id="admin-tools" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:13px;background:var(--card2);">
+        <div style="font-weight:bold;text-align:center;color:var(--gold);">🛡️ СЕКРЕТНЫЙ АДМИНСКИЙ УГОЛОК</div>
+        <p style="font-size:11px;text-align:center;color:var(--muted);margin:7px 0;">Ежедневный сюрприз только для администратора.</p>
+        <button class="btn" id="admin-gift-btn" onclick="claimAdminGift()">🎁 Забрать ежедневный сюрприз</button>
+        <p id="admin-gift-note" style="font-size:10px;text-align:center;color:var(--muted);margin:7px 0 0;">Награда: +25 ⭐</p>
+      </div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Здесь отображается команда проекта.</p>
     </div>
   </div>
 
@@ -683,6 +689,7 @@
     fgt: raw.fgt || "luni",
     bp: raw.bp || {},
     name: TELEGRAM_NAME,
+    adminGiftDate: raw.adminGiftDate || "",
     customAva: raw.customAva || "",
     tit: raw.tit || "Повелитель Гачи 👑",
     wins: Number(raw.wins) || 0,
@@ -815,10 +822,31 @@
     alert("⭐ Дополнительный бонус @asmo_nyx: +50 ⭐");
   }
 
+  function claimAdminGift() {
+    if (TELEGRAM_USERNAME.toLowerCase() !== "@vitsii10") return alert("Эта функция доступна только администратору.");
+    const today = new Date().toISOString().slice(0, 10);
+    if (st.adminGiftDate === today) return alert("Админский сюрприз на сегодня уже получен!");
+    st.adminGiftDate = today;
+    st.stars += 25;
+    save();
+    alert("🛡️ Админский сюрприз! +25 ⭐");
+  }
+
   function draw() {
     document.getElementById("hi").innerText = "Привет, " + TELEGRAM_NAME + "!";
     document.getElementById("p-name").innerText = TELEGRAM_NAME;
     document.getElementById("p-username").innerText = TELEGRAM_USERNAME;
+    const adminTools = document.getElementById("admin-tools");
+    if (adminTools) {
+      const isAdmin = TELEGRAM_USERNAME.toLowerCase() === "@vitsii10";
+      adminTools.style.display = isAdmin ? "block" : "none";
+      const today = new Date().toISOString().slice(0, 10);
+      const claimed = st.adminGiftDate === today;
+      const giftBtn = document.getElementById("admin-gift-btn");
+      const giftNote = document.getElementById("admin-gift-note");
+      if (giftBtn) { giftBtn.disabled = claimed; giftBtn.innerText = claimed ? "✅ Сюрприз уже получен сегодня" : "🎁 Забрать ежедневный сюрприз"; }
+      if (giftNote) giftNote.innerText = claimed ? "Возвращайся завтра за новым сюрпризом!" : "Сегодняшняя награда: +25 ⭐";
+    }
     document.getElementById("p-tit").innerText = st.tit;
     document.getElementById("stars").innerText = st.stars;
     document.getElementById("p-wl").innerText = `${st.wins} / ${st.losses}`;
