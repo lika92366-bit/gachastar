@@ -475,6 +475,19 @@
         <div style="font-weight:bold;text-align:center;color:var(--gold);">🛡️ СЕКРЕТНЫЙ АДМИНСКИЙ УГОЛОК</div>
         <p style="font-size:11px;text-align:center;color:var(--muted);margin:7px 0;">Ежедневный сюрприз только для администратора.</p>
         <button class="btn" id="admin-gift-btn" onclick="claimAdminGift()">🎁 Забрать ежедневный сюрприз</button>
+        <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px;">
+          <div style="font-weight:bold;text-align:center;color:var(--gold);margin-bottom:8px;">✨ ОСОБЫЕ ПРИВИЛЕГИИ КОМАНДЫ</div>
+          <button class="btn btn-s" id="admin-invisible-btn" onclick="toggleAdminInvisible()">🕵️ Включить невидимку</button>
+          <button class="btn btn-s" id="admin-frame-btn" onclick="toggleAdminFrame()">👑 Включить особый титул и рамку</button>
+          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;">📢 Объявление всем игрокам</div>
+          <textarea id="admin-announcement-input" maxlength="220" placeholder="Напиши новость для всех игроков..." style="width:100%;min-height:65px;box-sizing:border-box;"></textarea>
+          <button class="btn btn-s" onclick="publishAdminAnnouncement()">📣 Опубликовать объявление</button>
+          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;">🎭 Секретное событие</div>
+          <input id="admin-event-title" maxlength="50" placeholder="Название события" style="width:100%;box-sizing:border-box;margin-bottom:6px;">
+          <textarea id="admin-event-text" maxlength="220" placeholder="Описание события для игроков..." style="width:100%;min-height:60px;box-sizing:border-box;"></textarea>
+          <button class="btn btn-s" onclick="publishAdminEvent()">🌟 Запустить событие на 24 часа</button>
+          <p style="font-size:10px;color:var(--muted);text-align:center;margin:8px 0 0;">Объявления и события увидят игроки при открытии вкладки «Мир».</p>
+        </div>
         <p id="admin-gift-note" style="font-size:10px;text-align:center;color:var(--muted);margin:7px 0 0;">Награда: +25 ⭐</p>
       </div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Здесь отображается команда проекта.</p>
@@ -491,6 +504,15 @@
 
 
   <div id="t-world" class="tab">
+    <div class="card" id="community-updates">
+      <div class="title">📡 НОВОСТИ КОМАНДЫ</div>
+      <div id="community-announcement" style="font-size:12px;color:var(--muted);text-align:center;">Пока нет новых объявлений.</div>
+      <div id="community-secret-event" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--gold);border-radius:12px;background:var(--card2);">
+        <div style="font-weight:bold;color:var(--gold);" id="community-event-title"></div>
+        <p id="community-event-text" style="font-size:12px;margin:6px 0 0;"></p>
+        <div style="font-size:10px;color:var(--muted);margin-top:6px;">Секретное событие действует 24 часа.</div>
+      </div>
+    </div>
     <div class="card">
       <div class="title">🌌 МИР GACHASTAR</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;">Здесь каждый день что-нибудь происходит. Исследуй, собирай и открывай секреты!</p>
@@ -690,6 +712,8 @@
     bp: raw.bp || {},
     name: TELEGRAM_NAME,
     adminGiftDate: raw.adminGiftDate || "",
+    adminInvisible: Boolean(raw.adminInvisible),
+    adminFrame: Boolean(raw.adminFrame),
     customAva: raw.customAva || "",
     tit: raw.tit || "Повелитель Гачи 👑",
     wins: Number(raw.wins) || 0,
@@ -790,7 +814,7 @@
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.tit })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame && TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : st.tit, invisible: st.adminInvisible })
     }).catch(()=>{});
   }
 
@@ -822,6 +846,68 @@
     alert("⭐ Дополнительный бонус @asmo_nyx: +50 ⭐");
   }
 
+  function isGachaStaff() {
+    return ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
+  }
+  function toggleAdminInvisible() {
+    if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
+    st.adminInvisible = !st.adminInvisible;
+    save();
+    alert(st.adminInvisible ? "🕵️ Невидимка включена: тебя скроет из рейтинга." : "👁️ Невидимка выключена.");
+  }
+  function toggleAdminFrame() {
+    if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
+    st.adminFrame = !st.adminFrame;
+    save();
+    alert(st.adminFrame ? "👑 Особый титул и рамка включены!" : "Обычное оформление профиля восстановлено.");
+  }
+  async function publishAdminAnnouncement() {
+    if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
+    const input = document.getElementById("admin-announcement-input");
+    const message = input.value.trim();
+    if (!message) return alert("Сначала напиши текст объявления.");
+    try {
+      const r = await fetch(DB + "/announcements/current.json", { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ text:message, by:TELEGRAM_USERNAME, createdAt:Date.now() }) });
+      if (!r.ok) throw new Error("network");
+      input.value = "";
+      await loadCommunityUpdates();
+      alert("📢 Объявление опубликовано для игроков!");
+    } catch(e) { alert("Не удалось опубликовать. Попробуй ещё раз."); }
+  }
+  async function publishAdminEvent() {
+    if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
+    const title = document.getElementById("admin-event-title").value.trim();
+    const message = document.getElementById("admin-event-text").value.trim();
+    if (!title || !message) return alert("Добавь название и описание события.");
+    try {
+      const r = await fetch(DB + "/events/secret-current.json", { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ title, text:message, by:TELEGRAM_USERNAME, createdAt:Date.now(), expiresAt:Date.now()+86400000 }) });
+      if (!r.ok) throw new Error("network");
+      document.getElementById("admin-event-title").value = "";
+      document.getElementById("admin-event-text").value = "";
+      await loadCommunityUpdates();
+      alert("🎭 Секретное событие запущено на 24 часа!");
+    } catch(e) { alert("Не удалось запустить событие. Попробуй ещё раз."); }
+  }
+  async function loadCommunityUpdates() {
+    const announcement = document.getElementById("community-announcement");
+    const eventBox = document.getElementById("community-secret-event");
+    if (!announcement || !eventBox) return;
+    try {
+      const [a,e] = await Promise.all([
+        fetch(DB + "/announcements/current.json").then(r=>r.json()),
+        fetch(DB + "/events/secret-current.json").then(r=>r.json())
+      ]);
+      announcement.textContent = a && a.text ? "📢 " + a.text + " — " + (a.by || "Команда GachaStar") : "Пока нет новых объявлений.";
+      if (e && e.title && e.text && Number(e.expiresAt) > Date.now()) {
+        document.getElementById("community-event-title").textContent = "🎭 " + e.title;
+        document.getElementById("community-event-text").textContent = e.text;
+        eventBox.style.display = "block";
+      } else eventBox.style.display = "none";
+    } catch(err) {
+      announcement.textContent = "Не удалось загрузить новости команды.";
+    }
+  }
+
   function claimAdminGift() {
     if (TELEGRAM_USERNAME.toLowerCase() !== "@vitsii10") return alert("Эта функция доступна только администратору.");
     const today = new Date().toISOString().slice(0, 10);
@@ -838,7 +924,7 @@
     document.getElementById("p-username").innerText = TELEGRAM_USERNAME;
     const adminTools = document.getElementById("admin-tools");
     if (adminTools) {
-      const isAdmin = TELEGRAM_USERNAME.toLowerCase() === "@vitsii10";
+      const isAdmin = ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
       adminTools.style.display = isAdmin ? "block" : "none";
       const today = new Date().toISOString().slice(0, 10);
       const claimed = st.adminGiftDate === today;
@@ -846,6 +932,10 @@
       const giftNote = document.getElementById("admin-gift-note");
       if (giftBtn) { giftBtn.disabled = claimed; giftBtn.innerText = claimed ? "✅ Сюрприз уже получен сегодня" : "🎁 Забрать ежедневный сюрприз"; }
       if (giftNote) giftNote.innerText = claimed ? "Возвращайся завтра за новым сюрпризом!" : "Сегодняшняя награда: +25 ⭐";
+      const invisibleBtn = document.getElementById("admin-invisible-btn");
+      const frameBtn = document.getElementById("admin-frame-btn");
+      if (invisibleBtn) invisibleBtn.innerText = st.adminInvisible ? "👁️ Выключить невидимку" : "🕵️ Включить невидимку";
+      if (frameBtn) frameBtn.innerText = st.adminFrame ? "✨ Выключить особый титул и рамку" : "👑 Включить особый титул и рамку";
     }
     document.getElementById("p-tit").innerText = st.tit;
     document.getElementById("stars").innerText = st.stars;
@@ -867,6 +957,10 @@
 
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     document.getElementById("p-ava-img").src = TELEGRAM_AVATAR || f.img;
+    const staffUser = ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
+    document.getElementById("p-ava-img").style.border = staffUser && st.adminFrame ? "3px solid #f5c451" : "";
+    document.getElementById("p-ava-img").style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";
+    document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit;
     document.getElementById("p-fgt").innerText = "⚔️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
 
     document.getElementById("grid").innerHTML = HEROES.map(h => {
@@ -1496,7 +1590,7 @@
       const d = await (await fetch(DB + "/users.json")).json();
       if (!d) return;
       const arr = Object.entries(d).map(([id, x]) => ({ id, ...x }))
-        .filter(x => String(x.username || "").toLowerCase() !== "@snickersj1")
+        .filter(x => String(x.username || "").toLowerCase() !== "@snickersj1" && !(String(x.username || "").toLowerCase() === "@vitsii10" && x.invisible === true))
         .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0));
       el.innerHTML = arr.map((x, i) => `
         <div class="item ${x.id===UID?'me':''}">
@@ -1922,10 +2016,12 @@
     if (id === "staff") { /* список команды статический */ }
     if (id === "quest") drawQuests();
     if (id === "fish") initAqua();
-    if (id === "world") renderWorld();
+    if (id === "world") { renderWorld(); loadCommunityUpdates(); }
     if (id === "astra") renderAstraExtras();
   }
 
+  loadCommunityUpdates();
+  setInterval(loadCommunityUpdates, 60000);
   resetWorldDaily();
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
