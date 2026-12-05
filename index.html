@@ -814,7 +814,7 @@
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame && TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : st.tit, invisible: st.adminInvisible })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit, invisible: st.adminInvisible })
     }).catch(()=>{});
   }
 
@@ -909,7 +909,7 @@
   }
 
   function claimAdminGift() {
-    if (TELEGRAM_USERNAME.toLowerCase() !== "@vitsii10") return alert("Эта функция доступна только администратору.");
+    if (!isGachaStaff()) return alert("Эта функция доступна только команде GachaStar.");
     const today = new Date().toISOString().slice(0, 10);
     if (st.adminGiftDate === today) return alert("Админский сюрприз на сегодня уже получен!");
     st.adminGiftDate = today;
