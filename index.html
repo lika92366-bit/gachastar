@@ -126,13 +126,25 @@
     .world-chat-log{height:130px;overflow:auto;background:var(--card2);border-radius:10px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:6px;margin:8px 0}
     .world-chat-line{padding:7px 9px;border-radius:10px;background:#40356c;max-width:90%;overflow-wrap:anywhere}
     .world-chat-line.me{align-self:flex-end;background:#704080}
+    .feature-card{background:var(--card);border-radius:18px;padding:14px;margin:12px 0;border:1px solid rgba(255,255,255,.07)}
+    .feature-title{color:var(--gold);font-weight:bold;text-align:center;font-size:15px;margin-bottom:9px}
+    .mail-row{background:var(--card2);border-radius:12px;padding:10px;margin:7px 0;font-size:12px}
+    .mail-row p{color:#d8d1ee;line-height:1.4;margin:5px 0}
+    .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:9px 0}
+    .calendar-day{background:var(--card2);border-radius:9px;padding:7px 2px;text-align:center;font-size:10px;min-height:54px}
+    .calendar-day.done{border:1px solid #22c55e;background:#174638}
+    .cosmetic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .cosmetic-item{background:var(--card2);border-radius:11px;padding:9px;text-align:center;font-size:11px}
+    .cosmetic-item button{margin-top:6px}
+    .bond-track{height:9px;background:#130f26;border-radius:8px;overflow:hidden;margin:6px 0}
+    .bond-fill{height:100%;background:linear-gradient(90deg,#ff5d8f,#ffd166);width:0}
 
   </style>
 </head>
 <body>
   <div class="header"><h1>✨ GachaStar ✨</h1><p id="hi">Привет!</p></div>
   <div id="t-prof" class="tab active">
-    <div class="card">
+    <div class="card" id="profile-main-card">
       <div class="title">👤 ТВОЙ ПРОФИЛЬ</div>
       <div class="prof">
         <div class="ava-wrap">
@@ -207,6 +219,28 @@
     <div class="card">
       <div class="title">🏅 ДОСТИЖЕНИЯ</div>
       <div class="badge-grid" id="badges-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">💗 ДРУЖБА С АСТРОЙ</div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><b id="bond-level">Уровень 1</b><span id="bond-points" style="color:var(--muted)">0 / 10</span></div>
+      <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
+      <p id="bond-message" style="font-size:11px;color:var(--muted);text-align:center">Поглаживай Астру, корми её и общайся — ваша дружба будет крепнуть!</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
+      <div id="mailbox-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
+      <div class="calendar-grid" id="login-calendar"></div>
+      <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
+      <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
+      <div class="cosmetic-grid" id="cosmetic-shop"></div>
     </div>
   </div>
   <div id="t-gacha" class="tab">
@@ -515,7 +549,17 @@
     worldNoteDate: raw.worldNoteDate || "",
     worldNoteText: raw.worldNoteText || "",
     worldPetActions: Number(raw.worldPetActions) || 0,
-    worldStickers: Array.isArray(raw.worldStickers) ? raw.worldStickers : []
+    worldStickers: Array.isArray(raw.worldStickers) ? raw.worldStickers : [],
+    astraBond: Number(raw.astraBond) || 0,
+    mail: Array.isArray(raw.mail) ? raw.mail : [],
+    mailWelcomeSent: Boolean(raw.mailWelcomeSent),
+    loginStreak: Number(raw.loginStreak) || 0,
+    loginLastDate: raw.loginLastDate || "",
+    loginClaimDate: raw.loginClaimDate || "",
+    ownedFrames: Array.isArray(raw.ownedFrames) ? raw.ownedFrames : ["default"],
+    ownedProfileBgs: Array.isArray(raw.ownedProfileBgs) ? raw.ownedProfileBgs : ["night"],
+    selectedFrame: raw.selectedFrame || "default",
+    selectedProfileBg: raw.selectedProfileBg || "night"
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -557,6 +601,7 @@
     document.getElementById("col-cnt").innerText = st.unl.length;
     updatePetHungerUI();
     updatePetFatigueUI();
+    renderNewFeatures();
 
     const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
     document.getElementById("p-lvl").innerText = lvl;
@@ -579,7 +624,11 @@
       { ico: "🎴", t: "Коллекционер (6+)", ok: st.unl.length >= 6 },
       { ico: "💣", t: "Сапёр (1+ победа)", ok: st.wins >= 1 },
       { ico: "💰", t: "Богач (700+ ⭐)", ok: st.stars >= 700 },
-      { ico: "🏰", t: "Дизайнер (3+ декора)", ok: st.decors.length >= 3 }
+      { ico: "🏰", t: "Дизайнер (3+ декора)", ok: st.decors.length >= 3 },
+      { ico: "💗", t: "Друг Астры (дружба 5+)", ok: st.astraBond >= 5 },
+      { ico: "📬", t: "Почтальон (письмо получено)", ok: st.mail.some(m => m.claimed) },
+      { ico: "🗓️", t: "Постоянство (серия 7 дней)", ok: st.loginStreak >= 7 },
+      { ico: "🎨", t: "Стильный профиль", ok: st.ownedFrames.length + st.ownedProfileBgs.length >= 4 }
     ];
     document.getElementById("badges-list").innerHTML = badges.map(b => `<div class="badge-item ${b.ok?'':'off'}"><span style="font-size:18px">${b.ico}</span><b>${b.t}</b></div>`).join("");
 
@@ -632,6 +681,7 @@
     if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
+    addAstraBond(1);
     if (st.petOverfedUntil > now) {
       walker.classList.add("paused","overfed");
       showPetMessage("Я обиделась! Не буду с тобой говорить 😾", true, true);
@@ -668,7 +718,7 @@
     if (st.petSleepUntil && now >= st.petSleepUntil) st.petSleepUntil = 0;
     if (st.petOverfedUntil && now >= st.petOverfedUntil) st.petOverfedUntil = 0;
     updatePetHungerUI(); updatePetFatigueUI(); applyAstraMood();
-    localStorage.setItem("gs_v9", JSON.stringify(st));
+    localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
   }
 
   function showPetMessage(message, angry = false, persistent = false) {
@@ -694,6 +744,7 @@
 
   function petMascot() {
     st.worldPetActions = (st.worldPetActions || 0) + 1;
+    addAstraBond(2);
     localStorage.setItem("gs_v9", JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
     if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
@@ -850,6 +901,7 @@
     input.value = "";
     if (sendButton) sendButton.disabled = true;
     addAstraBubble(message, "me");
+    addAstraBond(1);
     status.textContent = "Астра печатает…";
     window.setTimeout(() => {
       const reply = astraLocalReply(message);
@@ -1295,6 +1347,88 @@
     const today=new Date().toDateString();
     if(st.worldDate!==today){st.worldDate=today;st.worldEventClaimed=false;st.worldPetActions=0;st.worldNoteText="";st.qDone=Object.fromEntries(Object.entries(st.qDone).filter(([k])=>!k.startsWith("world_")));}
   }
+
+  const PROFILE_FRAMES = [
+    {id:"default",name:"Без рамки",ico:"⭕",price:0,css:"3px solid var(--gold)"},
+    {id:"pink",name:"Розовая",ico:"🌸",price:80,css:"4px solid #ff5d8f"},
+    {id:"ice",name:"Ледяная",ico:"❄️",price:120,css:"4px solid #7dd3fc"},
+    {id:"royal",name:"Королевская",ico:"👑",price:180,css:"4px double #fbbf24"}
+  ];
+  const PROFILE_BACKGROUNDS = [
+    {id:"night",name:"Звёздная ночь",ico:"🌌",price:0,css:"linear-gradient(135deg,#21183e,#39275f)"},
+    {id:"rose",name:"Розовый рассвет",ico:"🌷",price:100,css:"linear-gradient(135deg,#542747,#8c466d)"},
+    {id:"ocean",name:"Океан",ico:"🌊",price:140,css:"linear-gradient(135deg,#123b55,#246b83)"}
+  ];
+  function addAstraBond(points) {
+    const before = Math.floor((st.astraBond || 0) / 10);
+    st.astraBond = Math.min(1000, (st.astraBond || 0) + points);
+    const after = Math.floor(st.astraBond / 10);
+    if (after > before && after > 0) {
+      st.mail.push({id:"bond_"+after,title:"💗 Новая ступень дружбы",text:"Астра стала тебе ещё ближе! Уровень дружбы: "+(after+1)+".",reward:after*5,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+    }
+    save();
+  }
+  function renderNewFeatures() {
+    const bondLevel = Math.floor(st.astraBond / 10) + 1;
+    const bondProgress = st.astraBond % 10;
+    document.getElementById("bond-level").innerText = "Уровень " + bondLevel + " — " + (bondLevel>=10?"Лучшие друзья 💞":"дружба крепнет");
+    document.getElementById("bond-points").innerText = bondProgress + " / 10";
+    document.getElementById("bond-fill").style.width = (bondProgress*10) + "%";
+    const bondLines = ["Вы пока только знакомитесь. Астра присматривается к тебе!","Астра уже узнаёт тебя и радуется встречам.","Вы стали хорошими друзьями! Астра доверяет тебе.","Астра считает тебя очень близким другом! 💗"];
+    document.getElementById("bond-message").innerText = bondLines[Math.min(3,Math.floor(st.astraBond/25))];
+    const mailbox = document.getElementById("mailbox-list");
+    mailbox.innerHTML = st.mail.length ? st.mail.slice().reverse().map(m => '<div class="mail-row"><b>'+m.title+'</b><p>'+m.text+'</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted)">'+(m.date||"")+' • '+(m.claimed?"Получено":"Подарок: "+m.reward+" ⭐")+'</span>'+(m.claimed?'<b style="color:#22c55e">✓</b>':'<button class="btn btn-s" onclick="claimMail(\''+m.id+'\')">Забрать</button>')+'</div></div>').join("") : '<p style="font-size:12px;color:var(--muted);text-align:center">Пока писем нет. Загляни позже!</p>';
+    const today = new Date().toDateString();
+    const rewards = [20,30,40,50,60,80,150];
+    const claimedToday = st.loginClaimDate === today;
+    document.getElementById("login-calendar").innerHTML = rewards.map((r,i) => '<div class="calendar-day '+(i<st.loginStreak?'done':'')+'"><b>День '+(i+1)+'</b><div style="font-size:17px;margin:3px 0">'+(i===6?'🎁':'⭐')+'</div><span>+'+r+' ⭐</span></div>').join("");
+    document.getElementById("login-streak").innerText = "Серия: "+st.loginStreak+" дней";
+    const loginBtn = document.getElementById("login-claim-btn");
+    loginBtn.disabled = claimedToday;
+    loginBtn.innerText = claimedToday ? "Сегодня уже получено ✓" : "Забрать награду";
+    applyProfileCosmetics();
+    renderCosmeticShop();
+  }
+  function claimMail(id) {
+    const m=st.mail.find(x=>x.id===id); if(!m||m.claimed)return;
+    m.claimed=true; st.stars+=Number(m.reward)||0; addXP(10); save();
+    alert("📬 Подарок получен: +"+(Number(m.reward)||0)+" ⭐");
+  }
+  function claimLoginReward() {
+    const today=new Date().toDateString(); if(st.loginClaimDate===today)return;
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    st.loginStreak = st.loginLastDate===yesterday ? (st.loginStreak%7)+1 : 1;
+    const rewards=[20,30,40,50,60,80,150], reward=rewards[st.loginStreak-1];
+    st.loginLastDate=today; st.loginClaimDate=today; st.stars+=reward; addXP(15+st.loginStreak*3); save();
+    alert("🗓️ День "+st.loginStreak+"! Получено +"+reward+" ⭐ и XP!");
+  }
+  function renderCosmeticShop() {
+    const el=document.getElementById("cosmetic-shop"); if(!el)return;
+    const frames=PROFILE_FRAMES.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedFrames.includes(x.id)?"Куплено":"Рамка аватара")+'</span><br><button class="btn btn-s" '+(st.ownedFrames.includes(x.id)?"":"onclick=\"buyCosmetic('frame','"+x.id+"',"+x.price+")\"")+'>'+ (st.selectedFrame===x.id?"Выбрано ✓":st.ownedFrames.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
+    const bgs=PROFILE_BACKGROUNDS.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedProfileBgs.includes(x.id)?"Куплено":"Фон карточки")+'</span><br><button class="btn btn-s" '+(st.ownedProfileBgs.includes(x.id)?"":"onclick=\"buyCosmetic('bg','"+x.id+"',"+x.price+")\"")+'>'+(st.selectedProfileBg===x.id?"Выбрано ✓":st.ownedProfileBgs.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
+    el.innerHTML=frames+bgs;
+  }
+  function buyCosmetic(type,id,price) {
+    const list=type==="frame"?st.ownedFrames:st.ownedProfileBgs;
+    const item=(type==="frame"?PROFILE_FRAMES:PROFILE_BACKGROUNDS).find(x=>x.id===id);
+    if(!item)return;
+    if(!list.includes(id)){if(st.stars<price)return alert("Не хватает звёзд!");st.stars-=price;list.push(id);}
+    if(type==="frame")st.selectedFrame=id;else st.selectedProfileBg=id;
+    save();
+  }
+  function applyProfileCosmetics() {
+    const frame=PROFILE_FRAMES.find(x=>x.id===st.selectedFrame)||PROFILE_FRAMES[0];
+    const bg=PROFILE_BACKGROUNDS.find(x=>x.id===st.selectedProfileBg)||PROFILE_BACKGROUNDS[0];
+    const ava=document.getElementById("p-ava-img"),card=document.getElementById("profile-main-card");
+    if(ava)ava.style.border=frame.css;
+    if(card)card.style.background=bg.css;
+  }
+  function ensureWelcomeMail() {
+    if(st.mailWelcomeSent)return;
+    st.mailWelcomeSent=true;
+    st.mail.push({id:"welcome_"+UID,title:"🌟 Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:50,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+  }
+  ensureWelcomeMail();
 
   function go(id, b) {
     const target = document.getElementById("t-" + id);
