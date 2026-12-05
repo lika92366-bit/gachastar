@@ -1023,6 +1023,7 @@
   let musicTimer = null;
   let musicStep = 0;
   let musicOn = false;
+  let musicStarting = false;
   const musicNotes = [392, 440, 523.25, 440, 349.23, 392, 440, 523.25, 587.33, 523.25, 440, 392];
 
   function playMusicNote() {
@@ -1033,7 +1034,7 @@
     osc.type = "triangle";
     osc.frequency.value = musicNotes[musicStep % musicNotes.length];
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.035);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
     osc.connect(gain);
     gain.connect(musicContext.destination);
@@ -1047,17 +1048,11 @@
     if (btn) btn.innerText = musicOn ? "🔇 Выключить мелодию" : "🎵 Включить мелодию";
   }
 
-  async function toggleMusic() {
-    if (musicOn) {
-      musicOn = false;
-      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-      if (musicContext) { try { await musicContext.close(); } catch(e) {} musicContext = null; }
-      localStorage.setItem("gs_music_" + UID, "off");
-      updateMusicButton();
-      return;
-    }
+  async function startMusic(saveChoice = false) {
+    if (musicOn || musicStarting) return;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) { alert("Твой браузер не поддерживает воспроизведение мелодии."); return; }
+    if (!AudioCtx) return;
+    musicStarting = true;
     try {
       musicContext = new AudioCtx();
       if (musicContext.state === "suspended") await musicContext.resume();
@@ -1065,15 +1060,37 @@
       musicStep = 0;
       playMusicNote();
       musicTimer = setInterval(playMusicNote, 340);
-      localStorage.setItem("gs_music_" + UID, "on");
-      updateMusicButton();
+      if (saveChoice) localStorage.setItem("gs_music_" + UID, "on");
     } catch(e) {
       musicOn = false;
       if (musicContext) { try { await musicContext.close(); } catch(err) {} musicContext = null; }
-      alert("Не удалось включить мелодию. Попробуй ещё раз.");
+    } finally {
+      musicStarting = false;
       updateMusicButton();
     }
   }
+
+  async function stopMusic(saveChoice = false) {
+    musicOn = false;
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (musicContext) { try { await musicContext.close(); } catch(e) {} musicContext = null; }
+    if (saveChoice) localStorage.setItem("gs_music_" + UID, "off");
+    updateMusicButton();
+  }
+
+  async function toggleMusic() {
+    if (musicOn) await stopMusic(true);
+    else {
+      localStorage.setItem("gs_music_" + UID, "on");
+      await startMusic(false);
+    }
+  }
+
+  // Автозапуск после первого касания: браузеры Telegram блокируют звук без действия игрока.
+  document.addEventListener("pointerdown", function musicFirstTap(e) {
+    if (e.target && e.target.closest && e.target.closest("#music-toggle")) return;
+    if (localStorage.getItem("gs_music_" + UID) !== "off") startMusic(false);
+  }, { once: true });
 
   function draw() {
     document.getElementById("hi").innerText = "Привет, " + TELEGRAM_NAME + "!";
