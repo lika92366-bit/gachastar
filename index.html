@@ -263,26 +263,6 @@
         <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Астра ждёт твоё сообщение 💗</div>
       </div>
     </div>
-    <div class="card">
-      <div class="title">🏅 ДОСТИЖЕНИЯ</div>
-      <div class="badge-grid" id="badges-list"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
-      <div id="mailbox-list"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
-      <div class="calendar-grid" id="login-calendar"></div>
-      <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
-      <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
-      <div class="cosmetic-grid" id="cosmetic-shop"></div>
-    </div>
   </div>
   <div id="t-astra" class="tab">
     <div class="card">
@@ -508,6 +488,28 @@
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
         <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец, гардероб и комната</small></button>
       </div>
+    </div>
+
+    <div class="card"><div class="title">✨ НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
+    <div class="card">
+      <div class="title">🏅 ДОСТИЖЕНИЯ</div>
+      <div class="badge-grid" id="badges-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
+      <div id="mailbox-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
+      <div class="calendar-grid" id="login-calendar"></div>
+      <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
+      <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
+      <div class="cosmetic-grid" id="cosmetic-shop"></div>
     </div>
   </div>
 
