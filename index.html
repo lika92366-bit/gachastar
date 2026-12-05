@@ -2153,7 +2153,14 @@
     document.body.appendChild(welcome);
     setTimeout(() => welcome.remove(), 4400);
   }
-  playEntryDecorations();
+  // Приветствие и искорки показываются только один раз на этом аккаунте.
+  const entryWelcomeKey = "gs_entry_welcome_seen_v1_" + UID;
+  let shouldShowEntryWelcome = false;
+  try {
+    shouldShowEntryWelcome = localStorage.getItem(entryWelcomeKey) !== "1";
+    if (shouldShowEntryWelcome) localStorage.setItem(entryWelcomeKey, "1");
+  } catch (_) {}
+  if (shouldShowEntryWelcome) playEntryDecorations();
 
   renderAstraMiniState();
   function go(id, b) {
