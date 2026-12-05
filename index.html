@@ -284,6 +284,15 @@
     <div class="card">
       <div class="title" id="pet-card-title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
       <div class="pet-switch-wrap"><span>Выбрать питомца:</span><div id="pet-switcher" class="pet-switcher"></div></div>
+      <div class="astra-chat">
+        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;">💬 Поговорить с питомцем</b>
+        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! ✨</div></div>
+        <div class="astra-chat-row">
+          <input id="astra-chat-input" maxlength="500" placeholder="Напиши питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
+          <button onclick="sendAstraMessage()">➤</button>
+        </div>
+        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение 💗</div>
+      </div>
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
         <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Астра"></div></div>
@@ -315,18 +324,7 @@
         <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()">💤 Дремать рядом</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
-      <div class="astra-chat">
-        <b style="color:var(--gold);font-size:13px;">💬 Поговорить с Астрой</b>
-        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite">
-          <div class="astra-bubble pet">Привееет! Это я, Астра! ฅ^•ﻌ•^ฅ О чём поболтаем?</div>
-        </div>
-        <div class="astra-chat-row">
-          <input id="astra-chat-input" maxlength="500" placeholder="Напиши Астре..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
-          <button onclick="sendAstraMessage()">➤</button>
-        </div>
-        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Астра ждёт твоё сообщение 💗</div>
-      </div>
-    </div>
+   </div>
   </div>
   <div id="t-astra" class="tab">
     <div class="card">
@@ -1439,7 +1437,7 @@
     }, 850);
   }
   setInterval(updatePetHunger, 30000);
-  const ASTRA_CHAT_KEY = "gachastar_astra_chat_" + UID;
+  let ASTRA_CHAT_KEY = "gachastar_pet_chat_" + UID + "_" + (st.companionId||"ast");
   const astraChatMemory = [];
   function addAstraBubble(text, who, saveToMemory = true) {
     const log = document.getElementById("astra-chat-log");
@@ -1455,19 +1453,19 @@
     }
   }
   function loadAstraChat() {
-    const log = document.getElementById("astra-chat-log");
+    const log=document.getElementById("astra-chat-log");if(!log)return;
+    ASTRA_CHAT_KEY="gachastar_pet_chat_"+UID+"_"+(st.companionId||"ast");
+    astraChatMemory.splice(0,astraChatMemory.length);
+    const pet=getCurrentPet(),title=document.getElementById("astra-chat-title"),input=document.getElementById("astra-chat-input"),status=document.getElementById("astra-chat-status");
+    if(title)title.textContent="💬 Поговорить с "+pet.n;
+    if(input)input.placeholder="Напиши "+pet.n+"...";
+    if(status)status.textContent=pet.n+" ждёт твоё сообщение 💗";
+    log.innerHTML="";
     try {
-      const saved = JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY) || "[]");
-      if (Array.isArray(saved) && saved.length) {
-        log.innerHTML = "";
-        saved.slice(-30).forEach(m => {
-          if (m && typeof m.text === "string" && (m.who === "me" || m.who === "pet")) {
-            addAstraBubble(m.text, m.who, false);
-            astraChatMemory.push({ text: m.text, who: m.who });
-          }
-        });
-      }
-    } catch (e) {}
+      const saved=JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY)||"[]");
+      if(Array.isArray(saved)&&saved.length){saved.slice(-30).forEach(m=>{if(m&&typeof m.text==="string"&&(m.who==="me"||m.who==="pet")){addAstraBubble(m.text,m.who,false);astraChatMemory.push({text:m.text,who:m.who});}});}
+      else addAstraBubble(pet.id==="ast"?"Привееет! Это я, Астра! ฅ^•ﻌ•^ฅ О чём поболтаем?":"Привет! Я "+pet.n+". Рада знакомству! ✨","pet",false);
+    } catch(e){addAstraBubble("Привет! Я "+pet.n+". Давай поболтаем! ✨","pet",false);}
   }
   function astraLocalReply(message) {
     const raw = message.trim();
@@ -1538,6 +1536,31 @@
     if(trait==="playful" && Math.random()<.45)return pick(["А давай после разговора поиграем?! 🎈","Хи-хи! У меня появилась забавная идея!","Спорим, я быстрее тебя найду звёздочку? ⭐"]);
     return pick(["Я тебя слушаю! Расскажи ещё, мне правда интересно ฅ^•ﻌ•^ฅ","Мрр… Кажется, я поняла! А что было дальше?","Ого! И как ты к этому относишься? 💗","Хочу узнать побольше. Можешь объяснить мне чуть подробнее?","Я пока не знаю, что ответить, но я внимательно читаю каждое твоё сообщение ✨"]);
   }
+  function companionLocalReply(message) {
+    if((st.companionId||"ast")==="ast")return astraLocalReply(message);
+    const pet=getCurrentPet(),id=pet.id,q=message.toLowerCase().replace(/ё/g,"е"),pick=a=>a[Math.floor(Math.random()*a.length)];
+    const voices={
+      luni:{hello:["Здравствуй… ✨ Я Луни. Рада, что ты пришла.","Привет! Как тихо и уютно сегодня… 🌙"],how:["У меня спокойно. Люблю такие тихие минуты. А ты как?","Неплохо… особенно теперь, когда мы разговариваем."],thanks:["Не за что. Мне приятно быть полезной. 🌙","Всегда пожалуйста…"],sad:["Мне жаль это слышать. Хочешь, я просто побуду рядом и выслушаю?","Иногда даже маленькая пауза помогает. Расскажешь, что случилось?"],default:["Хм… я подумаю над этим. Расскажешь чуть больше?","Интересно… я внимательно слушаю. 🌙","Давай не торопиться. Что ты сама об этом думаешь?"]},
+      kiki:{hello:["ЙООО! Кики на связи!! 🎀 Ну что, какие новости?","Привееет!! Я уже готова к приключениям!"],how:["У меня супер-настроение! А у тебя что новенького?","Всё классно! Главное — не сидеть на месте!"],thanks:["Да ладно, пустяки!! 💕","Обращайся, я всегда за движ!"],sad:["Эй, не грусти! Хочешь, отвлеку тебя чем-нибудь весёлым?","Ой… иди рассказывай, я слушаю!"],default:["ОГО! И что было потом?!","АХА, вот это поворот! Рассказывай дальше! 🎀","У меня уже есть три идеи, но сначала дослушаю тебя!"]},
+      mik:{hello:["Здравствуйте! Я Микаэль. Рад нашей встрече. 🙂","Приветствую. Как проходит твой день?"],how:["Всё в порядке, спасибо. Надеюсь, у тебя тоже всё хорошо.","День проходит спокойно. Чем могу помочь?"],thanks:["Всегда пожалуйста. Рад помочь.","Не стоит благодарности. Обращайся."],sad:["Мне жаль, что день выдался непростым. Можешь рассказать мне об этом.","Я готов выслушать. Не обязательно справляться со всем в одиночку."],default:["Любопытно. Можешь привести пример?","Я понял твою мысль. Что ты думаешь об этом дальше?","Хорошее наблюдение. Продолжай, пожалуйста."]},
+      noa:{hello:["Ой, привет… Я Ноа. Рада, что ты заглянула! 🌸","Приветик… Можно я немного побуду с тобой?"],how:["Немного задумчивая сегодня, но мне уже веселее. А ты?","У меня всё хорошо… спасибо, что спросила. 🌷"],thanks:["Всегда пожалуйста… это совсем не сложно.","Мне приятно, что я смогла помочь. 💗"],sad:["Ох… хочешь, я тебя выслушаю? Не нужно подбирать идеальные слова.","Мне хочется тебя поддержать. Расскажешь, что на душе?"],default:["Хм… я раньше об этом не думала. Интересно!","Можно я задам встречный вопрос? Мне хочется понять тебя получше.","Я немного задумалась… продолжай, пожалуйста. 🌸"]},
+      kail:{hello:["О, привет. Кэйл слушает. Что у тебя?","Здравствуй. Надеюсь, у тебя есть интересная новость."],how:["Нормально. День как день. А у тебя?","Всё под контролем. Что расскажешь?"],thanks:["Не проблема.","Всегда пожалуйста. Только не привыкай 😉"],sad:["Не буду говорить банальности. Просто расскажи, если хочешь.","Понимаю. Можешь выговориться, я не перебью."],default:["Хм. Неожиданно. Продолжай.","Звучит занятно. И к чему ты пришла?","Я слушаю. Только давай подробности."]},
+      niks:{hello:["О, явилась! 😼 Никс тут. Ну, удиви меня.","Привет. Надеюсь, у тебя есть что-нибудь интересное."],how:["Лучше всех, очевидно. А ты как?","Неплохо. Но разговор станет интереснее, если ты расскажешь новости."],thanks:["Ха, я знаю. 😏","Ладно-ладно, принимаю благодарность."],sad:["Эй, кто тебя расстроил? Можешь рассказать, я умею слушать. 😾","Не кисни. Давай разберёмся, что произошло."],default:["Хм, неплохо. Но я ждала продолжения. 😼","Вот это уже интереснее! Что дальше?","Я пока не впечатлён… ладно, немножко впечатлён."]},
+      tian:{hello:["Привет! Это Тянь и Деон! Мы оба здесь! ✨","О, привет! Нас сегодня сразу двое — скучно не будет!"],how:["Тянь: отлично! Деон: тоже неплохо! А ты?","У нас всё хорошо, особенно когда есть с кем поболтать!"],thanks:["Тянь: пожалуйста! Деон: обращайся! 💫","Всегда рады помочь — оба!"],sad:["Тянь: мы рядом. Деон: расскажи нам, если хочешь.","Нам жаль, что тебе грустно. Давай побудем здесь вместе."],default:["Тянь: интересно! Деон: а что было потом?","Мы оба хотим узнать продолжение!","Тянь: согласен. Деон: и я! Рассказывай!"]},
+      endry:{hello:["Привет. Я Эндрю. Рад тебя видеть.","О, здравствуй! Как настроение?"],how:["Всё спокойно, спасибо. А у тебя?","Хорошо. Есть планы на сегодня?"],thanks:["Всегда рад помочь.","Пустяки, обращайся."],sad:["Жаль, что тебе сейчас нелегко. Хочешь поговорить?","Я могу просто послушать. Рассказывай в своём темпе."],default:["Понимаю. А что ты почувствовала в тот момент?","Интересная история. И чем всё закончилось?","Я слушаю. Не торопись."]},
+      yui:{hello:["Привет-привет! Юи на месте! 🌷","Хей! Как здорово, что ты заглянула!"],how:["У меня чудесно! Надеюсь, у тебя тоже!","Всё хорошо, особенно сейчас! ✨"],thanks:["Всегда пожалуйста! Обращайся! 💕","Для тебя — с радостью!"],sad:["Ой, мне хочется тебя поддержать… хочешь рассказать?","Я рядом в чате и внимательно тебя слушаю. 💗"],default:["Ого-го! Расскажи ещё!","Как интересно! А что ты об этом думаешь? 🌷","Хи-хи, мне нравится с тобой болтать!"]}
+    };
+    const v=voices[id]||voices.endry;
+    if(/^(привет|прив|здравств|хай|ку\b|йо\b)/i.test(q))return pick(v.hello);
+    if(/как дела|как ты|настроени/.test(q))return pick(v.how);
+    if(/спасибо|спс/.test(q))return pick(v.thanks);
+    if(/грустно|плохо|обидно|устал|устала|тяжело/.test(q))return pick(v.sad);
+    if(/кто ты|как тебя зовут/.test(q))return "Я "+pet.n+"! У меня свой характер, и я хочу узнать тебя получше. ✨";
+    if(/люблю тебя|ты милая|ты хороший|ты хорошая/.test(q))return pick(["Ой, это очень приятно слышать! 💗","Ха, ты умеешь поднять настроение!","Спасибо… мне правда приятно. ✨"]);
+    if(/пока|до свидан|увидимся/.test(q))return pick(["Пока! Ещё поболтаем! 💗","До встречи! Буду ждать наших разговоров. ✨"]);
+    if(q.includes("?"))return pick(["Хороший вопрос… А ты сама как думаешь?","Дай-ка подумать. Можешь рассказать, почему спрашиваешь?","Хм, давай разберёмся вместе."]);
+    return pick(v.default);
+  }
   function sendAstraMessage() {
     const input = document.getElementById("astra-chat-input");
     const status = document.getElementById("astra-chat-status");
@@ -1552,7 +1575,7 @@
     addAstraBond(1);
     status.textContent = "Астра печатает…";
     window.setTimeout(() => {
-      const reply = astraLocalReply(message);
+      const reply = companionLocalReply(message);
       addAstraBubble(reply, "pet");
       status.textContent = "Астра ответила 💗";
       if (sendButton) sendButton.disabled = false;
@@ -2355,7 +2378,7 @@
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}save();}
+  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}renderPetSwitcher();loadAstraChat();save();}
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
