@@ -887,6 +887,11 @@
     eventClaimed: raw.eventClaimed||"",
   };
 
+  // Персональные уровни для аккаунтов создателя и его девушки.
+  const accountName = String(TELEGRAM_USERNAME || "").toLowerCase();
+  if (accountName === "@snickersj1") st.xp = Math.max(Number(st.xp) || 0, 89900);
+  if (accountName === "@phantilios") st.xp = Math.max(Number(st.xp) || 0, 49900);
+
   if(!st.petBirthday){const birthday=new Date();birthday.setDate(birthday.getDate()+14);st.petBirthday=birthday.toISOString().slice(0,10);}
   if (st.qDate !== new Date().toDateString()) {
     st.qDate = new Date().toDateString(); st.qFeed = 0; st.qSpin = 0; st.qPvp = 0; st.qDone = {};
