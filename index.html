@@ -68,6 +68,23 @@
     .nav button.active { color: var(--gold); font-weight: bold; }
     .nav button span { font-size: 16px; }
     .tab { display: none; } .tab.active { display: block; }
+
+    .pet-scene { position: relative; height: 112px; overflow: hidden; border-radius: 14px; background: linear-gradient(180deg,#30265d,#1b1740); border: 1px solid rgba(255,255,255,0.08); margin-bottom: 9px; }
+    .pet-scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 15px; background: rgba(15,10,35,0.35); }
+    .pet-walker { position: absolute; z-index: 2; bottom: 8px; left: 4%; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; animation: astraPatrol 5s ease-in-out infinite; }
+    #pet-img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
+    #pet-fallback { display: none; font-size: 42px; line-height: 1; }
+    @keyframes astraPatrol { 0% { left: 4%; transform: scaleX(1); } 46% { left: 72%; transform: scaleX(1); } 52% { left: 72%; transform: scaleX(-1); } 98% { left: 4%; transform: scaleX(-1); } 100% { left: 4%; transform: scaleX(1); } }
+    .pet-speech { position: absolute; z-index: 4; left: 50%; top: 8px; transform: translateX(-50%); background: #fff; color: #24183e; border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: bold; white-space: nowrap; box-shadow: 0 2px 7px rgba(0,0,0,0.25); }
+    .pet-speech:empty { display: none; }
+    .pet-speech.angry { color: #a11b3e; background: #fff0f3; }
+    .pet-food { position: absolute; z-index: 5; left: 50%; top: 2px; font-size: 23px; opacity: 0; transform: translate(-50%,0); pointer-events: none; }
+    .pet-scene.feeding .pet-food { animation: astraCatch 850ms ease-in forwards; }
+    .pet-scene.feeding .pet-walker { animation-play-state: paused; left: 43%; }
+    @keyframes astraCatch { 0% { opacity: 1; top: 0; } 75% { opacity: 1; top: 53px; } 100% { opacity: 0; top: 70px; } }
+    .pet-walker.happy { animation-play-state: paused; left: 43%; transform: scale(1.08); }
+    .pet-actions { display: flex; gap: 8px; }
+    .pet-actions .btn { flex: 1; }
   </style>
 </head>
 <body>
@@ -113,14 +130,20 @@
     </div>
 
     <div class="card">
-      <div class="title">🐾 ПИТОМЕЦ-ТАЛИСМАН</div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img id="pet-img" src="Луни.jpg" style="width:56px;height:56px;border-radius:16px;border:2px solid var(--pink);object-fit:cover;cursor:pointer;" onclick="petMascot()">
-        <div style="flex:1;">
-          <div id="pet-say" style="font-size:12px;color:#fff;margin-bottom:6px;">«Нажми на меня, чтобы погладить! 💖»</div>
-          <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить (+бонус раз в час)</button>
+      <div class="title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
+      <div class="pet-scene" id="pet-scene">
+        <div class="pet-speech" id="pet-say">Привет! 💜</div>
+        <div class="pet-walker" id="pet-walker">
+          <img id="pet-img" src="Астра.jpg" alt="Астра" onerror="this.style.display='none';document.getElementById('pet-fallback').style.display='block';">
+          <span id="pet-fallback">🐱</span>
         </div>
+        <div class="pet-food" id="pet-food">🍤</div>
       </div>
+      <div class="pet-actions">
+        <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
+        <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()">🍤 Покормить</button>
+      </div>
+      <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
     </div>
 
     <div class="card">
@@ -393,7 +416,6 @@
 
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     document.getElementById("p-ava-img").src = st.customAva || f.img;
-    document.getElementById("pet-img").src = f.img;
     document.getElementById("p-fgt").innerText = "⚔️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
 
     document.getElementById("grid").innerHTML = HEROES.map(h => {
@@ -453,13 +475,40 @@
     st.fgt = id; save();
   }
 
+  let petActionTimer = null;
+  function showPetMessage(message, angry = false) {
+    const bubble = document.getElementById("pet-say");
+    bubble.innerText = message;
+    bubble.classList.toggle("angry", angry);
+    if (petActionTimer) clearTimeout(petActionTimer);
+    petActionTimer = setTimeout(() => {
+      bubble.innerText = "";
+      bubble.classList.remove("angry");
+    }, 2200);
+  }
+
   function petMascot() {
-    const phrases = ["«Мур-мяу! Удачи в сундуках! 💖»", "«Не забудь покормить рыбок! 🍤»", "«Ты лучший тренер! ✨»"];
-    document.getElementById("pet-say").innerText = phrases[Math.floor(Math.random() * phrases.length)];
+    showPetMessage("Не трогай меня! 😾💢", true);
     if (Date.now() - st.lastPet >= 3600000) {
       st.lastPet = Date.now(); st.stars += 10; addXP(15); save();
-      alert("💖 Питомец рад ласке! Получено +10 ⭐ и +15 XP!");
+      alert("💖 Почасовой бонус питомца: +10 ⭐ и +15 XP!");
     }
+  }
+
+  function feedAstra() {
+    const scene = document.getElementById("pet-scene");
+    const walker = document.getElementById("pet-walker");
+    scene.classList.remove("feeding");
+    walker.classList.remove("happy");
+    void scene.offsetWidth;
+    scene.classList.add("feeding");
+    showPetMessage("Лови! 🍤");
+    setTimeout(() => {
+      scene.classList.remove("feeding");
+      walker.classList.add("happy");
+      showPetMessage("Ням! 😸💖");
+      setTimeout(() => walker.classList.remove("happy"), 1400);
+    }, 850);
   }
 
   function claimDaily() {
