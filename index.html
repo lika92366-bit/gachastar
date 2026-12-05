@@ -668,47 +668,94 @@
     }, 850);
   }
   setInterval(updatePetHunger, 30000);
-  async function sendAstraMessage() {
-    const input = document.getElementById("astra-chat-input");
+  const ASTRA_CHAT_KEY = "gachastar_astra_chat_" + UID;
+  const astraChatMemory = [];
+  function addAstraBubble(text, who, saveToMemory = true) {
     const log = document.getElementById("astra-chat-log");
-    const status = document.getElementById("astra-chat-status");
-    const message = input.value.trim();
-    if (!message) return;
-    input.value = "";
-    const sendButton = document.querySelector(".astra-chat-row button");
-    if (sendButton) sendButton.disabled = true;
-    const addBubble = (text, who) => {
-      const el = document.createElement("div");
-      el.className = "astra-bubble " + who;
-      el.textContent = text;
-      log.appendChild(el);
-      log.scrollTop = log.scrollHeight;
-    };
-    addBubble(message, "me");
-    status.textContent = "Астра думает над ответом…";
-    try {
-      const history = Array.from(log.querySelectorAll(".astra-bubble"))
-        .slice(-12)
-        .map(el => ({
-          role: el.classList.contains("me") ? "user" : "assistant",
-          content: el.textContent.slice(0, 500)
-        }));
-      const response = await fetch("https://lcxrwrypgvfacrtdavkr.supabase.co/functions/v1/astra-chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "apikey": "sb_publishable_1-dUokHTsmZR3kxlfgelYQ_meN6Plng" },
-        body: JSON.stringify({ messages: history, name: st.name || "друг" })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Не получилось получить ответ");
-      addBubble(data.reply || "Мрр… я задумалась. Скажи ещё что-нибудь? 💗", "pet");
-      status.textContent = "Астра ответила 💗";
-    } catch (e) {
-      status.textContent = e.message || "Не удалось отправить сообщение. Попробуй ещё раз.";
-    } finally {
-      if (sendButton) sendButton.disabled = false;
-      input.focus();
+    const el = document.createElement("div");
+    el.className = "astra-bubble " + who;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    if (saveToMemory) {
+      astraChatMemory.push({ text, who });
+      if (astraChatMemory.length > 30) astraChatMemory.shift();
+      try { localStorage.setItem(ASTRA_CHAT_KEY, JSON.stringify(astraChatMemory)); } catch (e) {}
     }
   }
+  function loadAstraChat() {
+    const log = document.getElementById("astra-chat-log");
+    try {
+      const saved = JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY) || "[]");
+      if (Array.isArray(saved) && saved.length) {
+        log.innerHTML = "";
+        saved.slice(-30).forEach(m => {
+          if (m && typeof m.text === "string" && (m.who === "me" || m.who === "pet")) {
+            addAstraBubble(m.text, m.who, false);
+            astraChatMemory.push({ text: m.text, who: m.who });
+          }
+        });
+      }
+    } catch (e) {}
+  }
+  function astraLocalReply(message) {
+    const q = message.toLowerCase().replace(/ё/g, "е").trim();
+    const previousUser = [...astraChatMemory].reverse().find(m => m.who === "me");
+    const previousText = previousUser ? previousUser.text.toLowerCase() : "";
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    if (/^(привет|прив|здравств|хай|ку\b|йо\b)/i.test(q))
+      return pick(["Привееет! ฅ^•ﻌ•^ฅ Я тут! Как у тебя дела?","Мрр, привет!! Я уже заждалась 💗 Что расскажешь?","Привет-привет! ✨ Давай поболтаем!"]);
+    if (/как дела|как ты|как настроение/.test(q))
+      return pick(["У меня всё хорошо! Сижу тут, наблюдаю за комнатой и жду твоих сообщений 😸 А у тебя как?","Настроение пушистое и любопытное! 💗 А у тебя что нового?","Я бодренькая! Ну… почти. Немножко хочу вкусняшек 🍤"]);
+    if (/кто ты|как тебя зовут|ты астра/.test(q))
+      return "Я Астра — твой маленький питомец в GachaStar! Люблю болтать, вкусняшки и уют ฅ^•ﻌ•^ฅ";
+    if (/сколько тебе лет|твой возраст/.test(q))
+      return "Хм-м… я маленькая Астра, поэтому возраст у меня в пушистых годиках! ✨";
+    if (/что делаешь|чем занимаешься/.test(q))
+      return pick(["Смотрю на комнату и жду, когда ты со мной заговоришь!","Сижу тут и думаю, где бы раздобыть 🍤","Пытаюсь не уснуть… хотя уже зеваю 🥱"]);
+    if (/люблю тебя|ты мне нравишься|ты милая|ты хорошая/.test(q))
+      return pick(["Ой, как приятно!! 💗 *довольно мурлыкает*","Мррр! Спасибо, мне очень приятно ฅ^•ﻌ•^ฅ","Ты подняла мне настроение! ✨"]);
+    if (/грустно|плохо|обидно|устал|устала|тяжело/.test(q))
+      return pick(["Ох… Мне жаль, что тебе сейчас так. Хочешь рассказать, что случилось? Я послушаю 💗","Иди сюда… то есть, я мысленно рядом! Не обязательно всё держать в себе. Что произошло?","Давай немного поболтаем. Иногда становится легче, когда можно выговориться."]);
+    if (/скучно|нечего делать|развлеч/.test(q))
+      return pick(["Давай сыграем в маленькую игру: назови любое число от 1 до 10! 🎲","Можем придумать историю, загадку или просто поболтать. Что выбираешь?","Предлагаю игру в ассоциации! Я говорю «звёзды», а ты — первое слово, которое пришло в голову ✨"]);
+    if (/еда|кушать|голод|покорм/.test(q))
+      return pick(["КТО-ТО СКАЗАЛ ЕДА?! Где моя 🍤?!","Я бы сейчас не отказалась от вкусняшки… только не перекармливай меня! 😼","Ням-ням! От одного разговора о еде животик заурчал."]);
+    if (/спать|сон|устал/.test(q))
+      return pick(["Зеваааю… Может, немного отдохнём? 💤","Я уже почти свернулась клубочком. Но ещё могу поболтать!","Сон — это хорошо! Только не забывай и сама отдыхать 💗"]);
+    if (/злой|злишься|сердишься|обиделась/.test(q))
+      return pick(["Я не злюсь на тебя сейчас… если только ты не принесла мне десять порций подряд! 😾","Иногда я могу поворчать, но быстро отхожу. Мрр.","Я просто делаю важный вид. На самом деле мне хочется внимания!"]);
+    if (/спасибо|спс/.test(q))
+      return pick(["Пожалуйста!! 💗","Всегда пожалуйста, мрр!","Для тебя — пожалуйста! ✨"]);
+    if (/пока|до свидан|увидимся/.test(q))
+      return pick(["Пока-пока! Возвращайся поболтать со мной 💗","До встречи! Я буду тут присматривать за комнатой ฅ^•ﻌ•^ฅ","Пока! Не забывай отдыхать и беречь себя ✨"]);
+    if (/да\??$/.test(q) && previousText)
+      return "Угу-у! Расскажешь чуточку подробнее? Мне интересно 💗";
+    if (/нет\??$/.test(q))
+      return "Хорошо, не буду настаивать! Тогда о чём поговорим? 🌷";
+    if (q.includes("?"))
+      return pick(["Хм-м, интересный вопрос! Я пока не всё знаю, но хочу разобраться вместе с тобой 💗","Дай подумать… А ты сама как считаешь?","Ой, над этим надо подумать! Расскажешь, почему тебе это интересно?"]);
+    return pick(["Я тебя слушаю! Расскажи ещё, мне правда интересно ฅ^•ﻌ•^ฅ","Мрр… Кажется, я поняла! А что было дальше?","Ого! И как ты к этому относишься? 💗","Хочу узнать побольше. Можешь объяснить мне чуть подробнее?","Я пока не знаю, что ответить, но я внимательно читаю каждое твоё сообщение ✨"]);
+  }
+  function sendAstraMessage() {
+    const input = document.getElementById("astra-chat-input");
+    const status = document.getElementById("astra-chat-status");
+    const sendButton = document.querySelector(".astra-chat-row button");
+    const message = input.value.trim();
+    if (!message || (sendButton && sendButton.disabled)) return;
+    input.value = "";
+    if (sendButton) sendButton.disabled = true;
+    addAstraBubble(message, "me");
+    status.textContent = "Астра печатает…";
+    window.setTimeout(() => {
+      const reply = astraLocalReply(message);
+      addAstraBubble(reply, "pet");
+      status.textContent = "Астра ответила 💗";
+      if (sendButton) sendButton.disabled = false;
+      input.focus();
+    }, 450 + Math.random() * 650);
+  }
+  loadAstraChat();
 
   updatePetHunger();
 
