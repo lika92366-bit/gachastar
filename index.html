@@ -1780,7 +1780,7 @@
   }
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
-    const available=HEROES.filter(h=>h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id));
+    const available=HEROES.filter(h=>h.id==="niks"||h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id)).sort((a,b)=>a.id==="niks"?-1:b.id==="niks"?1:0);
     if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
     box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
@@ -1789,7 +1789,7 @@
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){const allowed=id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}save();}
+  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}save();}
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
