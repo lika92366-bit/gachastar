@@ -208,6 +208,10 @@
     .entry-sparkles { position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden; }
     .entry-sparkle { position:absolute; top:-30px; color:#ff0000; font-size:18px; opacity:0; text-shadow:0 0 10px #ff0000; animation:entryFall 2.8s ease-in forwards; }
     @keyframes entryFall { 0% { transform:translateY(-20px) rotate(0deg) scale(.5); opacity:0; } 15% { opacity:.95; } 85% { opacity:.8; } 100% { transform:translateY(105vh) rotate(260deg) scale(1.15); opacity:0; } }
+    .entry-welcome { position:fixed; z-index:10001; top:18px; left:50%; transform:translate(-50%,-24px) scale(.92); width:calc(100% - 32px); max-width:390px; padding:16px 18px; border:2px solid #ff0000; border-radius:18px; background:#000000; color:#ffffff; text-align:center; box-shadow:0 0 22px rgba(255,0,0,.5); opacity:0; pointer-events:none; animation:welcomePop 4.2s ease forwards; }
+    .entry-welcome strong { display:block; color:#ff0000; font-size:17px; margin-bottom:5px; letter-spacing:.5px; }
+    .entry-welcome span { color:#ffffff; font-size:12px; }
+    @keyframes welcomePop { 0% { opacity:0; transform:translate(-50%,-24px) scale(.92); } 12%,78% { opacity:1; transform:translate(-50%,0) scale(1); } 100% { opacity:0; transform:translate(-50%,-12px) scale(.98); } }
   </style>
 </head>
 <body>
@@ -1928,24 +1932,7 @@
     if(st.miniGameDate!==today){st.miniGameDate=today;st.miniGameClaims={};}
   }
   function finishAstraMiniGame(id,reward,message) {
-    function playEntryDecorations() {
-    const layer = document.getElementById("entry-sparkles");
-    if (!layer) return;
-    const symbols = ["✦", "✧", "♥", "✦", "•"];
-    for (let i = 0; i < 22; i++) {
-      const spark = document.createElement("span");
-      spark.className = "entry-sparkle";
-      spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      spark.style.left = (Math.random() * 100) + "%";
-      spark.style.animationDelay = (Math.random() * 1.1) + "s";
-      spark.style.fontSize = (12 + Math.random() * 16) + "px";
-      layer.appendChild(spark);
-    }
-    setTimeout(() => { layer.innerHTML = ""; }, 4200);
-  }
-  playEntryDecorations();
-
-  renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
     st.miniGameClaims[id]=true;st.stars+=reward;addXP(8);save();
     const out=document.getElementById("astra-mini-result");if(out)out.innerText=message+" +"+reward+" ⭐";
   }
@@ -2038,6 +2025,29 @@
     st.mail.push({id:"welcome_"+UID,title:"🌟 Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
   }
   ensureWelcomeMail();
+
+  function playEntryDecorations() {
+    const layer = document.getElementById("entry-sparkles");
+    if (!layer) return;
+    const symbols = ["✦", "✧", "♥", "✦", "•"];
+    for (let i = 0; i < 26; i++) {
+      const spark = document.createElement("span");
+      spark.className = "entry-sparkle";
+      spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      spark.style.left = (Math.random() * 100) + "%";
+      spark.style.animationDelay = (Math.random() * .8) + "s";
+      spark.style.fontSize = (12 + Math.random() * 16) + "px";
+      layer.appendChild(spark);
+    }
+    setTimeout(() => { layer.innerHTML = ""; }, 4000);
+    const welcome = document.createElement("div");
+    welcome.className = "entry-welcome";
+    welcome.innerHTML = '<strong>♥ ДОБРО ПОЖАЛОВАТЬ ♥</strong><span></span>';
+    welcome.querySelector("span").textContent = (TELEGRAM_NAME || "Игрок") + ", рады видеть тебя в GachaStar!";
+    document.body.appendChild(welcome);
+    setTimeout(() => welcome.remove(), 4400);
+  }
+  playEntryDecorations();
 
   renderAstraMiniState();
   function go(id, b) {
