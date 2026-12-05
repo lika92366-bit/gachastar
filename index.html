@@ -457,6 +457,7 @@
       <div id="ship-room-view" style="display:none;margin-top:12px">
         <div class="item" style="display:block">
           <div id="ship-room-title" style="font-weight:bold;text-align:center;color:var(--pink)">💞 Ваша пара</div>
+          <div id="ship-room-avatars"></div>
           <div id="ship-room-score" style="font-size:18px;font-weight:bold;text-align:center;color:var(--gold);margin:8px 0"></div>
           <div id="ship-room-joke" style="font-size:11px;text-align:center;color:var(--muted)"></div>
         </div>
@@ -1915,7 +1916,7 @@
       list.innerHTML='<div style="font-size:12px;font-weight:bold;margin:8px 0">💌 Твои шип-комнаты</div>'+rooms.slice(0,12).map(([id,r])=>{
         const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
         const p=partner?partner[1]:{name:"Игрок"};
-        return '<div class="item"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div><button class="btn btn-s" onclick="openShipRoom(\''+id+'\')">Открыть чат</button></div>';
+        return '<div class="item"><div style="display:flex;align-items:center;gap:9px"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div></div><button class="btn btn-s" onclick="openShipRoom(\\''+id+'\\')">Открыть чат</button></div>';
       }).join("");
     } catch(e) { list.innerHTML='<p style="font-size:11px;color:var(--muted)">Не удалось загрузить шипы.</p>'; }
   }
@@ -1927,6 +1928,11 @@
       const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
       const p=partner?partner[1]:{name:"Игрок"};
       document.getElementById("ship-room-title").innerText="💞 "+TELEGRAM_NAME+" × "+(p.name||"Игрок");
+      const avatars=document.getElementById("ship-room-avatars");
+      if(avatars) {
+        const mine=r.members[UID]||{name:TELEGRAM_NAME,img:TELEGRAM_AVATAR};
+        avatars.innerHTML='<div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0"><div style="text-align:center"><img src="'+shipEscape(mine.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(mine.name||TELEGRAM_NAME)+'</div></div><div style="font-size:22px">💗</div><div style="text-align:center"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(p.name||"Игрок")+'</div></div></div>';
+      }
       document.getElementById("ship-room-score").innerText=(Number(r.score)||0)+"% совместимости";
       document.getElementById("ship-room-joke").innerText=shipJoke(Number(r.score)||0);
       document.getElementById("ship-room-view").style.display="block";
