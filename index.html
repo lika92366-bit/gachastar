@@ -652,6 +652,13 @@
       </div>
     </div>
 
+    <div class="feature-card" id="gachastar-music">
+      <div class="feature-title">🎵 МУЗЫКА GACHASTAR</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px">Включи фоновую мелодию или выключи её в любой момент.</p>
+      <button class="btn" id="music-toggle" onclick="toggleMusic()" style="display:block;width:100%">🎵 Включить мелодию</button>
+      <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:9px">Звук запускается только после нажатия.</p>
+    </div>
+
     <div class="feature-card" id="gachastar-support">
       <div class="feature-title">💜 ПОДДЕРЖАТЬ GACHASTAR ⭐</div>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px">
@@ -1010,6 +1017,62 @@
     st.stars += 25;
     save();
     alert("🛡️ Админский сюрприз! +25 ⭐");
+  }
+
+  let musicContext = null;
+  let musicTimer = null;
+  let musicStep = 0;
+  let musicOn = false;
+  const musicNotes = [392, 440, 523.25, 440, 349.23, 392, 440, 523.25, 587.33, 523.25, 440, 392];
+
+  function playMusicNote() {
+    if (!musicContext || !musicOn) return;
+    const now = musicContext.currentTime;
+    const osc = musicContext.createOscillator();
+    const gain = musicContext.createGain();
+    osc.type = "triangle";
+    osc.frequency.value = musicNotes[musicStep % musicNotes.length];
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
+    osc.connect(gain);
+    gain.connect(musicContext.destination);
+    osc.start(now);
+    osc.stop(now + 0.31);
+    musicStep++;
+  }
+
+  function updateMusicButton() {
+    const btn = document.getElementById("music-toggle");
+    if (btn) btn.innerText = musicOn ? "🔇 Выключить мелодию" : "🎵 Включить мелодию";
+  }
+
+  async function toggleMusic() {
+    if (musicOn) {
+      musicOn = false;
+      if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+      if (musicContext) { try { await musicContext.close(); } catch(e) {} musicContext = null; }
+      localStorage.setItem("gs_music_" + UID, "off");
+      updateMusicButton();
+      return;
+    }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { alert("Твой браузер не поддерживает воспроизведение мелодии."); return; }
+    try {
+      musicContext = new AudioCtx();
+      if (musicContext.state === "suspended") await musicContext.resume();
+      musicOn = true;
+      musicStep = 0;
+      playMusicNote();
+      musicTimer = setInterval(playMusicNote, 340);
+      localStorage.setItem("gs_music_" + UID, "on");
+      updateMusicButton();
+    } catch(e) {
+      musicOn = false;
+      if (musicContext) { try { await musicContext.close(); } catch(err) {} musicContext = null; }
+      alert("Не удалось включить мелодию. Попробуй ещё раз.");
+      updateMusicButton();
+    }
   }
 
   function draw() {
