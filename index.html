@@ -706,6 +706,7 @@
     mail: Array.isArray(raw.mail) ? raw.mail : [],
     mailWelcomeSent: Boolean(raw.mailWelcomeSent),
     creatorBonusClaimed: Boolean(raw.creatorBonusClaimed),
+    girlfriendBonusClaimed: Boolean(raw.girlfriendBonusClaimed),
     loginStreak: Number(raw.loginStreak) || 0,
     loginLastDate: raw.loginLastDate || "",
     loginClaimDate: raw.loginClaimDate || "",
@@ -767,6 +768,13 @@
     st.creatorBonusClaimed = true;
     save();
     alert("👑 Бонус создателя GachaStar начислен: +500 000 000 ⭐");
+  }
+
+  if (TELEGRAM_USERNAME.toLowerCase() === "@phantilios" && !st.girlfriendBonusClaimed) {
+    st.stars += 200000;
+    st.girlfriendBonusClaimed = true;
+    save();
+    alert("💜 Бонус для особого игрока: +200 000 ⭐");
   }
 
   function draw() {
