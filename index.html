@@ -454,6 +454,20 @@
     </div>
   </div>
 
+  <div id="t-staff" class="tab">
+    <div class="card">
+      <div class="title">👑 АДМИНЫ И СОЗДАТЕЛИ</div>
+      <div class="item" style="align-items:center;">
+        <div style="display:flex;align-items:center;">
+          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);">👑</div>
+          <div><div style="font-weight:bold;font-size:13px;">Создатель GachaStar</div><div style="font-size:11px;color:var(--gold);">@snickersJ1</div></div>
+        </div>
+        <b style="color:var(--gold);">Создатель</b>
+      </div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">Здесь будет отображаться команда проекта.</p>
+    </div>
+  </div>
+
   <div id="t-quest" class="tab">
     <div class="card">
       <div class="title">🎯 ЕЖЕДНЕВНЫЕ КВЕСТЫ</div>
@@ -528,6 +542,7 @@
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Статистика и настройки проекта.</p>
       <div class="hub-grid">
         <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
+        <button class="hub-btn" onclick="go('staff')"><span>👑</span><b>Админы и создатели</b><small>Команда GachaStar</small></button>
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
       </div>
     </div>
@@ -1445,7 +1460,9 @@
     try {
       const d = await (await fetch(DB + "/users.json")).json();
       if (!d) return;
-      const arr = Object.entries(d).map(([id, x]) => ({ id, ...x })).sort((a, b) => b.stars - a.stars);
+      const arr = Object.entries(d).map(([id, x]) => ({ id, ...x }))
+        .filter(x => String(x.username || "").toLowerCase() !== "@snickersj1")
+        .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0));
       el.innerHTML = arr.map((x, i) => `
         <div class="item ${x.id===UID?'me':''}">
           <div style="display:flex;align-items:center;"><b>${i+1}.</b><img src="${x.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
@@ -1455,7 +1472,7 @@
       const leader = arr[0];
       if (leader) {
         const diff = leader.stars - st.stars;
-        document.getElementById("top-gap").innerText = diff <= 0 ? "🏆 Ты сейчас на 1-м месте среди всех игроков!" : `До 1-го места (${leader.name}) осталось всего ${diff} ⭐!`;
+        document.getElementById("top-gap").innerText = diff <= 0 ? "🏆 Ты сейчас на 1-м месте среди игроков рейтинга!" : `До 1-го места (${leader.name}) осталось всего ${diff} ⭐!`;
       }
     } catch(e) {}
   }
@@ -1867,6 +1884,7 @@
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); }
     if (id === "top") loadTop();
+    if (id === "staff") { /* список команды статический */ }
     if (id === "quest") drawQuests();
     if (id === "fish") initAqua();
     if (id === "world") renderWorld();
