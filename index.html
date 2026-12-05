@@ -109,6 +109,19 @@
     .pet-walker.tired::after { content:"🥱"; position:absolute; right:0; top:14px; font-size:22px; }
     .pet-actions { display:flex; gap:8px; }
     .pet-actions .btn { flex:1; }
+
+    .world-scene{position:relative;min-height:180px;border-radius:15px;overflow:hidden;padding:14px;background:linear-gradient(180deg,#34245f,#5b477d 65%,#8d6382);border:1px solid #9c83c9;margin:8px 0}
+    .world-floor{position:absolute;left:0;right:0;bottom:0;height:35px;background:#563d62}
+    .world-furniture{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;min-height:120px;font-size:34px}
+    .world-event{background:linear-gradient(135deg,#352653,#583d76);border:1px solid #8e70b8;border-radius:14px;padding:12px;margin:8px 0}
+    .world-quest{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border-radius:11px;padding:9px;margin:7px 0;font-size:12px}
+    .world-note{background:#fff5d6;color:#49345b;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin:8px 0}
+    .world-find{display:flex;gap:8px;justify-content:center;margin:10px 0}
+    .world-find button{font-size:30px;background:var(--card2);border:1px solid #8e70b8;border-radius:12px;padding:10px 17px}
+    .world-chat-log{height:130px;overflow:auto;background:var(--card2);border-radius:10px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+    .world-chat-line{padding:7px 9px;border-radius:10px;background:#40356c;max-width:90%;overflow-wrap:anywhere}
+    .world-chat-line.me{align-self:flex-end;background:#704080}
+
   </style>
 </head>
 <body>
@@ -304,6 +317,54 @@
     </div>
   </div>
 
+
+  <div id="t-world" class="tab">
+    <div class="card">
+      <div class="title">🌌 МИР GACHASTAR</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;">Здесь каждый день что-нибудь происходит. Исследуй, собирай и открывай секреты!</p>
+      <div class="world-event">
+        <div style="font-size:13px;color:var(--gold);font-weight:bold;" id="world-event-title">✨ Событие дня</div>
+        <p id="world-event-text" style="font-size:12px;margin:7px 0;line-height:1.4;"></p>
+        <button class="btn btn-s" id="world-event-btn" onclick="claimWorldEvent()">Забрать награду</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="title">🏡 ТВОЙ УГОЛОК</div>
+      <div class="world-scene"><div class="world-furniture" id="world-room-items"><span>🪟</span><span>🪴</span></div><div class="world-floor"></div></div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Покупай предметы за звёзды — они останутся у тебя.</p>
+      <div id="world-room-shop"></div>
+    </div>
+    <div class="card">
+      <div class="title">🎯 ЗАДАНИЯ МИРА</div>
+      <div id="world-quests"></div>
+    </div>
+    <div class="card">
+      <div class="title">🔎 ПОИСК СЕКРЕТНОЙ ЗВЕЗДЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;">Каждый день одна из трёх коробочек прячет звезду. Попробуй найти её!</p>
+      <div class="world-find">
+        <button onclick="pickWorldBox(0)" id="world-box-0">🎁</button>
+        <button onclick="pickWorldBox(1)" id="world-box-1">🎁</button>
+        <button onclick="pickWorldBox(2)" id="world-box-2">🎁</button>
+      </div>
+      <p id="world-find-status" style="font-size:11px;color:var(--gold);text-align:center;">Попытка обновится завтра.</p>
+    </div>
+    <div class="card">
+      <div class="title">💌 ТАЙНАЯ ЗАПИСКА</div>
+      <div class="world-note" id="world-note">Кажется, кто-то оставил тебе записку...</div>
+      <button class="btn btn-s" style="width:100%" onclick="revealWorldNote()">Прочитать записку</button>
+    </div>
+    <div class="card">
+      <div class="title">💬 ПОБОЛТАТЬ С ПЕРСОНАЖЕМ</div>
+      <select id="world-character" class="inp" style="width:100%;margin-bottom:6px;"></select>
+      <div class="world-chat-log" id="world-chat-log"><div class="world-chat-line">Выбери героя и напиши ему что-нибудь!</div></div>
+      <div class="bet-row" style="margin-bottom:0;">
+        <input id="world-chat-input" class="inp" maxlength="180" placeholder="Написать персонажу..." onkeydown="if(event.key==='Enter')sendWorldChat()">
+        <button class="btn btn-s" onclick="sendWorldChat()">➤</button>
+      </div>
+      <p style="font-size:10px;color:var(--muted);margin-top:6px;">Сейчас это игровые заготовленные ответы, не настоящий ИИ.</p>
+    </div>
+  </div>
+
   <div id="t-shop" class="tab">
     <div class="card">
       <div class="title">🛍️ МАГАЗИН ЗВЁЗД</div>
@@ -346,6 +407,7 @@
     <button onclick="go('top',this)"><span>🏆</span>Топ</button>
     <button onclick="go('quest',this)"><span>🎯</span>Квесты</button>
     <button onclick="go('shop',this)"><span>🛍️</span>Магазин</button>
+    <button onclick="go('world',this)"><span>🌌</span>Мир</button>
   </nav>
 <script>
   const DB = "https://gachastar-2ffe2-default-rtdb.firebaseio.com"; 
@@ -418,7 +480,16 @@
     qFeed: Number(raw.qFeed) || 0,
     qSpin: Number(raw.qSpin) || 0,
     qPvp: Number(raw.qPvp) || 0,
-    qDone: raw.qDone || {}
+    qDone: raw.qDone || {},
+    worldDate: raw.worldDate || new Date().toDateString(),
+    worldEventClaimed: Boolean(raw.worldEventClaimed),
+    worldBoxDate: raw.worldBoxDate || "",
+    worldBoxPick: raw.worldBoxPick !== undefined ? Number(raw.worldBoxPick) : -1,
+    worldRoomItems: Array.isArray(raw.worldRoomItems) ? raw.worldRoomItems : [],
+    worldNoteDate: raw.worldNoteDate || "",
+    worldNoteText: raw.worldNoteText || "",
+    worldPetActions: Number(raw.worldPetActions) || 0,
+    worldStickers: Array.isArray(raw.worldStickers) ? raw.worldStickers : []
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -614,6 +685,7 @@
   }
 
   function petMascot() {
+    st.worldPetActions = (st.worldPetActions || 0) + 1;
     const walker = document.getElementById("pet-walker");
     if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
@@ -1106,6 +1178,115 @@
     save();
   }
 
+
+  const WORLD_EVENTS = [
+    {t:"🌠 Звёздный дождь",d:"Сегодня над GachaStar пролетает звёздный дождь. Персонажи загадали желания!",r:35},
+    {t:"📦 Посылка без адреса",d:"У двери твоей комнаты появилась загадочная коробка. Кажется, внутри что-то полезное.",r:30},
+    {t:"🐾 День хорошего настроения",d:"Сегодня персонажи особенно общительные. Загляни к ним и подними им настроение!",r:25},
+    {t:"🪄 Маленькое чудо",d:"В мире GachaStar сегодня немного магии. Кто знает, какие секреты откроются?",r:40},
+    {t:"🌙 Тихая ночь",d:"Ночью кто-то оставил для тебя небольшой подарок. Забери его!",r:30}
+  ];
+  const WORLD_ROOM_SHOP = [
+    {id:"sofa",name:"Мягкий диван",ico:"🛋️",price:90},
+    {id:"lamp",name:"Звёздная лампа",ico:"💡",price:70},
+    {id:"books",name:"Полка с книгами",ico:"📚",price:110},
+    {id:"plush",name:"Плюшевый друг",ico:"🧸",price:130},
+    {id:"plant",name:"Комнатный цветок",ico:"🪴",price:60},
+    {id:"moon",name:"Лунный декор",ico:"🌙",price:160}
+  ];
+  const WORLD_NOTES = [
+    "«Не забывай отдыхать. Даже самым большим исследователям нужен перерыв!» — неизвестный друг",
+    "«Говорят, в аквариуме иногда появляется золотой пузырёк. Ты его уже видел(а)?»",
+    "«У каждого персонажа есть своя маленькая история. Попробуй поговорить с ними!»",
+    "«Сегодня хороший день, чтобы добавить в коллекцию что-нибудь новое. ⭐»",
+    "«Если потерял(а)ся — просто начни с маленького шага. Твой мир никуда не исчезнет.»"
+  ];
+  function worldDayIndex() {
+    const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  }
+  function worldEvent() { return WORLD_EVENTS[worldDayIndex()%WORLD_EVENTS.length]; }
+  function renderWorld() {
+    const ev=worldEvent();
+    document.getElementById("world-event-title").innerText=ev.t;
+    document.getElementById("world-event-text").innerText=ev.d;
+    const eb=document.getElementById("world-event-btn");
+    eb.disabled=st.worldEventClaimed; eb.innerText=st.worldEventClaimed?"Награда получена ✓":"Забрать +"+ev.r+" ⭐";
+    document.getElementById("world-room-items").innerHTML='<span>🪟</span><span>🪴</span>'+st.worldRoomItems.map(id=>{const x=WORLD_ROOM_SHOP.find(a=>a.id===id);return x?'<span title="'+x.name+'">'+x.ico+'</span>':""}).join("");
+    document.getElementById("world-room-shop").innerHTML=WORLD_ROOM_SHOP.map(x=>{
+      const owned=st.worldRoomItems.includes(x.id);
+      return '<div class="item"><div><b>'+x.ico+' '+x.name+'</b><br><span style="font-size:11px;color:var(--muted)">'+(owned?"Уже в твоей комнате":"Украшение для комнаты")+'</span></div>'+(owned?'<b style="color:#10b981">Есть ✓</b>':'<button class="btn btn-s" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
+    }).join("");
+    const qs=[
+      {id:"pet",t:"💖 Погладь Астру",cur:st.worldPetActions,max:1,rew:15},
+      {id:"fish",t:"🍤 Покорми рыбок",cur:st.qFeed,max:1,rew:20},
+      {id:"spin",t:"🎴 Сделай крутку",cur:st.qSpin,max:1,rew:20},
+      {id:"room",t:"🏡 Купи предмет в комнату",cur:st.worldRoomItems.length,max:1,rew:25}
+    ];
+    document.getElementById("world-quests").innerHTML=qs.map(q=>{
+      const done=Boolean(st.qDone["world_"+q.id]),ok=q.cur>=q.max;
+      return '<div class="world-quest"><div><b>'+q.t+'</b><br><span style="color:var(--muted)">Прогресс: '+Math.min(q.cur,q.max)+'/'+q.max+' • +'+q.rew+' ⭐</span></div>'+(done?'<b style="color:#10b981">Получено ✓</b>':'<button class="btn btn-s" '+(ok?'':'disabled')+' onclick="claimWorldQuest(\''+q.id+'\','+q.rew+')">'+(ok?'Забрать':'В процессе')+'</button>')+'</div>';
+    }).join("");
+    const boxDone=st.worldBoxDate===new Date().toDateString();
+    for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":"📦"):"📦"):"🎁";}
+    document.getElementById("world-find-status").innerText=boxDone?"Ты уже искал(а) звезду сегодня. Возвращайся завтра!":"Выбери одну коробочку!";
+    const sel=document.getElementById("world-character");
+    if(sel){sel.innerHTML=HEROES.filter(h=>st.unl.includes(h.id)).map(h=>'<option value="'+h.id+'">'+h.n+'</option>').join("");}
+  }
+  function claimWorldEvent(){
+    if(st.worldEventClaimed)return;
+    const ev=worldEvent();st.worldEventClaimed=true;st.stars+=ev.r;addXP(15);save();renderWorld();
+    alert("✨ Событие завершено! +"+ev.r+" ⭐ и +15 XP");
+  }
+  function buyWorldItem(id){
+    const x=WORLD_ROOM_SHOP.find(a=>a.id===id);if(!x||st.worldRoomItems.includes(id))return;
+    if(st.stars<x.price)return alert("Не хватает звёзд!");
+    st.stars-=x.price;st.worldRoomItems.push(id);addXP(10);save();renderWorld();
+  }
+  function claimWorldQuest(id,rew){
+    const key="world_"+id;if(st.qDone[key])return;
+    const progress={pet:st.worldPetActions,fish:st.qFeed,spin:st.qSpin,room:st.worldRoomItems.length};
+    if((progress[id]||0)<1)return;
+    st.qDone[key]=true;st.stars+=rew;addXP(10);save();renderWorld();
+    alert("🎯 Задание выполнено! +"+rew+" ⭐");
+  }
+  function worldBoxPrize(){return worldDayIndex()%3;}
+  function pickWorldBox(i){
+    if(st.worldBoxDate===new Date().toDateString())return;
+    const prize=worldBoxPrize();st.worldBoxDate=new Date().toDateString();st.worldBoxPick=i;
+    const found=i===prize;
+    if(found){st.stars+=35;addXP(15);document.getElementById("world-find-status").innerText="🌟 Нашла! В коробочке +35 ⭐ и +15 XP!";}
+    else{st.stars+=5;document.getElementById("world-find-status").innerText="📦 Здесь только маленький утешительный подарок: +5 ⭐. Попробуй завтра!";}
+    for(let n=0;n<3;n++){const b=document.getElementById("world-box-"+n);b.disabled=true;b.innerText=n===prize?"⭐":"📦";}
+    save();
+  }
+  function revealWorldNote(){
+    if(st.worldNoteDate!==new Date().toDateString()){
+      st.worldNoteDate=new Date().toDateString();
+      st.worldNoteText=WORLD_NOTES[worldDayIndex()%WORLD_NOTES.length];
+      st.worldStickers.push("note_"+worldDayIndex());
+      if(st.worldStickers.length>60)st.worldStickers=st.worldStickers.slice(-60);
+      save();
+    }
+    document.getElementById("world-note").innerText=st.worldNoteText;
+  }
+  function sendWorldChat(){
+    const inp=document.getElementById("world-chat-input"),msg=inp.value.trim();if(!msg)return;
+    const sel=document.getElementById("world-character"),hero=HEROES.find(h=>h.id===sel.value)||HEROES[0];
+    const log=document.getElementById("world-chat-log");const add=(txt,who)=>{const d=document.createElement("div");d.className="world-chat-line "+(who==="me"?"me":"");d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;};
+    add(st.name+": "+msg,"me");inp.value="";
+    const q=msg.toLowerCase();let reply;
+    if(/привет|здравств|хай|ку\b/.test(q))reply="Привет! Это "+hero.n+"! Рад(а) тебя видеть! ✨";
+    else if(/как дела|как ты/.test(q))reply="У меня всё интересно! Сегодня в GachaStar столько всего происходит. А у тебя как?";
+    else if(/спасибо/.test(q))reply="Всегда пожалуйста! Заглядывай ко мне ещё. 💗";
+    else if(/кто ты|расскажи о себе/.test(q))reply="Я "+hero.n+"! Пока ты можешь узнавать меня постепенно. У каждого героя своя история.";
+    else reply=["Хм, интересная мысль! Расскажешь ещё?","Я запомню это на время нашего разговора! ✨","Ого! А что было дальше?","Мне нравится узнавать тебя получше как игрока GachaStar!"][Math.floor(Math.random()*4)];
+    window.setTimeout(()=>add(hero.n+": "+reply,"pet"),350);
+  }
+  function resetWorldDaily(){
+    const today=new Date().toDateString();
+    if(st.worldDate!==today){st.worldDate=today;st.worldEventClaimed=false;st.worldPetActions=0;st.worldNoteText="";st.qDone=Object.fromEntries(Object.entries(st.qDone).filter(([k])=>!k.startsWith("world_")));}
+  }
+
   function go(id, b) {
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
@@ -1115,8 +1296,10 @@
     if (id === "top") loadTop();
     if (id === "quest") drawQuests();
     if (id === "fish") initAqua();
+    if (id === "world") renderWorld();
   }
 
+  resetWorldDaily();
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
   applyTheme(); save(); initAqua(); updateSpinUI();
