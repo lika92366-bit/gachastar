@@ -106,6 +106,11 @@
     .pet-walker.angry .pet-sprite { animation:none; background-position:33.333% center; }
     .pet-walker.eating .pet-sprite { animation:none; background-position:66.667% center; }
     .pet-walker.happy .pet-sprite { animation:none; background-position:100% center; }
+    .pet-walker.hugging { left:calc(50% - 70px); animation:astraHug  .55s ease-in-out infinite alternate; }
+    .pet-walker.hugging .pet-sprite { animation:none; background-position:100% center; }
+    .pet-walker.hugging::after { content:"💕"; position:absolute; right:-2px; top:2px; font-size:30px; animation:astraHugHeart .7s ease-in-out infinite alternate; }
+    @keyframes astraHug { from { transform:translateY(0) scale(1); } to { transform:translateY(-5px) scale(1.04); } }
+    @keyframes astraHugHeart { from { transform:scale(.8) rotate(-8deg); } to { transform:scale(1.15) rotate(8deg); } }
     .pet-walker.overfed .pet-sprite { animation:none; background-position:33.333% center; filter:saturate(1.25) contrast(1.08); }
     .pet-walker.overfed::after { content:"💢"; position:absolute; right:3px; top:10px; font-size:28px; }
     .pet-walker.tired .pet-sprite { animation:none; background-position:0% center; filter:brightness(.88) saturate(.8); }
@@ -293,6 +298,7 @@
       </div>
       <div class="pet-actions">
         <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
+        <button class="btn btn-s" style="background:#b84b86" onclick="hugAstra()">🫂 Обнять</button>
         <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()">🍤 Покормить</button>
         <button class="btn btn-s" style="background:#9f334f" onclick="hitAstra()">👊 Ударить</button>
       </div>
@@ -1080,7 +1086,7 @@
 
   function applyAstraMood() {
     const walker = document.getElementById("pet-walker");
-    if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
+    if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy") || walker.classList.contains("hugging")) return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
     const petName = currentPetName();
@@ -1143,7 +1149,7 @@
 
   function resetAstraWalk() {
     const walker = document.getElementById("pet-walker");
-    walker.classList.remove("paused", "angry", "eating", "happy", "overfed", "tired", "sleeping");
+    walker.classList.remove("paused", "angry", "eating", "happy", "hugging", "overfed", "tired", "sleeping");
     applyAstraMood();
   }
 
@@ -1203,6 +1209,22 @@
     petMotionTimer = setTimeout(resetAstraWalk, 1900);
   }
 
+  function hugAstra() {
+    const petName=currentPetName();
+    const petState=getCurrentPetState();
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не готова к объятиям... 😿",true,true);return;}
+    addAstraBond(3);
+    changeAstraTrust(5);
+    addAstraDiary("Ты нежно обняла "+petName+". Ей стало тепло и спокойно. 💗");
+    save();
+    const walker=document.getElementById("pet-walker");
+    if(petMotionTimer)clearTimeout(petMotionTimer);
+    walker.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping");
+    walker.classList.add("paused","hugging");
+    showPetMessage("Обнимашкии! Мне так хорошо 💗🫂");
+    petMotionTimer=setTimeout(resetAstraWalk,2200);
+  }
+
   function feedAstra() {
     const petName=currentPetName();
     const petState=getCurrentPetState();
@@ -1213,10 +1235,9 @@
       showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
       return;
     }
-    const overfed = st.petHunger >= 70;
-    addAstraDiary(overfed?petName+" расстроилась из-за слишком частого кормления.":"Ты покормила "+petName+", и она благодарно замурлыкала.");
-    if (overfed) { petState.overfedUntil = now + 20 * 60 * 1000; if(st.companionId==="ast") st.petOverfedUntil=petState.overfedUntil; changeAstraTrust(-6); }
-    else changeAstraTrust(3);
+    // Кормление всегда радует питомца: высокий уровень сытости сам по себе не повод злиться.
+    addAstraDiary("Ты покормила "+petName+", и она благодарно замурлыкала.");
+    changeAstraTrust(3);
     st.petHunger = Math.min(100, st.petHunger + 35);
     st.petHungerAt = now;
     st.petFatigue = Math.min(100, st.petFatigue + 5);
@@ -1234,18 +1255,10 @@
     petMotionTimer = setTimeout(() => {
       scene.classList.remove("feeding");
       walker.classList.remove("eating");
-      if (overfed) {
-        walker.classList.add("paused","overfed");
-        showPetMessage(petName+" обиделась! Не корми меня больше! 😾💢", true, true);
-      } else {
-        walker.classList.add("happy");
-        showPetMessage("Ням! 😸💚");
-      }
+      walker.classList.add("happy");
+      showPetMessage("Ням! Спасибо за вкусняшку! 😸💚");
       updatePetHungerUI(); updatePetFatigueUI();
-      petMotionTimer = setTimeout(() => {
-        if (overfed) applyAstraMood();
-        else resetAstraWalk();
-      }, 1500);
+      petMotionTimer = setTimeout(resetAstraWalk, 1500);
     }, 850);
   }
   setInterval(updatePetHunger, 30000);
