@@ -1462,7 +1462,8 @@
     if(status)status.textContent=pet.n+" ждёт твоё сообщение 💗";
     log.innerHTML="";
     try {
-      const saved=JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY)||"[]");
+      let saved=JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY)||"[]");
+      if((!Array.isArray(saved)||!saved.length)&&st.companionId==="ast"){saved=JSON.parse(localStorage.getItem("gachastar_astra_chat_"+UID)||"[]");if(Array.isArray(saved)&&saved.length)localStorage.setItem(ASTRA_CHAT_KEY,JSON.stringify(saved));}
       if(Array.isArray(saved)&&saved.length){saved.slice(-30).forEach(m=>{if(m&&typeof m.text==="string"&&(m.who==="me"||m.who==="pet")){addAstraBubble(m.text,m.who,false);astraChatMemory.push({text:m.text,who:m.who});}});}
       else addAstraBubble(pet.id==="ast"?"Привееет! Это я, Астра! ฅ^•ﻌ•^ฅ О чём поболтаем?":"Привет! Я "+pet.n+". Рада знакомству! ✨","pet",false);
     } catch(e){addAstraBubble("Привет! Я "+pet.n+". Давай поболтаем! ✨","pet",false);}
@@ -1573,11 +1574,11 @@
     addAstraBubble(message, "me");
     if(Date.now()>=(getCurrentPetState().ignoreUntil||0)){addAstraBond(1);changeAstraTrust(1);}
     addAstraBond(1);
-    status.textContent = "Астра печатает…";
+    status.textContent = currentPetName()+" печатает…";
     window.setTimeout(() => {
       const reply = companionLocalReply(message);
       addAstraBubble(reply, "pet");
-      status.textContent = "Астра ответила 💗";
+      status.textContent = currentPetName()+" ответил(а) 💗";
       if (sendButton) sendButton.disabled = false;
       input.focus();
     }, 450 + Math.random() * 650);
