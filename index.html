@@ -667,6 +667,7 @@
     petFatigueAt: Number(raw.petFatigueAt) || Date.now(),
     petSleepUntil: Number(raw.petSleepUntil) || 0,
     petOverfedUntil: Number(raw.petOverfedUntil) || 0,
+    petPersonalStates: raw.petPersonalStates && typeof raw.petPersonalStates === "object" ? raw.petPersonalStates : {},
     champ: raw.champ || "Микаэль",
     themeIdx: Number(raw.themeIdx) || 0,
     qDate: raw.qDate || new Date().toDateString(),
@@ -841,7 +842,8 @@
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
     const petName = currentPetName();
-    if (st.petOverfedUntil > now) {
+    const petState = getCurrentPetState();
+    if (petState.overfedUntil > now) {
       walker.classList.add("paused","overfed");
       showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться 😾", true, true);
     } else if (st.petSleepUntil > now) {
@@ -875,7 +877,9 @@
       st.petFatigue = 70;
     }
     if (st.petSleepUntil && now >= st.petSleepUntil) st.petSleepUntil = 0;
-    if (st.petOverfedUntil && now >= st.petOverfedUntil) st.petOverfedUntil = 0;
+    const petState=getCurrentPetState();
+    if (petState.overfedUntil && now >= petState.overfedUntil) petState.overfedUntil = 0;
+    if(st.companionId==="ast") st.petOverfedUntil=petState.overfedUntil;
     updatePetHungerUI(); updatePetFatigueUI(); applyAstraMood();
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
   }
@@ -916,13 +920,14 @@
   }
   function hitAstra() {
     const petName=currentPetName();
+    const petState=getCurrentPetState();
     const now=Date.now();
-    if(now<(st.astraHitCooldown||0)) {
-      const sec=Math.ceil((st.astraHitCooldown-now)/1000);
-      showPetMessage("Я не хочу сейчас даже разговаривать... 😿 ("+sec+" сек.)",true,true); return;
+    if(now<(petState.hitCooldown||0)) {
+      const sec=Math.ceil((petState.hitCooldown-now)/1000);
+      showPetMessage(petName+" пока не хочет разговаривать... 😿 ("+sec+" сек.)",true,true); return;
     }
-    st.astraHitCooldown=now+30000;
-    st.astraIgnoreUntil=now+60000;
+    petState.hitCooldown=now+30000;
+    petState.ignoreUntil=now+60000;
     changeAstraTrust(-25);
     const walker=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
@@ -936,14 +941,15 @@
 
   function petMascot() {
     const petName=currentPetName();
-    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... 😿",true,true);return;}
+    const petState=getCurrentPetState();
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... 😿",true,true);return;}
     st.worldPetActions = (st.worldPetActions || 0) + 1;
     addAstraBond(2);
     changeAstraTrust(4);
     addAstraDiary("Вы провели время вместе: "+petName+" получила ласку и стала немного счастливее.");
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
-    if (st.petOverfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения 😾", true, true); return; }
+    if (getCurrentPetState().overfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения 😾", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
     walker.classList.remove("eating", "happy", "overfed", "tired", "sleeping");
     walker.classList.add("paused", "happy");
@@ -957,16 +963,17 @@
 
   function feedAstra() {
     const petName=currentPetName();
+    const petState=getCurrentPetState();
     const now = Date.now();
-    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage(petName+" пока обижена. Дай немного времени... 😿",true,true);return;}
-    if (st.petOverfedUntil > now) {
-      const minutes = Math.ceil((st.petOverfedUntil - now) / 60000);
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока обижена. Дай немного времени... 😿",true,true);return;}
+    if (petState.overfedUntil > now) {
+      const minutes = Math.ceil((petState.overfedUntil - now) / 60000);
       showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
       return;
     }
     const overfed = st.petHunger >= 70;
     addAstraDiary(overfed?petName+" расстроилась из-за слишком частого кормления.":"Ты покормила "+petName+", и она благодарно замурлыкала.");
-    if (overfed) { st.petOverfedUntil = now + 20 * 60 * 1000; changeAstraTrust(-6); }
+    if (overfed) { petState.overfedUntil = now + 20 * 60 * 1000; if(st.companionId==="ast") st.petOverfedUntil=petState.overfedUntil; changeAstraTrust(-6); }
     else changeAstraTrust(3);
     st.petHunger = Math.min(100, st.petHunger + 35);
     st.petHungerAt = now;
@@ -1101,7 +1108,7 @@
     input.value = "";
     if (sendButton) sendButton.disabled = true;
     addAstraBubble(message, "me");
-    if(Date.now()>=(st.astraIgnoreUntil||0)){addAstraBond(1);changeAstraTrust(1);}
+    if(Date.now()>=(getCurrentPetState().ignoreUntil||0)){addAstraBond(1);changeAstraTrust(1);}
     addAstraBond(1);
     status.textContent = "Астра печатает…";
     window.setTimeout(() => {
@@ -1765,6 +1772,12 @@
   }
   function getCurrentPet(){return HEROES.find(h=>h.id===st.companionId)||HEROES.find(h=>h.id==="ast")||HEROES[0];}
   function currentPetName(){return getCurrentPet().n;}
+  function getCurrentPetState(){
+    if(!st.petPersonalStates || typeof st.petPersonalStates!=="object") st.petPersonalStates={};
+    const id=st.companionId||"ast";
+    if(!st.petPersonalStates[id]) st.petPersonalStates[id]={ignoreUntil:0,hitCooldown:0,overfedUntil:id==="ast"?(Number(st.petOverfedUntil)||0):0};
+    return st.petPersonalStates[id];
+  }
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
     const available=HEROES.filter(h=>h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id));
