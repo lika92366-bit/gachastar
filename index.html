@@ -192,6 +192,32 @@
     </div>
 
     <div class="card">
+      <div class="title">🏅 ДОСТИЖЕНИЯ</div>
+      <div class="badge-grid" id="badges-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
+      <div id="mailbox-list"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
+      <div class="calendar-grid" id="login-calendar"></div>
+      <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
+      <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
+      <div class="cosmetic-grid" id="cosmetic-shop"></div>
+    </div>
+  </div>
+  <div id="t-astra" class="tab">
+    <div class="card">
+      <div class="title">🐾 МОЯ АСТРА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Заботься о ней, укрепляй доверие и открывай новые формы.</p>
+    </div>
+    <div class="card">
       <div class="title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
@@ -234,31 +260,11 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="title">🏅 ДОСТИЖЕНИЯ</div>
-      <div class="badge-grid" id="badges-list"></div>
-    </div>
     <div class="feature-card">
       <div class="feature-title">💗 ДРУЖБА С АСТРОЙ</div>
       <div style="display:flex;justify-content:space-between;font-size:12px"><b id="bond-level">Уровень 1</b><span id="bond-points" style="color:var(--muted)">0 / 10</span></div>
       <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
       <p id="bond-message" style="font-size:11px;color:var(--muted);text-align:center">Поглаживай Астру, корми её и общайся — ваша дружба будет крепнуть!</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
-      <div id="mailbox-list"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
-      <div class="calendar-grid" id="login-calendar"></div>
-      <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
-      <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
-      <div class="cosmetic-grid" id="cosmetic-shop"></div>
     </div>
     <div class="feature-card">
       <div class="feature-title">👗 ГАРДЕРОБ АСТРЫ</div>
@@ -285,7 +291,6 @@
       <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты.</p>
       <div id="astra-diary"></div>
     </div>
-  </div>
   <div id="t-gacha" class="tab">
     <div class="card gacha-card">
       <div class="rarity-badge" id="g-rar">5★ ЛЕГЕНДАРНЫЙ</div>
@@ -464,6 +469,7 @@
       <div class="hub-grid">
         <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
+        <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец, гардероб и комната</small></button>
       </div>
     </div>
   </div>
@@ -1635,7 +1641,7 @@
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); }
@@ -1643,6 +1649,7 @@
     if (id === "quest") drawQuests();
     if (id === "fish") initAqua();
     if (id === "world") renderWorld();
+    if (id === "astra") renderAstraExtras();
   }
 
   resetWorldDaily();
