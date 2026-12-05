@@ -177,6 +177,11 @@
     .catch-star-btn{font-size:42px;width:66px;height:66px;border-radius:50%;border:2px solid #ffe7a0;background:#59457c;box-shadow:0 0 20px #ffe38b66}
     .game-choice{min-width:64px;min-height:54px;font-size:25px;border-radius:12px;border:1px solid #a68bc9;background:#51406f;color:white}
     .game-meter{width:100%;height:9px;border-radius:9px;background:#17132a;overflow:hidden;margin:6px 0}.game-meter span{display:block;height:100%;background:#f7d56d;width:0}
+    .feature-hint{font-size:10px;color:var(--muted);text-align:center;line-height:1.4;margin:5px 0 8px}
+    .story-panel{background:var(--card2);border-radius:12px;padding:12px;font-size:12px;line-height:1.4}
+    .story-choices{display:flex;gap:8px}.story-choices .btn{flex:1;white-space:normal}
+    .trait-choice{border:1px solid #806aa8;border-radius:12px;background:var(--card2);color:white;padding:10px;font-size:12px}
+    .trait-choice.selected{border:2px solid var(--gold);color:var(--gold)}
 
   </style>
 </head>
@@ -301,6 +306,38 @@
         <div id="astra-game-stage" class="astra-game-stage"></div>
         <div id="astra-game-result" class="mini-game-result"></div>
       </div>
+    </div>
+    <div class="feature-card" id="astra-new-world">
+      <div class="feature-title">🌈 НОВЫЕ ПРИКЛЮЧЕНИЯ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:12px">🐾 ДРУГИЕ ПИТОМЦЫ</div>
+      <p class="feature-hint">Открывай знакомых героев и выбирай спутника для приключений.</p>
+      <div id="companion-collection" class="astra-extra-grid"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">📚 ИСТОРИЯ GACHASTAR</div>
+      <div id="astra-story" class="story-panel"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🏡 ГОСТЕВЫЕ КОМНАТЫ</div>
+      <p class="feature-hint">Пока доступны комнаты-персонажи для знакомства, не реальные профили игроков.</p>
+      <div id="room-visits" class="astra-extra-grid"></div>
+      <div id="guest-note" class="world-note">Оставь Астре доброе послание в гостевой книге.</div>
+      <div class="bet-row"><input id="guest-note-input" class="inp" maxlength="90" placeholder="Написать записку..."><button class="btn btn-s" onclick="leaveGuestNote()">Оставить</button></div>
+      <div id="guest-note-list"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🎴 КОЛЛЕКЦИЯ КАРТОЧЕК</div>
+      <div id="astra-cards" class="badge-grid"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🍓 КУХНЯ АСТРЫ</div>
+      <p class="feature-hint">Готовь угощения из рецептов и восстанавливай голод Астры.</p>
+      <div id="astra-kitchen" class="astra-extra-grid"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🌦️ ПОГОДА И ВРЕМЯ</div>
+      <div id="astra-weather" class="world-note"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">👥 ДРУЗЬЯ</div>
+      <p class="feature-hint">Локальный список имён для заметок. Он пока не отправляет приглашения другим игрокам.</p>
+      <div class="bet-row"><input id="friend-name-input" class="inp" maxlength="32" placeholder="Имя или @username"><button class="btn btn-s" onclick="addLocalFriend()">Добавить</button></div>
+      <div id="astra-friends" class="astra-extra-grid"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">💤 СНЫ АСТРЫ</div>
+      <div id="astra-dream" class="world-note">После отдыха Астра может рассказать сон.</div>
+      <button class="btn btn-s" style="width:100%" onclick="generateAstraDream()">Вспомнить сон</button>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🎭 ХАРАКТЕР АСТРЫ</div>
+      <div id="astra-traits" class="astra-extra-grid"></div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">🎉 СОБЫТИЕ СЕЗОНА</div>
+      <div id="astra-season-event" class="world-note"></div>
     </div>
     <div class="feature-card">
       <div class="feature-title">📖 ДНЕВНИК АСТРЫ</div>
@@ -656,7 +693,21 @@
     astraRoomItems: Array.isArray(raw.astraRoomItems) ? raw.astraRoomItems : [],
     astraDiary: Array.isArray(raw.astraDiary) ? raw.astraDiary.slice(-30) : [],
     miniGameDate: raw.miniGameDate || "",
-    miniGameClaims: raw.miniGameClaims || {}
+    miniGameClaims: raw.miniGameClaims || {},
+    companionId: raw.companionId || "luni",
+    companionOwned: Array.isArray(raw.companionOwned) ? raw.companionOwned : ["luni"],
+    storyStep: Number(raw.storyStep)||0,
+    storyChoices: Array.isArray(raw.storyChoices)?raw.storyChoices:[],
+    roomVisits: Number(raw.roomVisits)||0,
+    guestNotes: Array.isArray(raw.guestNotes)?raw.guestNotes:[],
+    cardCollection: Array.isArray(raw.cardCollection)?raw.cardCollection:[],
+    recipesOwned: Array.isArray(raw.recipesOwned)?raw.recipesOwned:["berry"],
+    cookedMeals: Number(raw.cookedMeals)||0,
+    weatherDay: raw.weatherDay||"",
+    weatherType: raw.weatherType||"",
+    petDreams: Array.isArray(raw.petDreams)?raw.petDreams:[],
+    petTrait: raw.petTrait||"playful",
+    eventClaimed: raw.eventClaimed||""
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -1592,6 +1643,7 @@
     save();
   }
   function renderAstraExtras() {
+    renderAstraNewFeatures();
     const outfitBox=document.getElementById("astra-wardrobe");
     if(outfitBox) {
       outfitBox.innerHTML=ASTRA_OUTFITS.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraOutfit===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'outfit\',\''+x.id+'\')">'+(st.astraOutfit===x.id?"Выбрано ✓":x.price===0||st.ownedAstraOutfits?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("")+
@@ -1662,6 +1714,57 @@
   function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px">💗</div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px">🐾</div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?18:6,good?"Настроение угадано!":"Попытка засчитана!");}
   function hideAstraMemory(){if(activeAstraGame!=="memory"||!memoryVisible)return;memoryVisible=false;document.getElementById("astra-game-stage").innerHTML='<div style="width:100%;text-align:center;font-size:13px">Какой символ ты запомнила?</div>'+MINI_MEMORY_SYMBOLS.map((x,i)=>'<button class="game-choice" onclick="answerAstraMemory('+i+')">'+x+'</button>').join("");}
   function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"🎉":"💫")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?20:5,good?"Память не подвела!":"Попытка завершена!");}
+
+
+  const ASTRA_RECIPES = [
+    {id:"berry",name:"Ягодная тарелка",ico:"🍓",cost:0,hunger:25,desc:"Сладкие ягоды — первое любимое блюдо."},
+    {id:"cake",name:"Звёздный кекс",ico:"🧁",cost:35,hunger:40,desc:"Нежный кекс с сахарной пудрой."},
+    {id:"soup",name:"Лунный суп",ico:"🍲",cost:55,hunger:55,desc:"Тёплый суп для уютного вечера."},
+    {id:"cookie",name:"Печенье-сердечко",ico:"🍪",cost:45,hunger:35,desc:"Хрустящее печенье с любовью."}
+  ];
+  const ASTRA_TRAITS = [
+    {id:"playful",name:"Игривый",ico:"🎈",line:"Астра любит игры и весёлые занятия."},
+    {id:"shy",name:"Стеснительный",ico:"🌷",line:"Астра сначала смущается, но быстро привыкает."},
+    {id:"sassy",name:"С характером",ico:"😼",line:"Астра иногда вредничает и любит спорить."},
+    {id:"sweet",name:"Ласковый",ico:"💗",line:"Астра особенно любит заботу и добрые слова."}
+  ];
+  const ASTRA_STORY = [
+    {title:"Глава 1. Незнакомый огонёк",text:"Вечером Астра замечает за окном маленький мерцающий огонёк. «Как думаешь, нам стоит проверить, что это?»",a:"Пойти вместе",b:"Сначала подготовиться",ra:"Вы отправились к окну. Огонёк оказался крошечной звёздочкой, которая потеряла дорогу домой.",rb:"Вы приготовили фонарик и плед. Астра почувствовала себя увереннее, и звёздочка подлетела ближе."},
+    {title:"Глава 2. Звёздный подарок",text:"Звёздочка оставила вам сияющую коробочку. Астра смотрит на тебя: «Откроем сейчас или сохраним на память?»",a:"Открыть коробочку",b:"Оставить на полке",ra:"Внутри оказался блестящий значок. Астра прикрепила его к дневнику.",rb:"Вы поставили коробочку на полку. Теперь она мягко светится по вечерам."},
+    {title:"Конец первой истории",text:"Астра улыбается: «Это было наше маленькое приключение. Давай однажды отправимся ещё дальше!»",a:"Перечитать историю",b:"Завершить",ra:"Вы снова вспомнили приключение и улыбнулись.",rb:"История сохранена в дневнике Астры."}
+  ];
+  function renderAstraNewFeatures(){
+    const companions=document.getElementById("companion-collection");
+    if(companions)companions.innerHTML=HEROES.filter(h=>h.id!=="ast").map(h=>{
+      const owned=st.companionOwned.includes(h.id),active=st.companionId===h.id;
+      return '<div class="astra-extra-item"><img src="'+h.img+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 6px"><b>'+h.n+'</b><p style="color:var(--muted);margin:4px 0">'+h.rar+'</p><button class="btn btn-s" '+(active?'disabled':owned?'onclick="selectCompanion(\''+h.id+'\')"':'onclick="unlockCompanion(\''+h.id+'\')"')+'>'+(active?'Спутник ✓':owned?'Выбрать':'Открыть '+Math.max(40,Math.floor(h.p*.35))+' ⭐')+'</button></div>';
+    }).join("");
+    const story=document.getElementById("astra-story");
+    if(story){const step=Math.min(st.storyStep,ASTRA_STORY.length-1),ch=ASTRA_STORY[step];story.innerHTML='<b>'+ch.title+'</b><p style="margin:8px 0;line-height:1.45">'+ch.text+'</p><div class="story-choices"><button class="btn btn-s" onclick="chooseAstraStory(0)">'+ch.a+'</button><button class="btn btn-s" onclick="chooseAstraStory(1)">'+ch.b+'</button></div>'+(st.storyChoices.length?'<p class="feature-hint">Последний выбор: '+st.storyChoices[st.storyChoices.length-1]+'</p>':'');}
+    const visits=document.getElementById("room-visits");
+    if(visits)visits.innerHTML=[{id:"noa",name:"Комната Ноа",ico:"🌙",desc:"Тихий уголок с мягким светом."},{id:"kiki",name:"Комната Кики",ico:"🌸",desc:"Яркая комната с цветами."},{id:"yui",name:"Комната Юи",ico:"☁️",desc:"Светлая комната для отдыха."}].map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><p>'+x.desc+'</p><button class="btn btn-s" onclick="visitAstraRoom(\''+x.id+'\')">Посетить</button></div>').join("");
+    const notes=document.getElementById("guest-note-list");if(notes)notes.innerHTML=(st.guestNotes||[]).slice(-5).reverse().map(n=>'<div class="astra-diary-entry">💌 '+n+'</div>').join("");
+    const cards=document.getElementById("astra-cards");if(cards)cards.innerHTML=HEROES.map(h=>{const have=st.unl.includes(h.id)||st.cardCollection.includes(h.id);return '<div class="badge-item '+(have?'':'off')+'"><span style="font-size:20px">'+(have?'🎴':'🔒')+'</span><span>'+h.n+'<br><small>'+(have?'В коллекции':h.rar)+'</small></span></div>';}).join("");
+    const kitchen=document.getElementById("astra-kitchen");if(kitchen)kitchen.innerHTML=ASTRA_RECIPES.map(r=>{const owned=st.recipesOwned.includes(r.id);return '<div class="astra-extra-item"><b>'+r.ico+' '+r.name+'</b><p>'+r.desc+'</p><small>'+(owned?'Рецепт открыт':r.cost+' ⭐ • +'+r.hunger+' сытости')+'</small><button class="btn btn-s" '+(owned?'onclick="cookAstraMeal(\''+r.id+'\')"':'onclick="unlockAstraRecipe(\''+r.id+'\')"')+'>'+(owned?'Приготовить':'Открыть рецепт')+'</button></div>';}).join("");
+    const weather=document.getElementById("astra-weather");
+    if(weather){const today=new Date().toDateString();if(st.weatherDay!==today){st.weatherDay=today;const kinds=[["☀️","Солнечно"],["🌧️","Дождливо"],["❄️","Снежно"],["🌈","Радужно"],["☁️","Облачно"]];const pick=kinds[(new Date().getDate()+new Date().getMonth())%kinds.length];st.weatherType=pick[1];}const hour=new Date().getHours(),period=hour>=6&&hour<12?"Утро":hour>=12&&hour<18?"День":hour>=18&&hour<22?"Вечер":"Ночь";weather.innerText=st.weatherType+" • "+period+". "+(period==="Ночь"?"В окне мерцают звёзды.":"Астра наблюдает за погодой вместе с тобой.");}
+    const friends=document.getElementById("astra-friends");if(friends)friends.innerHTML=(st.localFriends||[]).length?st.localFriends.map((x,i)=>'<div class="astra-extra-item">👤 '+x+'<button class="btn btn-s" onclick="removeLocalFriend('+i+')">Удалить</button></div>').join(""):'<p class="feature-hint">Пока список пуст.</p>';
+    const trait=document.getElementById("astra-traits");if(trait)trait.innerHTML=ASTRA_TRAITS.map(t=>'<button class="trait-choice '+(st.petTrait===t.id?'selected':'')+'" onclick="setAstraTrait(\''+t.id+'\')">'+t.ico+' '+t.name+'</button>').join("");
+    const event=document.getElementById("astra-season-event");if(event){const m=new Date().getMonth(),season=m===11||m===0?"Зимняя сказка":m>=2&&m<=4?"Весеннее пробуждение":m>=5&&m<=7?"Летние звёзды":"Осенние огоньки";const reward=25;event.innerHTML='<b>🎉 '+season+'</b><p>Сезонное событие: загляни к Астре и забери небольшой подарок.</p><button class="btn btn-s" '+(st.eventClaimed===season?'disabled':'onclick="claimAstraSeason(\''+season+'\')"')+'>'+(st.eventClaimed===season?'Награда получена ✓':'Забрать +25 ⭐')+'</button>';}
+    const dream=document.getElementById("astra-dream");if(dream&&st.petDreams.length)dream.innerText=st.petDreams[st.petDreams.length-1];
+  }
+  function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
+  function selectCompanion(id){if(!st.companionOwned.includes(id))return;st.companionId=id;save();}
+  function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
+  function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
+  function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
+  function unlockAstraRecipe(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||st.recipesOwned.includes(id))return;if(st.stars<r.cost)return alert("Не хватает звёзд!");st.stars-=r.cost;st.recipesOwned.push(id);save();}
+  function cookAstraMeal(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||!st.recipesOwned.includes(id))return;if(st.petHunger>=100)return alert("Астра уже сыта!");st.petHunger=Math.min(100,st.petHunger+r.hunger);st.petHungerAt=Date.now();st.cookedMeals++;st.astraTrust=Math.min(100,st.astraTrust+2);addAstraBond(2);save();showPetMessage("М-м-м! "+r.name+" очень вкусно! 💗");addAstraDiary("Ты приготовила для Астры: "+r.name+".");}
+  function addLocalFriend(){const i=document.getElementById("friend-name-input"),v=(i.value||"").trim();if(!v)return;st.localFriends=Array.isArray(st.localFriends)?st.localFriends:[];if(st.localFriends.includes(v))return alert("Этот контакт уже есть.");st.localFriends.push(v);i.value="";save();}
+  function removeLocalFriend(index){if(!Array.isArray(st.localFriends))return;st.localFriends.splice(index,1);save();}
+  function setAstraTrait(id){const t=ASTRA_TRAITS.find(x=>x.id===id);if(!t)return;st.petTrait=id;save();showPetMessage(t.line);}
+  function generateAstraDream(){const dreams=["Астре приснилось, что вы вместе собирали упавшие звёзды.","Астра увидела во сне огромный сад из цветов и мягких облаков.","Астре приснилась тёплая комната, где всегда ждут друзья.","Астра летала среди планет и нашла сияющий кристалл."];const d=dreams[(Date.now()+st.petDreams.length)%dreams.length];st.petDreams.push(d);st.petDreams=st.petDreams.slice(-20);save();addAstraDiary(d);document.getElementById("astra-dream").innerText=d;}
+  function claimAstraSeason(season){if(st.eventClaimed===season)return;st.eventClaimed=season;st.stars+=25;addXP(10);save();addAstraDiary("Получена награда сезонного события: "+season+".");}
 
   function ensureWelcomeMail() {
     if(st.mailWelcomeSent)return;
