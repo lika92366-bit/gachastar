@@ -205,6 +205,12 @@
     .btn { background:#000000 !important; border:1px solid #ff0000 !important; }
     .nav button { background:#000000 !important; color:#ff3333 !important; }
     .nav { border-top:2px solid #ff0000 !important; }
+    .shop-effect-fire { animation:shopFire 1.4s ease-in-out infinite alternate; }
+    .shop-effect-hearts { animation:shopHearts 1.8s ease-in-out infinite; }
+    .shop-effect-lightning { animation:shopLightning 2.2s steps(2,end) infinite; }
+    @keyframes shopFire { from { box-shadow:0 0 8px rgba(255,0,0,.35), inset 0 0 0 rgba(255,0,0,0); } to { box-shadow:0 0 24px rgba(255,0,0,.9), inset 0 0 18px rgba(255,0,0,.14); } }
+    @keyframes shopHearts { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); box-shadow:0 0 22px rgba(255,0,0,.75); } }
+    @keyframes shopLightning { 0%,88%,100% { box-shadow:0 0 8px rgba(255,0,0,.35); } 90% { box-shadow:0 0 28px #ff0000, inset 0 0 18px rgba(255,0,0,.25); } }
     .entry-sparkles { position:fixed; inset:0; z-index:9999; pointer-events:none; overflow:hidden; }
     .entry-sparkle { position:absolute; top:-30px; color:#ff0000; font-size:18px; opacity:0; text-shadow:0 0 10px #ff0000; animation:entryFall 2.8s ease-in forwards; }
     @keyframes entryFall { 0% { transform:translateY(-20px) rotate(0deg) scale(.5); opacity:0; } 15% { opacity:.95; } 85% { opacity:.8; } 100% { transform:translateY(105vh) rotate(260deg) scale(1.15); opacity:0; } }
@@ -684,6 +690,15 @@
         <button class="btn btn-s" onclick="buy('shield',90)">90 ⭐</button>
       </div>
     </div>
+    <div class="card" style="margin-top:14px">
+      <div class="title">✨ ОСОБЫЕ ПОКУПКИ</div>
+      <p style="font-size:11px;color:var(--muted)">Титулы, эффекты, значки, подарки питомцу и редкие наборы. Купленное можно выбирать повторно без оплаты.</p>
+      <div class="feature-title">👑 ТИТУЛЫ</div><div id="shop-titles" class="cosmetic-grid"></div>
+      <div class="feature-title">🌟 ЭФФЕКТЫ ПРОФИЛЯ</div><div id="shop-effects" class="cosmetic-grid"></div>
+      <div class="feature-title">🏷️ ЗНАЧКИ</div><div id="shop-badges" class="cosmetic-grid"></div>
+      <div class="feature-title">🎁 ПОДАРКИ АСТРЕ</div><div id="shop-pet-gifts" class="cosmetic-grid"></div>
+      <div class="feature-title">💎 РЕДКИЕ НАБОРЫ</div><div id="shop-bundles" class="cosmetic-grid"></div>
+    </div>
   </div>
 
   <nav class="nav">
@@ -798,6 +813,13 @@
     ownedProfileBgs: Array.isArray(raw.ownedProfileBgs) ? raw.ownedProfileBgs : ["night"],
     selectedFrame: raw.selectedFrame || "default",
     selectedProfileBg: raw.selectedProfileBg || "night",
+    ownedShopItems: Array.isArray(raw.ownedShopItems) ? raw.ownedShopItems : [],
+    activeShopTitle: raw.activeShopTitle || "",
+    activeShopEffect: raw.activeShopEffect || "",
+    activeShopBadge: raw.activeShopBadge || "",
+    ownedPetGifts: Array.isArray(raw.ownedPetGifts) ? raw.ownedPetGifts : [],
+    activePetGift: raw.activePetGift || "",
+    ownedShopBundles: Array.isArray(raw.ownedShopBundles) ? raw.ownedShopBundles : [],
     astraOutfit: raw.astraOutfit || "default",
     astraAccessory: raw.astraAccessory || "none",
     astraRoomItems: Array.isArray(raw.astraRoomItems) ? raw.astraRoomItems : [],
@@ -1789,6 +1811,84 @@
     {id:"rose",name:"Розовый рассвет",ico:"🌷",price:100,css:"linear-gradient(135deg,#542747,#8c466d)"},
     {id:"ocean",name:"Океан",ico:"🌊",price:140,css:"linear-gradient(135deg,#123b55,#246b83)"}
   ];
+  const EXTRA_SHOP = {
+    titles: [
+      {id:"title_demon",name:"Демон рейтинга",ico:"😈",price:250},
+      {id:"title_astra",name:"Любимчик Астры",ico:"🐾",price:180},
+      {id:"title_king",name:"Король GachaStar",ico:"👑",price:500}
+    ],
+    effects: [
+      {id:"effect_fire",name:"Красное пламя",ico:"🔥",price:300},
+      {id:"effect_hearts",name:"Летающие сердечки",ico:"❤️",price:350},
+      {id:"effect_lightning",name:"Красная молния",ico:"⚡",price:450}
+    ],
+    badges: [
+      {id:"badge_star",name:"Звёздный значок",ico:"⭐",price:90},
+      {id:"badge_crown",name:"Корона профиля",ico:"👑",price:160},
+      {id:"badge_diamond",name:"Алмазный значок",ico:"💎",price:220}
+    ],
+    pets: [
+      {id:"gift_ball",name:"Мячик для Астры",ico:"🧶",price:70},
+      {id:"gift_fish",name:"Рыбка-игрушка",ico:"🐟",price:110},
+      {id:"gift_crown",name:"Мини-корона",ico:"👑",price:190}
+    ],
+    bundles: [
+      {id:"bundle_starter",name:"Набор новичка",ico:"🎁",price:450,grants:["title_astra","effect_hearts","badge_star","gift_ball"]},
+      {id:"bundle_royal",name:"Королевский набор",ico:"💎",price:1100,grants:["title_king","effect_fire","badge_crown","gift_crown"]}
+    ]
+  };
+  function extraShopOwned(id) {
+    return st.ownedShopItems.includes(id) || st.ownedPetGifts.includes(id) || st.ownedShopBundles.includes(id);
+  }
+  function renderExtraShop() {
+    const groups = [["titles","shop-titles"],["effects","shop-effects"],["badges","shop-badges"],["pets","shop-pet-gifts"],["bundles","shop-bundles"]];
+    groups.forEach(([key,elementId]) => {
+      const el=document.getElementById(elementId); if(!el)return;
+      el.innerHTML=EXTRA_SHOP[key].map(item => {
+        const owned=key==="pets"?st.ownedPetGifts.includes(item.id):key==="bundles"?st.ownedShopBundles.includes(item.id):st.ownedShopItems.includes(item.id);
+        const active=key==="titles"?st.activeShopTitle===item.id:key==="effects"?st.activeShopEffect===item.id:key==="badges"?st.activeShopBadge===item.id:key==="pets"?st.activePetGift===item.id:owned;
+        const action=owned?(key==="bundles"?"Куплено":active?"Выбрано ✓":"Надеть"):item.price+" ⭐";
+        return '<div class="cosmetic-item"><b>'+item.ico+' '+item.name+'</b><br><span style="color:var(--muted)">'+(owned?"Есть в коллекции":"Особый предмет")+'</span><br><button class="btn btn-s" onclick="useExtraShopItem(\''+key+'\',\''+item.id+'\')">'+action+'</button></div>';
+      }).join("");
+    });
+  }
+  function useExtraShopItem(group,id) {
+    const item=(EXTRA_SHOP[group]||[]).find(x=>x.id===id); if(!item)return;
+    const owned=group==="pets"?st.ownedPetGifts.includes(id):group==="bundles"?st.ownedShopBundles.includes(id):st.ownedShopItems.includes(id);
+    if(!owned) {
+      if(st.stars<item.price)return alert("Не хватает звёзд!");
+      st.stars-=item.price;
+      if(group==="pets")st.ownedPetGifts.push(id);
+      else if(group==="bundles") {
+        st.ownedShopBundles.push(id);
+        item.grants.forEach(g=>{if(!st.ownedShopItems.includes(g))st.ownedShopItems.push(g);});
+      } else st.ownedShopItems.push(id);
+    }
+    if(group==="titles")st.activeShopTitle=id;
+    if(group==="effects")st.activeShopEffect=id;
+    if(group==="badges")st.activeShopBadge=id;
+    if(group==="pets") {
+      st.activePetGift=id;
+      const gift=EXTRA_SHOP.pets.find(x=>x.id===id);
+      st.astraDiary=Array.isArray(st.astraDiary)?st.astraDiary:[];
+      st.astraDiary.push({text:"Астра получила подарок: "+gift.name+" "+gift.ico+" Она очень рада!",date:new Date().toLocaleString("ru-RU")});
+      st.astraDiary=st.astraDiary.slice(-30);
+      alert("🐾 Астра получила подарок! Загляни к ней.");
+    }
+    save();
+  }
+  function applyExtraShopProfile() {
+    const card=document.getElementById("profile-main-card");
+    const title=document.getElementById("p-tit");
+    if(title) title.innerText=[st.tit,EXTRA_SHOP.titles.find(x=>x.id===st.activeShopTitle)?.name,EXTRA_SHOP.badges.find(x=>x.id===st.activeShopBadge)?.ico].filter(Boolean).join(" · ");
+    if(card) {
+      card.classList.remove("shop-effect-fire","shop-effect-hearts","shop-effect-lightning");
+      if(st.activeShopEffect==="effect_fire")card.classList.add("shop-effect-fire");
+      if(st.activeShopEffect==="effect_hearts")card.classList.add("shop-effect-hearts");
+      if(st.activeShopEffect==="effect_lightning")card.classList.add("shop-effect-lightning");
+    }
+  }
+
   function addAstraBond(points) {
     const before = Math.floor((st.astraBond || 0) / 10);
     st.astraBond = Math.min(1000, (st.astraBond || 0) + points);
@@ -1819,6 +1919,8 @@
     loginBtn.innerText = claimedToday ? "Сегодня уже получено ✓" : "Забрать награду";
     applyProfileCosmetics();
     renderCosmeticShop();
+    renderExtraShop();
+    applyExtraShopProfile();
   }
   function claimMail(id) {
     const m=st.mail.find(x=>x.id===id); if(!m||m.claimed)return;
