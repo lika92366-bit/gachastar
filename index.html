@@ -191,7 +191,7 @@
   const DB = "https://firebaseio.com"; 
   const tg = window.Telegram?.WebApp; 
   if (tg) tg.expand();
-  const u = tg?.initDataUnsafe?.user || { id: 10000 + Math.floor(Math.random()*90000), first_name: "влд" };
+  const u = tg?.initDataUnsafe?.user || { id: 10000 + Math.floor(Math.random()*90000), first_name: "Астра" };
   const UID = String(u.id);
   const DEFAULT_NAME = u.username ? "@" + u.username : (u.first_name || "Игрок");
 
@@ -208,14 +208,31 @@
     { id: "yui", n: "Юи", img: "Юи.jpg", p: 220, rar: "3★ РЕДКИЙ", reward: 45 }
   ];
 
-  let st = JSON.parse(localStorage.getItem("gs_v4")) || {
-    stars: 410, unl: ["luni", "kiki", "mik", "noa"], fgt: "luni", bp: {},
-    name: DEFAULT_NAME, customAva: "", tit: "Повелитель Гачи 👑",
-    wins: 0, losses: 0, shield: false, lastDaily: 0, refClaimed: false,
-    counts: { "1★": 0, "3★": 1, "5★": 2, "6★": 0 },
-    spinsLeft: 3, lastReset: Date.now(),
-    foodLvl: 1, hunger: 80, champ: "Микаэль",
-    qDate: new Date().toDateString(), qFeed: 0, qSpin: 0, qPvp: 0, qDone: {}
+  let raw = JSON.parse(localStorage.getItem("gs_v5") || "null") || {};
+  let st = {
+    stars: Number(raw.stars) || 410,
+    unl: Array.isArray(raw.unl) ? raw.unl : ["luni", "kiki", "mik", "noa"],
+    fgt: raw.fgt || "luni",
+    bp: raw.bp || {},
+    name: raw.name || DEFAULT_NAME,
+    customAva: raw.customAva || "",
+    tit: raw.tit || "Повелитель Гачи 👑",
+    wins: Number(raw.wins) || 0,
+    losses: Number(raw.losses) || 0,
+    shield: Boolean(raw.shield),
+    lastDaily: Number(raw.lastDaily) || 0,
+    refClaimed: Boolean(raw.refClaimed),
+    counts: raw.counts || { "1★": 0, "3★": 1, "5★": 2, "6★": 0 },
+    spinsLeft: raw.spinsLeft !== undefined ? Number(raw.spinsLeft) : 3,
+    lastReset: Number(raw.lastReset) || Date.now(),
+    foodLvl: Number(raw.foodLvl) || 1,
+    hunger: raw.hunger !== undefined ? Number(raw.hunger) : 85,
+    champ: raw.champ || "Микаэль",
+    qDate: raw.qDate || new Date().toDateString(),
+    qFeed: Number(raw.qFeed) || 0,
+    qSpin: Number(raw.qSpin) || 0,
+    qPvp: Number(raw.qPvp) || 0,
+    qDone: raw.qDone || {}
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -227,7 +244,7 @@
   function foodCost() { return [0, 100, 200, 350, 500, 700][st.foodLvl] || 9999; }
 
   function save() {
-    localStorage.setItem("gs_v4", JSON.stringify(st));
+    localStorage.setItem("gs_v5", JSON.stringify(st));
     draw();
     if (DB !== "https://firebaseio.com" && !DB.includes("ТВОЙ")) {
       const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
@@ -271,8 +288,7 @@
     if (st.foodLvl >= 5) { upgBtn.innerText = "Макс."; upgBtn.disabled = true; }
     else { upgBtn.innerText = foodCost() + " ⭐"; upgBtn.disabled = false; }
   }
-
-  function uploadAva(e) {
+   function uploadAva(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -307,11 +323,11 @@
   }
 
   function copyRef() {
-    const link = "https://t.me/share/url?url=https://t.me&text=Заходи в GachaStar! Мой ID: " + UID;
-    if (navigator.clipboard) navigator.clipboard.writeText("Мой ID в GachaStar: " + UID);
-    if (!st.refClaimed) { st.refClaimed = true; st.stars += 30; save(); alert("🔗 Ссылка/ID скопированы! Бонус +30 ⭐ зачислен!"); }
+    if (navigator.clipboard) navigator.clipboard.writeText("Заходи в GachaStar! Мой ID: " + UID);
+    if (!st.refClaimed) { st.refClaimed = true; st.stars += 30; save(); alert("🔗 ID скопирован! Бонус +30 ⭐ зачислен!"); }
     else alert("🔗 Твой ID (" + UID + ") скопирован!");
   }
+
   const MAX_SPINS = 3;
   const COOLDOWN = 2 * 60 * 60 * 1000;
 
