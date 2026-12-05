@@ -840,7 +840,7 @@
     if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
-    const petName = (typeof getCurrentPet === "function" ? getCurrentPet().n : "Питомец");
+    const petName = currentPetName();
     if (st.petOverfedUntil > now) {
       walker.classList.add("paused","overfed");
       showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться 😾", true, true);
@@ -915,6 +915,7 @@
     updateAstraTrustUI(); save();
   }
   function hitAstra() {
+    const petName=currentPetName();
     const now=Date.now();
     if(now<(st.astraHitCooldown||0)) {
       const sec=Math.ceil((st.astraHitCooldown-now)/1000);
@@ -927,25 +928,26 @@
     if(petMotionTimer)clearTimeout(petMotionTimer);
     walker.classList.remove("happy","eating","overfed","tired","sleeping");
     walker.classList.add("paused","angry");
-    showPetMessage("Астра расстроилась и пока не хочет общаться. 😿",true,true);
-    addAstraDiary("Астра расстроилась после неприятного взаимодействия.");
+    showPetMessage(petName+" расстроился(ась) и пока не хочет общаться. 😿",true,true);
+    addAstraDiary(petName+" расстроился(ась) после неприятного взаимодействия.");
     save();
     petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused");applyAstraMood();},3500);
   }
 
   function petMascot() {
-    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage("Астра пока не хочет, чтобы её трогали... 😿",true,true);return;}
+    const petName=currentPetName();
+    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... 😿",true,true);return;}
     st.worldPetActions = (st.worldPetActions || 0) + 1;
     addAstraBond(2);
     changeAstraTrust(4);
-    addAstraDiary("Вы провели время вместе: Астра получила ласку и стала немного счастливее.");
+    addAstraDiary("Вы провели время вместе: "+petName+" получила ласку и стала немного счастливее.");
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
-    if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
+    if (st.petOverfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения 😾", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
     walker.classList.remove("eating", "happy", "overfed", "tired", "sleeping");
     walker.classList.add("paused", "happy");
-    showPetMessage("Мрр! Мне приятно! Спасибо за ласку 💗");
+    showPetMessage(petName+" приятно! Спасибо за ласку 💗");
     if (Date.now() - st.lastPet >= 3600000) {
       st.lastPet = Date.now(); st.stars += 10; addXP(15); save();
       showPetMessage("Не трогай меня! 😾💢  +10 ⭐ +15 XP", true);
@@ -954,15 +956,16 @@
   }
 
   function feedAstra() {
+    const petName=currentPetName();
     const now = Date.now();
-    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage("Я пока обижена. Дай мне немного времени... 😿",true,true);return;}
+    if(Date.now()<(st.astraIgnoreUntil||0)){showPetMessage(petName+" пока обижена. Дай немного времени... 😿",true,true);return;}
     if (st.petOverfedUntil > now) {
       const minutes = Math.ceil((st.petOverfedUntil - now) / 60000);
       showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
       return;
     }
     const overfed = st.petHunger >= 70;
-    addAstraDiary(overfed?"Астра расстроилась из-за слишком частого кормления.":"Ты покормила Астру, и она благодарно замурлыкала.");
+    addAstraDiary(overfed?petName+" расстроилась из-за слишком частого кормления.":"Ты покормила "+petName+", и она благодарно замурлыкала.");
     if (overfed) { st.petOverfedUntil = now + 20 * 60 * 1000; changeAstraTrust(-6); }
     else changeAstraTrust(3);
     st.petHunger = Math.min(100, st.petHunger + 35);
@@ -984,7 +987,7 @@
       walker.classList.remove("eating");
       if (overfed) {
         walker.classList.add("paused","overfed");
-        showPetMessage("Я обиделась! Не корми меня больше! 😾💢", true, true);
+        showPetMessage(petName+" обиделась! Не корми меня больше! 😾💢", true, true);
       } else {
         walker.classList.add("happy");
         showPetMessage("Ням! 😸💚");
@@ -1761,6 +1764,7 @@
     const dream=document.getElementById("astra-dream");if(dream&&st.petDreams.length)dream.innerText=st.petDreams[st.petDreams.length-1];
   }
   function getCurrentPet(){return HEROES.find(h=>h.id===st.companionId)||HEROES.find(h=>h.id==="ast")||HEROES[0];}
+  function currentPetName(){return getCurrentPet().n;}
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
     const available=HEROES.filter(h=>h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id));
@@ -1777,7 +1781,7 @@
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
   function unlockAstraRecipe(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||st.recipesOwned.includes(id))return;if(st.stars<r.cost)return alert("Не хватает звёзд!");st.stars-=r.cost;st.recipesOwned.push(id);save();}
-  function cookAstraMeal(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||!st.recipesOwned.includes(id))return;if(st.petHunger>=100)return alert("Астра уже сыта!");st.petHunger=Math.min(100,st.petHunger+r.hunger);st.petHungerAt=Date.now();st.cookedMeals++;st.astraTrust=Math.min(100,st.astraTrust+2);addAstraBond(2);save();showPetMessage("М-м-м! "+r.name+" очень вкусно! 💗");addAstraDiary("Ты приготовила для Астры: "+r.name+".");}
+  function cookAstraMeal(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||!st.recipesOwned.includes(id))return;if(st.petHunger>=100)return alert(currentPetName()+" уже сыт(а)!");st.petHunger=Math.min(100,st.petHunger+r.hunger);st.petHungerAt=Date.now();st.cookedMeals++;st.astraTrust=Math.min(100,st.astraTrust+2);addAstraBond(2);save();showPetMessage(currentPetName()+" понравилось "+r.name+"! Очень вкусно! 💗");addAstraDiary("Ты приготовила для Астры: "+r.name+".");}
   function addLocalFriend(){const i=document.getElementById("friend-name-input"),v=(i.value||"").trim();if(!v)return;st.localFriends=Array.isArray(st.localFriends)?st.localFriends:[];if(st.localFriends.includes(v))return alert("Этот контакт уже есть.");st.localFriends.push(v);i.value="";save();}
   function removeLocalFriend(index){if(!Array.isArray(st.localFriends))return;st.localFriends.splice(index,1);save();}
   function setAstraTrait(id){const t=ASTRA_TRAITS.find(x=>x.id===id);if(!t)return;st.petTrait=id;save();showPetMessage(t.line);}
