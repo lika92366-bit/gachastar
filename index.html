@@ -35,7 +35,7 @@
     .gacha-img-box img { width: 100%; height: 100%; object-fit: cover; }
     .stats-bar { background: var(--card); border-radius: 12px; padding: 9px; text-align: center; font-size: 12px; margin-top: 8px; }
     .aqua { position: relative; width: 100%; height: 350px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #075985, #0369a1); border: 2px solid #38bdf8; }
-    .fish { position: absolute; display: flex; flex-direction: column; align-items: center; transition: top 2.5s ease-in-out, left 2.5s ease-in-out; z-index: 5; }
+    .fish { position: absolute; display: flex; flex-direction: column; align-items: center; transition: top 5.5s ease-in-out, left 5.5s ease-in-out; z-index: 5; }
     .fish-say { background: #fff; color: #130f26; font-weight: bold; padding: 2px 7px; border-radius: 10px; font-size: 10px; margin-bottom: 2px; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
     .fish b { background: rgba(15, 23, 42, 0.85); padding: 2px 7px; border-radius: 8px; font-size: 10px; margin-bottom: 3px; white-space: nowrap; }
     .fish-wrap { position: relative; width: 46px; height: 46px; }
@@ -152,6 +152,10 @@
     <div class="card">
       <div class="title">🛍️ МАГАЗИН ЗВЁЗД</div>
       <div class="item">
+        <div><b>🎨 Сменить тему фона</b><br><span style="font-size:11px;color:var(--muted)">Переключает цвета интерфейса</span></div>
+        <button class="btn btn-s" style="background:var(--purple)" onclick="changeTheme()">Сменить</button>
+      </div>
+      <div class="item">
         <div><b>⏳ Пропустить таймер круток</b><br><span style="font-size:11px;color:var(--muted)">Сразу даёт 3 новые карточки</span></div>
         <button class="btn btn-s" onclick="buy('skip',450)">450 ⭐</button>
       </div>
@@ -208,7 +212,14 @@
     { id: "yui", n: "Юи", img: "Юи.jpg", p: 220, rar: "3★ РЕДКИЙ", reward: 45 }
   ];
 
-  let raw = JSON.parse(localStorage.getItem("gs_v5") || "null") || {};
+  const THEMES = [
+    { bg: "#130f26", card: "#1e183b", card2: "#2a2252" },
+    { bg: "#1f0b1d", card: "#33122f", card2: "#471942" },
+    { bg: "#071f1d", card: "#0d332f", card2: "#144742" },
+    { bg: "#0b1526", card: "#12223d", card2: "#193054" }
+  ];
+
+  let raw = JSON.parse(localStorage.getItem("gs_v6") || "null") || {};
   let st = {
     stars: Number(raw.stars) || 410,
     unl: Array.isArray(raw.unl) ? raw.unl : ["luni", "kiki", "mik", "noa"],
@@ -228,6 +239,7 @@
     foodLvl: Number(raw.foodLvl) || 1,
     hunger: raw.hunger !== undefined ? Number(raw.hunger) : 85,
     champ: raw.champ || "Микаэль",
+    themeIdx: Number(raw.themeIdx) || 0,
     qDate: raw.qDate || new Date().toDateString(),
     qFeed: Number(raw.qFeed) || 0,
     qSpin: Number(raw.qSpin) || 0,
@@ -239,12 +251,20 @@
     st.qDate = new Date().toDateString(); st.qFeed = 0; st.qSpin = 0; st.qPvp = 0; st.qDone = {};
   }
 
+  function applyTheme() {
+    const t = THEMES[st.themeIdx % THEMES.length];
+    document.documentElement.style.setProperty("--bg", t.bg);
+    document.documentElement.style.setProperty("--card", t.card);
+    document.documentElement.style.setProperty("--card2", t.card2);
+  }
+  function changeTheme() { st.themeIdx = (st.themeIdx + 1) % THEMES.length; applyTheme(); save(); }
+
   function pow(h) { return h.p + (st.bp?.[h.id] || 0); }
   function foodReward() { return 5 + (st.foodLvl - 1) * 2; }
   function foodCost() { return [0, 100, 200, 350, 500, 700][st.foodLvl] || 9999; }
 
   function save() {
-    localStorage.setItem("gs_v5", JSON.stringify(st));
+    localStorage.setItem("gs_v6", JSON.stringify(st));
     draw();
     if (DB !== "https://firebaseio.com" && !DB.includes("ТВОЙ")) {
       const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
@@ -255,7 +275,6 @@
       }).catch(()=>{});
     }
   }
-
   function draw() {
     document.getElementById("hi").innerText = "Привет, " + st.name + "!";
     document.getElementById("p-name").innerText = st.name;
@@ -288,7 +307,8 @@
     if (st.foodLvl >= 5) { upgBtn.innerText = "Макс."; upgBtn.disabled = true; }
     else { upgBtn.innerText = foodCost() + " ⭐"; upgBtn.disabled = false; }
   }
-   function uploadAva(e) {
+
+  function uploadAva(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -367,13 +387,23 @@
     }
     save(); updateSpinUI();
   }
-
   let fishPos = {}, fishSay = {}, isFeeding = false;
+
+  function getFreePos(ignoreId) {
+    for (let k = 0; k < 25; k++) {
+      let t = 12 + Math.random() * 68;
+      let l = 8 + Math.random() * 72;
+      let tooClose = Object.entries(fishPos).some(([id, p]) => id !== ignoreId && Math.hypot(p.l - l, p.t - t) < 22);
+      if (!tooClose) return { t, l };
+    }
+    return { t: 12 + Math.random() * 68, l: 8 + Math.random() * 72 };
+  }
+
   function initAqua() {
     const box = document.getElementById("aqua-list");
     box.innerHTML = st.unl.map(id => {
       const h = HEROES.find(x => x.id === id) || HEROES[0];
-      if (!fishPos[id]) fishPos[id] = { t: 15 + Math.random()*65, l: 10 + Math.random()*70 };
+      if (!fishPos[id]) fishPos[id] = getFreePos(id);
       return `<div class="fish" id="f-${id}" style="top:${fishPos[id].t}%;left:${fishPos[id].l}%">
         <div class="fish-say" id="say-${id}" style="display:none"></div>
         <b>${h.n}</b>
@@ -381,6 +411,7 @@
       </div>`;
     }).join("");
   }
+
   setInterval(() => {
     st.hunger = Math.max(0, st.hunger - 1.5);
     document.getElementById("hunger-txt").innerText = Math.round(st.hunger) + "%";
@@ -389,7 +420,7 @@
       st.unl.forEach(id => {
         const el = document.getElementById("f-" + id), say = document.getElementById("say-" + id);
         if (!el) return;
-        fishPos[id] = { t: 12 + Math.random()*70, l: 8 + Math.random()*75 };
+        fishPos[id] = getFreePos(id);
         el.style.top = fishPos[id].t + "%"; el.style.left = fishPos[id].l + "%";
         if (st.hunger < 45 && Math.random() < 0.45) {
           say.innerText = Math.random() < 0.5 ? "кушать хочу (" : "где корм? 🥺";
@@ -398,7 +429,7 @@
       });
     }
     if (Math.random() < 0.35 && document.getElementById("t-fish").classList.contains("active")) spawnBubble();
-  }, 3000);
+  }, 5500);
 
   function spawnBubble() {
     const box = document.getElementById("aqua-list"), b = document.createElement("div");
@@ -423,7 +454,7 @@
       const dist = Math.hypot(p.l - tx, p.t - ty) * (0.7 + Math.random()*0.6);
       if (dist < minDist) { minDist = dist; winnerId = id; }
       const el = document.getElementById("f-" + id);
-      if (el) { el.style.top = (ty + (Math.random()*12 - 6)) + "%"; el.style.left = (tx + (Math.random()*12 - 6)) + "%"; }
+      if (el) { el.style.top = (ty + (Math.random()*16 - 8)) + "%"; el.style.left = (tx + (Math.random()*16 - 8)) + "%"; }
     });
 
     setTimeout(() => {
@@ -440,7 +471,7 @@
         setTimeout(() => { say.style.display = "none"; fishSay[id] = false; }, 2500);
       });
       save();
-    }, 2400);
+    }, 2800);
   }
   async function makeBet() {
     if (DB === "https://firebaseio.com") return alert("⚠️ Для настоящих боёв между игроками впиши ссылку своей базы Firebase в переменную DB в начале скрипта!");
@@ -546,7 +577,7 @@
     if (id === "fish") initAqua();
   }
 
-  save(); initAqua(); updateSpinUI();
+  applyTheme(); save(); initAqua(); updateSpinUI();
 </script>
 </body>
 </html>
