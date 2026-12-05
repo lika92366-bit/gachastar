@@ -6,9 +6,9 @@
   <title>GachaStar</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root { --bg: #130f26; --card: #1e183b; --card2: #2a2252; --gold: #ffd166; --pink: #ff5d8f; --purple: #7b2cbf; --muted: #a09abc; }
+    :root { --bg: #050505; --card: #151010; --card2: #241010; --gold: #ff4545; --pink: #ff2020; --purple: #a10f18; --muted: #c09b9b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background-color: var(--bg); background-image: linear-gradient(rgba(10,7,22,.32), rgba(10,7,22,.32)), url("https://ih1.redbubble.net/image.5712576295.3131/sh%2Csmall%2C507x507-pad%2C600x600%2Cf8f8f8.jpg"); background-position: center center; background-size: 100% 100vh; background-repeat: no-repeat; background-attachment: fixed; color: #fff; padding: 12px 12px 82px; }
+    body { background: #050505 !important; color: #fff; padding: 12px 12px 82px; }
     .header { text-align: center; margin-bottom: 12px; }
     .header h1 { color: var(--gold); font-size: 23px; text-shadow: 0 0 12px rgba(255,209,102,0.3); }
     .header p { color: var(--muted); font-size: 12px; }
@@ -189,17 +189,24 @@
     .trait-choice.selected{border:2px solid var(--gold);color:var(--gold)}
 
 
-    /* Обои должны оставаться чёткими и полностью видимыми за интерфейсом */
-    .card, .feature-card { background: rgba(30,24,59,.18) !important; border-color: rgba(255,255,255,.16); -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .hub-btn, .item, .stats-bar, .hunger-box, .chat-box, .mail-row,
-    .calendar-day, .cosmetic-item, .astra-chat, .astra-extra-item,
-    .world-event, .world-quest, .world-chat-log, .badge-item,
-    .story-panel, .trait-choice { background-color: rgba(42,34,82,.18) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .nav { background: rgba(24,19,51,.34) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    .header p, .card, .feature-card, .hub-btn { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+    /* Чёрно-красная тема GachaStar */
+    .card, .feature-card, .hub-btn, .item, .stats-bar, .hunger-box, .chat-box, .mail-row,
+    .calendar-day, .cosmetic-item, .astra-chat, .astra-extra-item, .world-event, .world-quest,
+    .world-chat-log, .badge-item, .story-panel, .trait-choice {
+      background: linear-gradient(145deg, #1a1010, #0b0b0b) !important;
+      border-color: rgba(255,55,55,.24) !important;
+      -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    }
+    .nav { background: #090909 !important; border-top: 1px solid rgba(255,45,45,.35); }
+    .header h1, .title, .feature-title { color: #ff4141 !important; text-shadow: 0 0 12px rgba(255,25,25,.35); }
+    .btn, .nav button.active { border-color: #e32636 !important; }
+    .entry-sparkles { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+    .entry-sparkle { position: absolute; top: -30px; color: #ff3030; font-size: 18px; opacity: 0; text-shadow: 0 0 10px #ff1717; animation: entryFall 2.8s ease-in forwards; }
+    @keyframes entryFall { 0% { transform: translateY(-20px) rotate(0deg) scale(.5); opacity: 0; } 15% { opacity: .95; } 85% { opacity: .8; } 100% { transform: translateY(105vh) rotate(260deg) scale(1.15); opacity: 0; } }
   </style>
 </head>
 <body>
+  <div class="entry-sparkles" id="entry-sparkles" aria-hidden="true"></div>
   <div class="header"><h1>✨ GachaStar ✨</h1><p id="hi">Привет!</p></div>
   <div id="t-prof" class="tab active">
     <div class="card" id="profile-main-card">
@@ -1916,7 +1923,24 @@
     if(st.miniGameDate!==today){st.miniGameDate=today;st.miniGameClaims={};}
   }
   function finishAstraMiniGame(id,reward,message) {
-    renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    function playEntryDecorations() {
+    const layer = document.getElementById("entry-sparkles");
+    if (!layer) return;
+    const symbols = ["✦", "✧", "♥", "✦", "•"];
+    for (let i = 0; i < 22; i++) {
+      const spark = document.createElement("span");
+      spark.className = "entry-sparkle";
+      spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      spark.style.left = (Math.random() * 100) + "%";
+      spark.style.animationDelay = (Math.random() * 1.1) + "s";
+      spark.style.fontSize = (12 + Math.random() * 16) + "px";
+      layer.appendChild(spark);
+    }
+    setTimeout(() => { layer.innerHTML = ""; }, 4200);
+  }
+  playEntryDecorations();
+
+  renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
     st.miniGameClaims[id]=true;st.stars+=reward;addXP(8);save();
     const out=document.getElementById("astra-mini-result");if(out)out.innerText=message+" +"+reward+" ⭐";
   }
