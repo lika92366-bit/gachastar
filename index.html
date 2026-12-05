@@ -80,6 +80,7 @@
     .pet-scene .room-lamp { position:absolute; z-index:1; right:9%; top:10%; font-size:42px; filter:drop-shadow(0 3px 4px #62433b66); }
     .pet-scene .room-plant { position:absolute; z-index:1; right:8%; bottom:13%; font-size:34px; }
     .pet-scene .room-rug { position:absolute; z-index:1; left:22%; bottom:4%; width:56%; height:22px; border-radius:50%; background:#d89b85; opacity:.9; }
+    [hidden] { display:none !important; }
     .pet-hunger { background:var(--card2); border-radius:10px; padding:8px 10px; margin:0 0 9px; font-size:11px; }
     .pet-hunger-head { display:flex; justify-content:space-between; gap:8px; }
     .pet-hunger-track { height:8px; background:#130f26; border-radius:8px; overflow:hidden; margin-top:5px; }
@@ -99,7 +100,8 @@
     .pet-walker.angry .pet-sprite { animation:none; background-position:33.333% center; }
     .pet-walker.eating .pet-sprite { animation:none; background-position:66.667% center; }
     .pet-walker.happy .pet-sprite { animation:none; background-position:100% center; }
-    .pet-walker.overfed .pet-sprite { animation:none; background-position:33.333% center; filter:saturate(1.15); }
+    .pet-walker.overfed .pet-sprite { animation:none; background-position:33.333% center; filter:saturate(1.25) contrast(1.08); }
+    .pet-walker.overfed::after { content:"💢"; position:absolute; right:3px; top:10px; font-size:28px; }
     .pet-walker.tired .pet-sprite { animation:none; background-position:0% center; filter:brightness(.88) saturate(.8); }
     .pet-walker.sleeping .pet-sprite { animation:none; background-position:0% center; filter:brightness(.72) saturate(.65); }
     .pet-walker.sleeping::after { content:"💤"; position:absolute; right:8px; top:8px; font-size:25px; }
@@ -161,9 +163,11 @@
         <div class="pet-hunger-head"><b>🍽️ Голод Астры</b><span id="pet-hunger-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-hunger-fill"></div></div>
       </div>
-      <div class="pet-hunger">
-        <div class="pet-hunger-head"><b>😴 Усталость Астры</b><span id="pet-fatigue-text">100%</span></div>
+      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()">😴 Усталость Астры</button>
+      <div class="pet-hunger" id="pet-fatigue-panel" hidden>
+        <div class="pet-hunger-head"><b>Насколько Астра устала</b><span id="pet-fatigue-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-fatigue-fill"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:5px">Чем меньше процент, тем сильнее Астра хочет спать.</div>
       </div>
       <div class="pet-actions">
         <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
@@ -441,6 +445,7 @@
     document.getElementById("p-shield").style.color = st.shield ? "#10b981" : "var(--muted)";
     document.getElementById("col-cnt").innerText = st.unl.length;
     updatePetHungerUI();
+    updatePetFatigueUI();
 
     const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
     document.getElementById("p-lvl").innerText = lvl;
@@ -524,10 +529,17 @@
     if (label) label.innerText = value + "%";
     if (fill) fill.style.width = value + "%";
   }
+  function toggleAstraFatigue() {
+    const panel = document.getElementById("pet-fatigue-panel");
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    updatePetFatigueUI();
+  }
+
   function applyAstraMood() {
     const walker = document.getElementById("pet-walker");
-    if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy") || walker.classList.contains("angry")) return;
-    walker.classList.remove("overfed","tired","sleeping","paused");
+    if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy")) return;
+    walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now = Date.now();
     if (st.petOverfedUntil > now) {
       walker.classList.add("paused","overfed");
@@ -563,6 +575,7 @@
       st.petFatigue = 70;
     }
     if (st.petSleepUntil && now >= st.petSleepUntil) st.petSleepUntil = 0;
+    if (st.petOverfedUntil && now >= st.petOverfedUntil) st.petOverfedUntil = 0;
     updatePetHungerUI(); updatePetFatigueUI(); applyAstraMood();
     localStorage.setItem("gs_v9", JSON.stringify(st));
   }
@@ -603,12 +616,18 @@
   }
 
   function feedAstra() {
-    if (st.petOverfedUntil > Date.now()) { showPetMessage("Я ещё обижена! 😾", true, true); return; }
-    if (st.petHunger >= 85) { st.petOverfedUntil = Date.now() + 20 * 60 * 1000; }
+    const now = Date.now();
+    if (st.petOverfedUntil > now) {
+      const minutes = Math.ceil((st.petOverfedUntil - now) / 60000);
+      showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
+      return;
+    }
+    const overfed = st.petHunger >= 70;
+    if (overfed) st.petOverfedUntil = now + 20 * 60 * 1000;
     st.petHunger = Math.min(100, st.petHunger + 35);
-    st.petHungerAt = Date.now();
+    st.petHungerAt = now;
     st.petFatigue = Math.min(100, st.petFatigue + 5);
-    st.petFatigueAt = Date.now();
+    st.petFatigueAt = now;
     save();
     const scene = document.getElementById("pet-scene");
     const walker = document.getElementById("pet-walker");
@@ -622,13 +641,20 @@
     petMotionTimer = setTimeout(() => {
       scene.classList.remove("feeding");
       walker.classList.remove("eating");
-      walker.classList.add("happy");
-      showPetMessage("Ням! 😸💚");
+      if (overfed) {
+        walker.classList.add("paused","overfed");
+        showPetMessage("Я обиделась! Не корми меня больше! 😾💢", true, true);
+      } else {
+        walker.classList.add("happy");
+        showPetMessage("Ням! 😸💚");
+      }
       updatePetHungerUI(); updatePetFatigueUI();
-      petMotionTimer = setTimeout(resetAstraWalk, 1500);
+      petMotionTimer = setTimeout(() => {
+        if (overfed) applyAstraMood();
+        else resetAstraWalk();
+      }, 1500);
     }, 850);
   }
-
   setInterval(updatePetHunger, 30000);
   updatePetHunger();
 
