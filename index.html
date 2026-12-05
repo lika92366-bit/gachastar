@@ -124,8 +124,8 @@
     .pet-walker.sleeping .pet-sprite { animation:none; background-position:0% center; filter:brightness(.72) saturate(.65); }
     .pet-walker.sleeping::after { content:"💤"; position:absolute; right:8px; top:8px; font-size:25px; }
     .pet-walker.tired::after { content:"🥱"; position:absolute; right:0; top:14px; font-size:22px; }
-    .pet-actions { display:flex; gap:8px; }
-    .pet-actions .btn { flex:1; }
+    .pet-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .pet-actions .btn { flex:1 1 30%; min-width:0; }
 
     .world-scene{position:relative;min-height:180px;border-radius:15px;overflow:hidden;padding:14px;background:linear-gradient(180deg,#34245f,#5b477d 65%,#8d6382);border:1px solid #9c83c9;margin:8px 0}
     .world-floor{position:absolute;left:0;right:0;bottom:0;height:35px;background:#563d62}
@@ -1465,7 +1465,7 @@
     addAstraBubble("Ты вернулась! Я уже успела соскучиться… 💗", "pet");
     showPetMessage("Ты вернулась! Я скучала! 💗");
   }
-  st.petLastSeenAt=Date.now();save();
+  st.petLastSeenAt=Date.now();try{localStorage.setItem("gs_v9_"+UID,JSON.stringify(st));}catch(e){}
   checkPetBirthday();
   setInterval(()=>{
     const log=document.getElementById("astra-chat-log"),now=Date.now();
@@ -2138,7 +2138,7 @@
     st.mail.push({id:"pet_birthday_"+today.getFullYear(),title:"🎂 День рождения питомца!",text:"Сегодня праздник "+currentPetName()+"! Загляни в комнату и забери праздничный подарок.",reward:50,claimed:false,date:today.toLocaleDateString("ru-RU")});
     st.astraDiary=Array.isArray(st.astraDiary)?st.astraDiary:[];
     st.astraDiary.push({text:"Сегодня день рождения "+currentPetName()+"! Вы устроили маленький праздник. 🎉",date:today.toLocaleDateString("ru-RU")});
-    save();showPetMessage("УРАА! Сегодня мой день рождения! 🎂💗");
+    try{localStorage.setItem("gs_v9_"+UID,JSON.stringify(st));}catch(e){}showPetMessage("УРАА! Сегодня мой день рождения! 🎂💗");
   }
 
   function chooseAstraStyle(type,id) {
@@ -2206,7 +2206,7 @@
     {id:"soup",name:"Лунный суп",ico:"🍲",cost:55,hunger:55,desc:"Тёплый суп для уютного вечера."},
     {id:"cookie",name:"Печенье-сердечко",ico:"🍪",cost:45,hunger:35,desc:"Хрустящее печенье с любовью."}
   ];
-  const ASTRA_TRAITS = [
+  var ASTRA_TRAITS = [
     {id:"playful",name:"Игривый",ico:"🎈",line:"Астра любит игры и весёлые занятия."},
     {id:"shy",name:"Стеснительный",ico:"🌷",line:"Астра сначала смущается, но быстро привыкает."},
     {id:"sassy",name:"С характером",ico:"😼",line:"Астра иногда вредничает и любит спорить."},
@@ -2219,7 +2219,7 @@
   ];
   function renderAstraNewFeatures(){
     const traitsBox=document.getElementById("astra-traits");
-    if(traitsBox){const activeTrait=(st.petTraits||{})[st.companionId]||(st.companionId==="ast"?st.petTrait:"playful");traitsBox.innerHTML=ASTRA_TRAITS.map(t=>'<button class="astra-extra-item" style="border-color:'+(activeTrait===t.id?'#ef4444':'var(--muted)')+'" onclick="setAstraTrait(\''+t.id+'\')"><b>'+t.ico+' '+t.name+(activeTrait===t.id?' ✓':'')+'</b><p>'+t.line+'</p></button>').join("");}
+    if(traitsBox && Array.isArray(ASTRA_TRAITS)){const activeTrait=(st.petTraits||{})[st.companionId]||(st.companionId==="ast"?st.petTrait:"playful");traitsBox.innerHTML=ASTRA_TRAITS.map(t=>'<button class="astra-extra-item" style="border-color:'+(activeTrait===t.id?'#ef4444':'var(--muted)')+'" onclick="setAstraTrait(\''+t.id+'\')"><b>'+t.ico+' '+t.name+(activeTrait===t.id?' ✓':'')+'</b><p>'+t.line+'</p></button>').join("");}
     const companions=document.getElementById("companion-collection");
     if(companions)companions.innerHTML="<p class='feature-hint'>Питомцев можно менять прямо в карточке питомца на вкладке «Профиль».</p>";
     const story=document.getElementById("astra-story");
