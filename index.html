@@ -1916,7 +1916,7 @@
       list.innerHTML='<div style="font-size:12px;font-weight:bold;margin:8px 0">💌 Твои шип-комнаты</div>'+rooms.slice(0,12).map(([id,r])=>{
         const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
         const p=partner?partner[1]:{name:"Игрок"};
-        return '<div class="item"><div style="display:flex;align-items:center;gap:9px"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div></div><button class="btn btn-s" onclick="openShipRoom(\\''+id+'\\')">Открыть чат</button></div>';
+        return '<div class="item"><div style="display:flex;align-items:center;gap:9px"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div></div><button class="btn btn-s" onclick="openShipRoom('+JSON.stringify(id)+')">Открыть чат</button></div>';
       }).join("");
     } catch(e) { list.innerHTML='<p style="font-size:11px;color:var(--muted)">Не удалось загрузить шипы.</p>'; }
   }
