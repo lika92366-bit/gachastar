@@ -178,6 +178,11 @@
     .game-choice{min-width:64px;min-height:54px;font-size:25px;border-radius:12px;border:1px solid #a68bc9;background:#51406f;color:white}
     .game-meter{width:100%;height:9px;border-radius:9px;background:#17132a;overflow:hidden;margin:6px 0}.game-meter span{display:block;height:100%;background:#f7d56d;width:0}
     .feature-hint{font-size:10px;color:var(--muted);text-align:center;line-height:1.4;margin:5px 0 8px}
+    .pet-switch-wrap{display:flex;flex-direction:column;gap:7px;margin:8px 0 12px;font-size:11px;color:var(--muted)}
+    .pet-switcher{display:flex;gap:7px;overflow-x:auto;padding:3px 1px 7px}
+    .pet-switch-btn{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--card2);border-radius:11px;padding:6px 4px;background:var(--card2);color:white;font-size:10px}
+    .pet-switch-btn.active{border:2px solid var(--gold);background:#40345c}
+    .pet-switch-btn img{width:44px;height:52px;object-fit:contain}
     .story-panel{background:var(--card2);border-radius:12px;padding:12px;font-size:12px;line-height:1.4}
     .story-choices{display:flex;gap:8px}.story-choices .btn{flex:1;white-space:normal}
     .trait-choice{border:1px solid #806aa8;border-radius:12px;background:var(--card2);color:white;padding:10px;font-size:12px}
@@ -227,7 +232,8 @@
 
 
     <div class="card">
-      <div class="title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
+      <div class="title" id="pet-card-title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
+      <div class="pet-switch-wrap"><span>Выбрать питомца:</span><div id="pet-switcher" class="pet-switcher"></div></div>
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
         <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Астра"></div></div>
@@ -747,6 +753,7 @@
     document.getElementById("p-shield").innerText = st.shield ? "Активен 🛡️" : "Нет";
     document.getElementById("p-shield").style.color = st.shield ? "#10b981" : "var(--muted)";
     document.getElementById("col-cnt").innerText = st.unl.length;
+    renderPetSwitcher();
     updatePetHungerUI();
     updatePetFatigueUI();
     updateAstraTrustUI();
@@ -1735,10 +1742,7 @@
   ];
   function renderAstraNewFeatures(){
     const companions=document.getElementById("companion-collection");
-    if(companions)companions.innerHTML=HEROES.filter(h=>h.id!=="ast").map(h=>{
-      const owned=st.companionOwned.includes(h.id),active=st.companionId===h.id;
-      return '<div class="astra-extra-item"><img src="'+h.img+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 6px"><b>'+h.n+'</b><p style="color:var(--muted);margin:4px 0">'+h.rar+'</p><button class="btn btn-s" '+(active?'disabled':owned?'onclick="selectCompanion(\''+h.id+'\')"':'onclick="unlockCompanion(\''+h.id+'\')"')+'>'+(active?'Спутник ✓':owned?'Выбрать':'Открыть '+Math.max(40,Math.floor(h.p*.35))+' ⭐')+'</button></div>';
-    }).join("");
+    if(companions)companions.innerHTML="<p class='feature-hint'>Питомцев можно менять прямо в карточке питомца на вкладке «Профиль».</p>";
     const story=document.getElementById("astra-story");
     if(story){const step=Math.min(st.storyStep,ASTRA_STORY.length-1),ch=ASTRA_STORY[step];story.innerHTML='<b>'+ch.title+'</b><p style="margin:8px 0;line-height:1.45">'+ch.text+'</p><div class="story-choices"><button class="btn btn-s" onclick="chooseAstraStory(0)">'+ch.a+'</button><button class="btn btn-s" onclick="chooseAstraStory(1)">'+ch.b+'</button></div>'+(st.storyChoices.length?'<p class="feature-hint">Последний выбор: '+st.storyChoices[st.storyChoices.length-1]+'</p>':'');}
     const visits=document.getElementById("room-visits");
@@ -1753,8 +1757,19 @@
     const event=document.getElementById("astra-season-event");if(event){const m=new Date().getMonth(),season=m===11||m===0?"Зимняя сказка":m>=2&&m<=4?"Весеннее пробуждение":m>=5&&m<=7?"Летние звёзды":"Осенние огоньки";const reward=25;event.innerHTML='<b>🎉 '+season+'</b><p>Сезонное событие: загляни к Астре и забери небольшой подарок.</p><button class="btn btn-s" '+(st.eventClaimed===season?'disabled':'onclick="claimAstraSeason(\''+season+'\')"')+'>'+(st.eventClaimed===season?'Награда получена ✓':'Забрать +25 ⭐')+'</button>';}
     const dream=document.getElementById("astra-dream");if(dream&&st.petDreams.length)dream.innerText=st.petDreams[st.petDreams.length-1];
   }
+  function getCurrentPet(){return HEROES.find(h=>h.id===st.companionId)||HEROES.find(h=>h.id==="ast")||HEROES[0];}
+  function renderPetSwitcher(){
+    const box=document.getElementById("pet-switcher");if(!box)return;
+    const available=HEROES.filter(h=>h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id));
+    if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
+    box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
+    const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
+    if(title)title.innerText="🐾 ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
+    if(sprite){sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";}
+    if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
+  }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){if(!st.companionOwned.includes(id))return;st.companionId=id;save();}
+  function selectCompanion(id){const allowed=id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;save();}
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
