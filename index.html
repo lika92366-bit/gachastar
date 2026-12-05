@@ -138,6 +138,16 @@
     .cosmetic-item button{margin-top:6px}
     .bond-track{height:9px;background:#130f26;border-radius:8px;overflow:hidden;margin:6px 0}
     .bond-fill{height:100%;background:linear-gradient(90deg,#ff5d8f,#ffd166);width:0}
+    .astra-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+    .astra-extra-item{background:var(--card2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px;text-align:center;font-size:11px}
+    .astra-extra-item button{margin-top:7px}
+    .astra-room-scene{position:relative;min-height:145px;border-radius:13px;overflow:hidden;padding:12px;background:linear-gradient(180deg,#253b68,#8d729f 72%,#5b4261);margin:8px 0;border:1px solid #8e70b8}
+    .astra-room-scene:after{content:"";position:absolute;bottom:0;left:0;right:0;height:25px;background:#48334f}
+    .astra-room-items{position:relative;z-index:1;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;min-height:105px;font-size:32px}
+    .astra-diary-entry{background:var(--card2);border-radius:10px;padding:9px;margin:6px 0;font-size:11px;line-height:1.4}
+    .pet-accessory-display{position:absolute;z-index:5;left:50%;top:25px;transform:translateX(-50%);font-size:35px;pointer-events:none;filter:drop-shadow(0 2px 3px #0008)}
+    .pet-evolution-label{position:absolute;z-index:5;right:8px;bottom:8px;background:#201638dd;border:1px solid #ffd166;border-radius:20px;padding:5px 9px;font-size:10px;color:#ffd166}
+    .mini-game-result{font-size:11px;text-align:center;color:var(--gold);min-height:18px;margin-top:7px}
 
   </style>
 </head>
@@ -186,6 +196,8 @@
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
         <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Астра"></div></div>
+        <span class="pet-accessory-display" id="pet-accessory-display"></span>
+        <span class="pet-evolution-label" id="pet-evolution-label">Астра • обычная форма</span>
         <div class="pet-food" id="pet-food">🍤</div>
       </div>
       <div class="pet-hunger">
@@ -247,6 +259,31 @@
       <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
       <div class="cosmetic-grid" id="cosmetic-shop"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">👗 ГАРДЕРОБ АСТРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Выбирай стиль и аксессуар. Все покупки сохраняются.</p>
+      <div id="astra-wardrobe" class="astra-extra-grid"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🏡 КОМНАТА АСТРЫ</div>
+      <div class="astra-room-scene"><div id="astra-room-items" class="astra-room-items">🪟 🛏️</div></div>
+      <div id="astra-room-shop" class="astra-extra-grid"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">🎮 МИНИ-ИГРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">У каждой игры отдельная награда раз в день.</p>
+      <div class="astra-extra-grid">
+        <div class="astra-extra-item"><b>🌟 Лови звезду</b><p>Поймай звёздочку!</p><button class="btn btn-s" onclick="playAstraMiniGame('catch')">Играть</button></div>
+        <div class="astra-extra-item"><b>🔮 Угадай настроение</b><p>Какое настроение у Астры?</p><div style="display:flex;gap:4px"><button class="btn btn-s" onclick="playAstraMiniGame('mood',0)">😸</button><button class="btn btn-s" onclick="playAstraMiniGame('mood',1)">😴</button><button class="btn btn-s" onclick="playAstraMiniGame('mood',2)">😾</button></div></div>
+        <div class="astra-extra-item" style="grid-column:1/-1"><b>🧠 Запомни символ</b><p id="memory-game-prompt">Нажми «Показать символ»</p><button class="btn btn-s" onclick="showAstraMemorySymbol()">Показать символ</button><div style="display:flex;gap:5px;margin-top:6px"><button class="btn btn-s" onclick="guessAstraMemory(0)">⭐</button><button class="btn btn-s" onclick="guessAstraMemory(1)">🌙</button><button class="btn btn-s" onclick="guessAstraMemory(2)">💎</button></div></div>
+      </div>
+      <div id="astra-mini-result" class="mini-game-result"></div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">📖 ДНЕВНИК АСТРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты.</p>
+      <div id="astra-diary"></div>
     </div>
   </div>
   <div id="t-gacha" class="tab">
@@ -568,7 +605,13 @@
     ownedFrames: Array.isArray(raw.ownedFrames) ? raw.ownedFrames : ["default"],
     ownedProfileBgs: Array.isArray(raw.ownedProfileBgs) ? raw.ownedProfileBgs : ["night"],
     selectedFrame: raw.selectedFrame || "default",
-    selectedProfileBg: raw.selectedProfileBg || "night"
+    selectedProfileBg: raw.selectedProfileBg || "night",
+    astraOutfit: raw.astraOutfit || "default",
+    astraAccessory: raw.astraAccessory || "none",
+    astraRoomItems: Array.isArray(raw.astraRoomItems) ? raw.astraRoomItems : [],
+    astraDiary: Array.isArray(raw.astraDiary) ? raw.astraDiary.slice(-30) : [],
+    miniGameDate: raw.miniGameDate || "",
+    miniGameClaims: raw.miniGameClaims || {}
   };
 
   if (st.qDate !== new Date().toDateString()) {
@@ -612,6 +655,7 @@
     updatePetFatigueUI();
     updateAstraTrustUI();
     renderNewFeatures();
+    renderAstraExtras();
 
     const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
     document.getElementById("p-lvl").innerText = lvl;
@@ -759,7 +803,9 @@
     if(status)status.innerText=trust>=80?"💞 Астра тебе очень доверяет!":trust>=60?"💗 Вы подружились!":trust>=40?"🙂 Астра постепенно привыкает к тебе.":trust>=20?"😿 Астра осторожничает и пока не доверяет.":"💔 Астра сильно обижена и держится подальше.";
   }
   function changeAstraTrust(delta) {
-    st.astraTrust=Math.max(0,Math.min(100,(Number(st.astraTrust)||0)+delta));
+    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
+    st.astraTrust=Math.max(0,Math.min(100,before+delta));
+    if(delta!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие Астры заметно выросло.":"Доверие Астры снизилось. Ей нужно немного заботы.");
     updateAstraTrustUI(); save();
   }
   function hitAstra() {
@@ -775,7 +821,8 @@
     if(petMotionTimer)clearTimeout(petMotionTimer);
     walker.classList.remove("happy","eating","overfed","tired","sleeping");
     walker.classList.add("paused","angry");
-    showPetMessage("Ай! Мне неприятно... Я не хочу с тобой общаться. 😿",true,true);
+    showPetMessage("Астра расстроилась и пока не хочет общаться. 😿",true,true);
+    addAstraDiary("Астра расстроилась после неприятного взаимодействия.");
     save();
     petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused");applyAstraMood();},3500);
   }
@@ -785,13 +832,14 @@
     st.worldPetActions = (st.worldPetActions || 0) + 1;
     addAstraBond(2);
     changeAstraTrust(4);
+    addAstraDiary("Вы провели время вместе: Астра получила ласку и стала немного счастливее.");
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
     if (st.petOverfedUntil > Date.now()) { showPetMessage("Астра обиделась и пока не хочет общения 😾", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
     walker.classList.remove("eating", "happy", "overfed", "tired", "sleeping");
-    walker.classList.add("paused", "angry");
-    showPetMessage("Не трогай меня! 😾💢", true);
+    walker.classList.add("paused", "happy");
+    showPetMessage("Мрр! Мне приятно! Спасибо за ласку 💗");
     if (Date.now() - st.lastPet >= 3600000) {
       st.lastPet = Date.now(); st.stars += 10; addXP(15); save();
       showPetMessage("Не трогай меня! 😾💢  +10 ⭐ +15 XP", true);
@@ -808,6 +856,7 @@
       return;
     }
     const overfed = st.petHunger >= 70;
+    addAstraDiary(overfed?"Астра расстроилась из-за слишком частого кормления.":"Ты покормила Астру, и она благодарно замурлыкала.");
     if (overfed) { st.petOverfedUntil = now + 20 * 60 * 1000; changeAstraTrust(-6); }
     else changeAstraTrust(3);
     st.petHunger = Math.min(100, st.petHunger + 35);
@@ -1412,6 +1461,7 @@
     save();
   }
   function renderNewFeatures() {
+    renderAstraExtras();
     const bondLevel = Math.floor(st.astraBond / 10) + 1;
     const bondProgress = st.astraBond % 10;
     document.getElementById("bond-level").innerText = "Уровень " + bondLevel + " — " + (bondLevel>=10?"Лучшие друзья 💞":"дружба крепнет");
@@ -1466,6 +1516,111 @@
     if(ava)ava.style.border=frame.css;
     if(card)card.style.background=bg.css;
   }
+  const ASTRA_OUTFITS = [
+    {id:"default",name:"Домашний стиль",ico:"🐾",price:0,filter:"none"},
+    {id:"rose",name:"Розовый блеск",ico:"🌸",price:70,filter:"hue-rotate(315deg) saturate(1.15)"},
+    {id:"moon",name:"Лунный свет",ico:"🌙",price:95,filter:"hue-rotate(175deg) brightness(1.12)"},
+    {id:"mint",name:"Мятная мечта",ico:"🍃",price:110,filter:"hue-rotate(80deg) saturate(.85)"}
+  ];
+  const ASTRA_ACCESSORIES = [
+    {id:"none",name:"Без аксессуара",ico:"▫️",price:0},
+    {id:"bow",name:"Бантик",ico:"🎀",price:45},
+    {id:"crown",name:"Корона",ico:"👑",price:90},
+    {id:"flower",name:"Цветочек",ico:"🌼",price:55},
+    {id:"star",name:"Звёздочка",ico:"⭐",price:65}
+  ];
+  const ASTRA_ROOM = [
+    {id:"bed",name:"Уютная кроватка",ico:"🛏️",price:100},
+    {id:"books",name:"Книжная полка",ico:"📚",price:65},
+    {id:"lamp",name:"Лунная лампа",ico:"🌙",price:80},
+    {id:"plush",name:"Плюшевый друг",ico:"🧸",price:75},
+    {id:"cloud",name:"Облачный ковёр",ico:"☁️",price:90},
+    {id:"plant",name:"Цветочек",ico:"🪴",price:50}
+  ];
+  const MINI_MEMORY_SYMBOLS = ["⭐","🌙","💎"];
+  let astraMemoryTarget = -1;
+  let astraMemoryShown = false;
+  function addAstraDiary(note) {
+    st.astraDiary = Array.isArray(st.astraDiary) ? st.astraDiary : [];
+    st.astraDiary.push({text:note,date:new Date().toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});
+    st.astraDiary = st.astraDiary.slice(-30);
+    save();
+  }
+  function renderAstraExtras() {
+    const outfitBox=document.getElementById("astra-wardrobe");
+    if(outfitBox) {
+      outfitBox.innerHTML=ASTRA_OUTFITS.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraOutfit===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'outfit\',\''+x.id+'\')">'+(st.astraOutfit===x.id?"Выбрано ✓":x.price===0||st.ownedAstraOutfits?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("")+
+      ASTRA_ACCESSORIES.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraAccessory===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'accessory\',\''+x.id+'\')">'+(st.astraAccessory===x.id?"Выбрано ✓":x.price===0||st.ownedAstraAccessories?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("");
+    }
+    const room=document.getElementById("astra-room-items");
+    if(room)room.innerHTML='🪟 '+(st.astraRoomItems||[]).map(id=>{const x=ASTRA_ROOM.find(a=>a.id===id);return x?'<span title="'+x.name+'">'+x.ico+'</span>':""}).join(" ")+' 🧸';
+    const shop=document.getElementById("astra-room-shop");
+    if(shop)shop.innerHTML=ASTRA_ROOM.map(x=>{const owned=(st.astraRoomItems||[]).includes(x.id);return '<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(owned?"Уже в комнате":x.price+" ⭐")+'</span><button class="btn btn-s" '+(owned?"disabled":"onclick=\"buyAstraRoomItem('"+x.id+"')\"")+'>'+(owned?"Куплено ✓":"Купить")+'</button></div>'}).join("");
+    const diary=document.getElementById("astra-diary");
+    if(diary)diary.innerHTML=(st.astraDiary||[]).length?st.astraDiary.slice().reverse().map(x=>'<div class="astra-diary-entry"><span style="color:var(--gold)">'+x.date+'</span><br>'+x.text+'</div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Пока записей нет. Проведите время вместе с Астрой!</p>';
+    applyAstraEvolution();
+  }
+  function chooseAstraStyle(type,id) {
+    const data=type==="outfit"?ASTRA_OUTFITS:ASTRA_ACCESSORIES;
+    const ownedKey=type==="outfit"?"ownedAstraOutfits":"ownedAstraAccessories";
+    const list=Array.isArray(st[ownedKey])?st[ownedKey]:(st[ownedKey]=["default","none"]);
+    const item=data.find(x=>x.id===id);if(!item)return;
+    if(!list.includes(id)){if(st.stars<item.price)return alert("Не хватает звёзд!");st.stars-=item.price;list.push(id);}
+    if(type==="outfit")st.astraOutfit=id;else st.astraAccessory=id;
+    addAstraDiary(type==="outfit"?"Астра примерила стиль «"+item.name+"».":"Астра получила аксессуар «"+item.name+"».");
+    save();renderAstraExtras();
+  }
+  function buyAstraRoomItem(id) {
+    const item=ASTRA_ROOM.find(x=>x.id===id);if(!item||(st.astraRoomItems||[]).includes(id))return;
+    if(st.stars<item.price)return alert("Не хватает звёзд!");
+    st.stars-=item.price;st.astraRoomItems.push(id);addXP(8);
+    addAstraDiary("В комнате Астры появился предмет: "+item.name+".");
+    save();renderAstraExtras();
+  }
+  function applyAstraEvolution() {
+    const points=Number(st.astraBond)||0,trust=Number(st.astraTrust)||0;
+    let stage=1,name="Обычная форма",emoji="🐾",filter="none";
+    if(points>=600&&trust>=90){stage=4;name="Звёздная форма";emoji="🌟";filter="brightness(1.2) saturate(1.35) drop-shadow(0 0 9px #ffe58a)";}
+    else if(points>=300&&trust>=75){stage=3;name="Лунная форма";emoji="🌙";filter="hue-rotate(160deg) saturate(1.25)";}
+    else if(points>=100&&trust>=60){stage=2;name="Сияющая форма";emoji="✨";filter="brightness(1.12) saturate(1.2)";}
+    const outfit=ASTRA_OUTFITS.find(x=>x.id===st.astraOutfit)||ASTRA_OUTFITS[0];
+    const sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label"),accessory=document.getElementById("pet-accessory-display");
+    if(sprite)sprite.style.filter=[filter,outfit.filter].filter(x=>x!=="none").join(" ")||"none";
+    if(label)label.innerText=emoji+" Астра • "+name;
+    const acc=ASTRA_ACCESSORIES.find(x=>x.id===st.astraAccessory)||ASTRA_ACCESSORIES[0];
+    if(accessory)accessory.innerText=acc.id==="none"?"":acc.ico;
+    if(stage>(Number(st.astraEvolutionSeen)||1)){st.astraEvolutionSeen=stage;st.mail.push({id:"astra_evo_"+stage,title:"✨ Новая форма Астры!",text:"Астра открыла форму «"+name+"» благодаря вашей дружбе!",reward:stage*20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});st.astraDiary.push({text:"Астра открыла новую форму: "+name+"!",date:new Date().toLocaleString("ru-RU")});}
+    else st.astraEvolutionSeen=Math.max(Number(st.astraEvolutionSeen)||1,stage);
+  }
+  function renderAstraMiniState() {
+    const today=new Date().toDateString();
+    if(st.miniGameDate!==today){st.miniGameDate=today;st.miniGameClaims={};}
+  }
+  function finishAstraMiniGame(id,reward,message) {
+    renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    st.miniGameClaims[id]=true;st.stars+=reward;addXP(8);save();
+    const out=document.getElementById("astra-mini-result");if(out)out.innerText=message+" +"+reward+" ⭐";
+  }
+  function playAstraMiniGame(id,choice) {
+    renderAstraMiniState();
+    if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    if(id==="catch"){const reward=8+Math.floor(Math.random()*8);finishAstraMiniGame(id,reward,"🌟 Ты поймала звезду!");}
+    if(id==="mood"){const target=(new Date().getDate()+new Date().getMonth())%3;const good=Number(choice)===target;finishAstraMiniGame(id,good?15:5,good?"💗 Ты угадала настроение!":"Астра всё равно благодарит за игру!");}
+  }
+  function showAstraMemorySymbol() {
+    renderAstraMiniState();
+    if(st.miniGameClaims.memory)return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    astraMemoryTarget=(new Date().getDate()*7+new Date().getMonth())%3;astraMemoryShown=true;
+    const el=document.getElementById("memory-game-prompt");if(el)el.innerText="Запомни: "+MINI_MEMORY_SYMBOLS[astraMemoryTarget];
+  }
+  function guessAstraMemory(choice) {
+    if(!astraMemoryShown)return alert("Сначала нажми «Показать символ»!");
+    astraMemoryShown=false;
+    const good=Number(choice)===astraMemoryTarget;
+    const el=document.getElementById("memory-game-prompt");if(el)el.innerText=good?"Верно! 🎉":"Не угадала — попробуй завтра!";
+    finishAstraMiniGame("memory",good?20:5,good?"🧠 Отличная память!":"Хорошая попытка!");
+  }
+
   function ensureWelcomeMail() {
     if(st.mailWelcomeSent)return;
     st.mailWelcomeSent=true;
@@ -1473,6 +1628,7 @@
   }
   ensureWelcomeMail();
 
+  renderAstraMiniState();
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
