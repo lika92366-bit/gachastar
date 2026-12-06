@@ -538,6 +538,13 @@
         </div>
         <b style="color:var(--gold);">Админ</b>
       </div>
+      <div class="item" style="align-items:center;">
+        <div style="display:flex;align-items:center;">
+          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);">♫</div>
+          <div><div style="font-weight:bold;font-size:13px;">Администратор</div><div style="font-size:11px;color:var(--gold);">@phantilios</div></div>
+        </div>
+        <b style="color:var(--gold);">Админ по мелодиям</b>
+      </div>
       <div id="admin-tools" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:13px;background:var(--card2);">
         <div style="font-weight:bold;text-align:center;color:var(--gold);">️ СЕКРЕТНЫЙ АДМИНСКИЙ УГОЛОК</div>
         <p style="font-size:11px;text-align:center;color:var(--muted);margin:7px 0;">Ежедневный сюрприз только для администратора.</p>
@@ -973,7 +980,7 @@
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@snickersj1" ? " Создатель GachaStar" : TELEGRAM_USERNAME.toLowerCase() === "@phantilios" ? " Админ по мелодиям" : "️ Администратор GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
     }).catch(()=>{});
   }
 
@@ -1006,7 +1013,7 @@
   }
 
   function isGachaStaff() {
-    return ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
+    return ["@snickersj1", "@vitsii10", "@phantilios"].includes(TELEGRAM_USERNAME.toLowerCase());
   }
   function toggleAdminInvisible() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
@@ -1160,7 +1167,7 @@
     document.getElementById("p-username").innerText = TELEGRAM_USERNAME;
     const adminTools = document.getElementById("admin-tools");
     if (adminTools) {
-      const isAdmin = ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
+      const isAdmin = ["@snickersj1", "@vitsii10", "@phantilios"].includes(TELEGRAM_USERNAME.toLowerCase());
       adminTools.style.display = isAdmin ? "block" : "none";
       const today = new Date().toISOString().slice(0, 10);
       const claimed = st.adminGiftDate === today;
@@ -1196,7 +1203,7 @@
 
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     document.getElementById("p-ava-img").src = TELEGRAM_AVATAR || f.img;
-    const staffUser = ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
+    const staffUser = ["@snickersj1", "@vitsii10", "@phantilios"].includes(TELEGRAM_USERNAME.toLowerCase());
     document.getElementById("p-ava-img").style.border = staffUser && st.adminFrame ? "3px solid #f5c451" : "";
     document.getElementById("p-ava-img").style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";
     document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit;
