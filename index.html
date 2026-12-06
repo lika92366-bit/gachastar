@@ -2856,7 +2856,7 @@
     if(type==="hero"){
       const h=HEROES[Math.floor(Math.random()*HEROES.length)];
       const choices=[h,...HEROES.filter(x=>x.id!==h.id).sort(()=>Math.random()-.5).slice(0,4)].sort(()=>Math.random()-.5);
-      area.innerHTML="<p style='margin:10px 0;text-align:center;font-weight:bold'>Кто изображён на силуэте?</p><div style='display:flex;justify-content:center;align-items:center;min-height:190px;margin:8px 0'><img id='mini-hero-silhouette' src='"+h.img+"' alt='Силуэт персонажа' style='width:180px;height:190px;object-fit:contain;filter:brightness(0) saturate(0);transition:filter .25s'></div><div class='hub-grid' id='mini-hero-choices'>"+choices.map(x=>"<button class='hub-btn' onclick='answerHeroGuess("+JSON.stringify(x.id===h.id)+","+JSON.stringify(h.id)+")'>"+x.n+"</button>").join("")+"</div><p id='mini-hero-feedback' style='text-align:center;font-size:12px;color:var(--muted);margin-top:10px'>Выбери правильный ответ.</p>";
+      area.innerHTML="<p style='margin:10px 0;text-align:center;font-weight:bold'>Кто изображён на силуэте?</p><div style='display:flex;justify-content:center;align-items:center;min-height:190px;margin:8px 0'><img id='mini-hero-silhouette' src='"+h.img+"' alt='Силуэт персонажа' style='width:180px;height:190px;object-fit:contain;filter:brightness(.48) saturate(.35) contrast(.85);transition:filter .25s'></div><div class='hub-grid' id='mini-hero-choices'>"+choices.map(x=>"<button class='hub-btn' onclick='answerHeroGuess("+JSON.stringify(x.id===h.id)+","+JSON.stringify(h.id)+")'>"+x.n+"</button>").join("")+"</div><p id='mini-hero-feedback' style='text-align:center;font-size:12px;color:var(--muted);margin-top:10px'>Выбери правильный ответ.</p>";
       miniCurrentAnswer=h.id;
     }else if(type==="quiz"){
       const q=MINI_QUESTIONS[Math.floor(Math.random()*MINI_QUESTIONS.length)];
@@ -2875,15 +2875,13 @@
   }
   function answerHeroGuess(correct,heroId){
     const area=document.getElementById("mini-game-area");if(!area)return;
-    const feedback=document.getElementById("mini-hero-feedback");
-    if(!correct){
-      if(feedback)feedback.innerText="Не угадал! Попробуй ещё раз — силуэт не исчезнет.";
-      return;
-    }
     const hero=HEROES.find(h=>h.id===heroId);if(!hero)return;
-    answerMiniGame(true);
-    const reward=area.innerHTML;
-    area.innerHTML=reward+"<div style='text-align:center;margin-top:12px'><img src='"+hero.img+"' alt='"+hero.n+"' style='width:180px;height:190px;object-fit:contain'><b style='display:block;color:var(--gold);margin-top:5px'>Это "+hero.n+"!</b></div>";
+    if(correct){
+      answerMiniGame(true);
+      area.innerHTML+="<div style='text-align:center;margin-top:12px'><img src='"+hero.img+"' alt='"+hero.n+"' style='width:180px;height:190px;object-fit:contain'><b style='display:block;color:var(--gold);margin-top:5px'>Верно! Это "+hero.n+"!</b></div>";
+    }else{
+      area.innerHTML="<p style='text-align:center;margin:12px 0;color:var(--muted)'>Попытка использована! Правильный ответ: <b>"+hero.n+"</b>.</p><div style='text-align:center'><img src='"+hero.img+"' alt='"+hero.n+"' style='width:180px;height:190px;object-fit:contain'></div><p style='text-align:center;font-size:12px;color:var(--muted)'>В следующий раз получится!</p>";
+    }
   }
   function answerMemoryGame(){
     const input=document.getElementById("memory-answer");if(!input)return;
