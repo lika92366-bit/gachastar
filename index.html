@@ -610,6 +610,194 @@
   #t-more .more-list .more-heading { font-size:13px !important; }
   #t-more .more-list .more-bottom small { font-size:10px !important; }
 }
+
+/* GachaStar: mixed featured + compact cards in the More section */
+#t-more { padding-bottom:100px !important; }
+#t-more .more-list {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:0 !important;
+  width:100% !important;
+  margin-top:10px !important;
+}
+#t-more .more-featured {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:10px !important;
+  width:100% !important;
+}
+#t-more .more-wide,
+#t-more .more-tile {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  margin:0 !important;
+  color:#fff !important;
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,59,48,.2) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  cursor:pointer !important;
+  -webkit-tap-highlight-color:transparent !important;
+  transition:transform .18s ease,background .18s ease !important;
+}
+#t-more .more-wide {
+  width:100% !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:0 !important;
+  padding:14px 16px !important;
+  border-radius:24px !important;
+  text-align:left !important;
+}
+#t-more .more-icon {
+  position:relative !important;
+  display:flex !important;
+  flex-shrink:0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:linear-gradient(145deg,#ff526d 0%,#d91e45 42%,#741329 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 6px 16px rgba(255,59,48,.3) !important;
+  line-height:1 !important;
+}
+#t-more .more-icon::after {
+  content:"✦" !important;
+  position:absolute !important;
+  top:-7px !important;
+  right:-7px !important;
+  color:#ff9bad !important;
+  font-size:13px !important;
+  text-shadow:0 0 7px rgba(255,80,120,.8) !important;
+}
+#t-more .more-icon-large {
+  width:56px !important;
+  height:56px !important;
+  min-width:56px !important;
+  flex:0 0 56px !important;
+  border-radius:18px !important;
+  font-size:27px !important;
+}
+#t-more .more-info {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin-left:14px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  text-align:left !important;
+}
+#t-more .more-category {
+  display:block !important;
+  margin:0 0 3px !important;
+  color:#ff657e !important;
+  font-size:10px !important;
+  font-weight:800 !important;
+  letter-spacing:.08em !important;
+  line-height:1.2 !important;
+}
+#t-more .more-heading {
+  display:block !important;
+  margin:0 !important;
+  color:#fff !important;
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.2 !important;
+  text-align:left !important;
+  overflow-wrap:anywhere !important;
+}
+#t-more .more-description {
+  display:block !important;
+  margin-top:4px !important;
+  color:rgba(255,255,255,.52) !important;
+  font-size:12px !important;
+  line-height:1.25 !important;
+  font-weight:400 !important;
+}
+#t-more .more-arrow {
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  flex:0 0 34px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  margin-left:10px !important;
+  border-radius:50% !important;
+  background:rgba(255,255,255,.08) !important;
+  color:rgba(255,255,255,.9) !important;
+  font-size:27px !important;
+  font-weight:400 !important;
+  line-height:1 !important;
+}
+#t-more .more-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  width:100% !important;
+  margin-top:10px !important;
+}
+#t-more .more-tile {
+  width:100% !important;
+  min-height:154px !important;
+  padding:14px !important;
+  border-radius:24px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  align-items:flex-start !important;
+  text-align:left !important;
+}
+#t-more .more-icon-small {
+  width:52px !important;
+  height:52px !important;
+  min-width:52px !important;
+  flex:0 0 52px !important;
+  border-radius:16px !important;
+  font-size:25px !important;
+}
+#t-more .more-tile .more-heading {
+  margin-top:12px !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+  line-height:1.2 !important;
+}
+#t-more .more-tile-bottom {
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin-top:4px !important;
+  gap:6px !important;
+}
+#t-more .more-tile-bottom small {
+  display:block !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  color:rgba(255,255,255,.52) !important;
+  font-size:11px !important;
+  line-height:1.25 !important;
+  font-weight:400 !important;
+  overflow-wrap:anywhere !important;
+}
+#t-more .more-tile .more-arrow {
+  width:28px !important;
+  height:28px !important;
+  min-width:28px !important;
+  flex:0 0 28px !important;
+  margin-left:0 !important;
+  font-size:23px !important;
+}
+#t-more .more-wide:active,
+#t-more .more-tile:active {
+  transform:scale(.97) !important;
+  background:rgba(255,255,255,.09) !important;
+}
+@media (max-width:350px) {
+  #t-more .more-wide { padding:12px !important; }
+  #t-more .more-icon-large { width:50px !important;height:50px !important;min-width:50px !important;flex-basis:50px !important; }
+  #t-more .more-tile { min-height:145px !important;padding:11px !important; }
+}
 </style>
 </head>
 <body>
@@ -967,46 +1155,69 @@
       <div class="title"> ДОПОЛНИТЕЛЬНО</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Статистика и настройки проекта.</p>
       <div class="more-list">
-        <button class="hub-btn more-item" type="button" onclick="go('top')">
-          <span class="more-icon">🏆</span>
-          <b class="more-heading">Рейтинг</b>
-          <span class="more-bottom"><small>Лучшие игроки</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('staff')">
-          <span class="more-icon">👑</span>
-          <b class="more-heading">Админы и создатели</b>
-          <span class="more-bottom"><small>Команда GachaStar</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('shop')">
-          <span class="more-icon">🛍️</span>
-          <b class="more-heading">Магазин</b>
-          <span class="more-bottom"><small>Покупки за звёзды</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('mailbox')">
-          <span class="more-icon">✉️</span>
-          <b class="more-heading">Почтовый ящик</b>
-          <span class="more-bottom"><small>Письма и подарки</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('customize')">
-          <span class="more-icon">🎨</span>
-          <b class="more-heading">Оформление профиля</b>
-          <span class="more-bottom"><small>Рамки и фоны</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('characters')">
-          <span class="more-icon">✦</span>
-          <b class="more-heading">Персонажи</b>
-          <span class="more-bottom"><small>Истории, занятия и дружба со всеми</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('studio')">
-          <span class="more-icon">📸</span>
-          <b class="more-heading">Фотостудия</b>
-          <span class="more-bottom"><small>Создавай кадры с героями</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
-        <button class="hub-btn more-item" type="button" onclick="go('bonds')">
-          <span class="more-icon">♡</span>
-          <b class="more-heading">Связи персонажей</b>
-          <span class="more-bottom"><small>Дружба и совместные моменты</small><span class="more-arrow" aria-hidden="true">›</span></span>
-        </button>
+        <div class="more-featured">
+          <button class="more-wide" type="button" onclick="go('top')">
+            <span class="more-icon more-icon-large">🏆</span>
+            <span class="more-info">
+              <span class="more-category">ТОП</span>
+              <span class="more-heading">Рейтинг</span>
+              <span class="more-description">Лучшие игроки</span>
+            </span>
+            <span class="more-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="more-wide" type="button" onclick="go('staff')">
+            <span class="more-icon more-icon-large">👑</span>
+            <span class="more-info">
+              <span class="more-category">КОМАНДА</span>
+              <span class="more-heading">Админы и создатели</span>
+              <span class="more-description">Команда GachaStar</span>
+            </span>
+            <span class="more-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="more-wide" type="button" onclick="go('shop')">
+            <span class="more-icon more-icon-large">🛍️</span>
+            <span class="more-info">
+              <span class="more-category">ЗВЁЗДЫ</span>
+              <span class="more-heading">Магазин</span>
+              <span class="more-description">Покупки за звёзды</span>
+            </span>
+            <span class="more-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="more-grid">
+          <button class="more-tile" type="button" onclick="go('mailbox')">
+            <span class="more-icon more-icon-small">✉️</span>
+            <span class="more-heading">Почтовый ящик</span>
+            <span class="more-tile-bottom"><small>Письма и подарки</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+
+          <button class="more-tile" type="button" onclick="go('customize')">
+            <span class="more-icon more-icon-small">🎨</span>
+            <span class="more-heading">Оформление профиля</span>
+            <span class="more-tile-bottom"><small>Рамки и фоны</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+
+          <button class="more-tile" type="button" onclick="go('characters')">
+            <span class="more-icon more-icon-small">✦</span>
+            <span class="more-heading">Персонажи</span>
+            <span class="more-tile-bottom"><small>Истории, занятия и дружба со всеми</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+
+          <button class="more-tile" type="button" onclick="go('studio')">
+            <span class="more-icon more-icon-small">📸</span>
+            <span class="more-heading">Фотостудия</span>
+            <span class="more-tile-bottom"><small>Создавай кадры с героями</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+
+          <button class="more-tile" type="button" onclick="go('bonds')">
+            <span class="more-icon more-icon-small">♡</span>
+            <span class="more-heading">Связи персонажей</span>
+            <span class="more-tile-bottom"><small>Дружба и совместные моменты</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+        </div>
       </div>
     </div>
 
