@@ -269,6 +269,13 @@
     .bond-hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
     .bond-hero-row img{width:72px;height:88px;object-fit:contain}
     .bond-story{padding:10px;border-radius:10px;background:var(--card2);font-size:12px;text-align:center;color:#fff;margin-top:10px}
+    .phone-chat{height:300px;overflow-y:auto;background:#100707;border:1px solid #612020;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+    .phone-msg{max-width:82%;padding:9px 11px;border-radius:12px;background:#302020;color:#fff;font-size:12px;overflow-wrap:anywhere;align-self:flex-start}
+    .phone-msg.mine{align-self:flex-end;background:#762525}
+    .phone-msg small{display:block;color:#ffb5b5;font-size:9px;margin-bottom:3px}
+    .phone-compose{display:flex;gap:7px;align-items:stretch}
+    .phone-compose textarea{flex:1;min-width:0;min-height:42px;max-height:90px;resize:vertical;background:#160909;color:#fff;border:1px solid #8e2929;border-radius:9px;padding:9px;font:inherit;font-size:12px}
+    .phone-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   </style>
 </head>
 <body>
@@ -712,6 +719,7 @@
         <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец и её комнаты</small></button>
         <button class="hub-btn" onclick="go('studio')"><span>📸</span><b>Фотостудия</b><small>Создавай кадры с героями</small></button>
         <button class="hub-btn" onclick="go('bonds')"><span>♡</span><b>Связи персонажей</b><small>Дружба и совместные моменты</small></button>
+        <button class="hub-btn" onclick="go('phone')"><span>▣</span><b>Телефон персонажей</b><small>Их личные переписки</small></button>
       </div>
     </div>
 
@@ -795,6 +803,8 @@
       <div id="bond-history"></div>
     </div>
   </div>
+
+  <div id="t-phone" class="tab"><div class="card"><div class="title">ТЕЛЕФОН ПЕРСОНАЖЕЙ</div><p style="font-size:11px;color:var(--muted);text-align:center">Выбери двух открытых героев и переписывайся от их имени.</p><div class="phone-pair"><select id="phone-first" class="bond-select" onchange="setPhonePair()"></select><select id="phone-second" class="bond-select" onchange="setPhonePair()"></select></div><div id="phone-chat" class="phone-chat"></div><div class="phone-compose"><textarea id="phone-input" maxlength="240" placeholder="Напиши сообщение..."></textarea><button class="btn btn-s" onclick="sendPhoneMessage()">Отправить</button></div><p style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px">После сообщения второй персонаж ответит автоматически.</p></div></div>
 
   <div id="t-shop" class="tab">
     <div class="card">
@@ -895,6 +905,8 @@
     characterBonds: raw.characterBonds && typeof raw.characterBonds === "object" ? raw.characterBonds : {},
     characterBondDaily: raw.characterBondDaily && typeof raw.characterBondDaily === "object" ? raw.characterBondDaily : {},
     characterBondPair: Array.isArray(raw.characterBondPair) ? raw.characterBondPair : [],
+    phonePair: Array.isArray(raw.phonePair) ? raw.phonePair : [],
+    phoneChats: raw.phoneChats && typeof raw.phoneChats === "object" ? raw.phoneChats : {},
     decors: Array.isArray(raw.decors) ? raw.decors : ["weed"],
     fgt: raw.fgt || "luni",
     bp: raw.bp || {},
@@ -2816,13 +2828,49 @@
     alert(a.n+" и "+b.n+" стали немного ближе! +10 к дружбе ♡");
   }
 
+
+  function phoneChatKey(a,b) { return [a,b].sort().join("__"); }
+  function getPhonePair() {
+    const owned=HEROES.filter(h=>st.unl.includes(h.id)),saved=Array.isArray(st.phonePair)?st.phonePair:[];
+    const a=owned.find(h=>h.id===saved[0])||owned[0],b=owned.find(h=>h.id===saved[1]&&h.id!==a?.id)||owned.find(h=>h.id!==a?.id);
+    return [a,b].filter(Boolean);
+  }
+  function setPhonePair() {
+    const a=document.getElementById("phone-first")?.value,b=document.getElementById("phone-second")?.value;
+    if(!a||!b||a===b)return renderCharacterPhone();
+    st.phonePair=[a,b];save();renderCharacterPhone();
+  }
+  function phoneEscape(value) { return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
+  function renderCharacterPhone() {
+    const first=document.getElementById("phone-first"),second=document.getElementById("phone-second"),chat=document.getElementById("phone-chat");
+    if(!first||!second||!chat)return;
+    const owned=HEROES.filter(h=>st.unl.includes(h.id));
+    if(owned.length<2){first.innerHTML=second.innerHTML="";chat.innerHTML='<div class="phone-msg">Открой ещё одного персонажа, чтобы начать переписку.</div>';return;}
+    const [a,b]=getPhonePair(),options=owned.map(h=>'<option value="'+h.id+'">'+phoneEscape(h.n)+'</option>').join("");
+    first.innerHTML=options;second.innerHTML=options;first.value=a.id;second.value=b.id;
+    const messages=(st.phoneChats||{})[phoneChatKey(a.id,b.id)]||[];
+    chat.innerHTML=messages.length?messages.map(m=>'<div class="phone-msg '+(m.from===a.id?'mine':'')+'"><small>'+phoneEscape(m.name||"Персонаж")+'</small>'+phoneEscape(m.text)+'</div>').join(""):'<div class="phone-msg">Чат пока пустой. Напиши первое сообщение!</div>';
+    chat.scrollTop=chat.scrollHeight;
+  }
+  function sendPhoneMessage() {
+    const [a,b]=getPhonePair(),input=document.getElementById("phone-input");
+    if(!a||!b)return alert("Нужно открыть двух персонажей.");
+    const message=(input?.value||"").trim();if(!message)return;
+    const key=phoneChatKey(a.id,b.id);st.phoneChats=st.phoneChats||{};
+    st.phoneChats[key]=Array.isArray(st.phoneChats[key])?st.phoneChats[key]:[];
+    st.phoneChats[key].push({from:a.id,name:a.n,text:message,date:Date.now()});
+    const replies=["Хаха, правда? Расскажи ещё!","О, я тебя слушаю.","Ахах, вот это новости!","Согласен, звучит интересно.","Подожди, а что было дальше?","Хорошо, давай так и сделаем!","Ты всегда умеешь меня удивить.","Кстати, я тоже об этом думал."];
+    st.phoneChats[key].push({from:b.id,name:b.n,text:replies[Math.floor(Math.random()*replies.length)],date:Date.now()+1});
+    st.phoneChats[key]=st.phoneChats[key].slice(-100);input.value="";save();renderCharacterPhone();
+  }
+
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more",phone:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
@@ -2834,6 +2882,7 @@
     if (id === "astra") renderAstraExtras();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
+    if (id === "phone") renderCharacterPhone();
   }
 
   loadCommunityUpdates();
