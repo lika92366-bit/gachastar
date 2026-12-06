@@ -687,6 +687,9 @@
         <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
         <button class="hub-btn" onclick="go('staff')"><span>👑</span><b>Админы и создатели</b><small>Команда GachaStar</small></button>
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
+        <button class="hub-btn" onclick="go('mailbox')"><span>✉️</span><b>Почтовый ящик</b><small>Письма и подарки</small></button>
+        <button class="hub-btn" onclick="go('customize')"><span>🎨</span><b>Оформление профиля</b><small>Рамки и фоны</small></button>
+        <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец и её комнаты</small></button>
       </div>
     </div>
 
@@ -719,24 +722,20 @@
       <button class="btn" id="mystery-gift-btn" onclick="claimMysteryGift()">Открыть коробочку</button>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> ПОЧТОВЫЙ ЯЩИК</div>
-      <div id="mailbox-list"></div>
-    </div>
-    <div class="feature-card">
       <div class="feature-title">️ КАЛЕНДАРЬ ВХОДА</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду, На 7-й день — большой подарок!</p>
       <div class="calendar-grid" id="login-calendar"></div>
       <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
       <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
     </div>
-    <div class="feature-card">
-      <div class="feature-title"> ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды, Выбранное оформление увидят в твоём профиле.</p>
-      <div class="cosmetic-grid" id="cosmetic-shop"></div>
     </div>
-    <div class="card" style="margin-top:16px">
-      <button class="hub-btn" style="width:100%;min-height:74px" onclick="go('astra')"><span></span><b>Астра</b></button>
-    </div>
+
+  <div id="t-mailbox" class="tab">
+    <div class="card"><div class="title">✉️ ПОЧТОВЫЙ ЯЩИК</div><p style="font-size:11px;color:var(--muted);text-align:center">Здесь появляются письма и подарки для тебя.</p><div id="mailbox-list"></div></div>
+  </div>
+
+  <div id="t-customize" class="tab">
+    <div class="card"><div class="title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div><p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p><div class="cosmetic-grid" id="cosmetic-shop"></div></div>
   </div>
 
   <div id="t-shop" class="tab">
@@ -2650,7 +2649,7 @@
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
