@@ -104,10 +104,12 @@
     .pet-hunger-head { display:flex; justify-content:space-between; gap:8px; }
     .pet-hunger-track { height:8px; background:#130f26; border-radius:8px; overflow:hidden; margin-top:5px; }
     .pet-hunger-fill { height:100%; width:100%; background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e); transition:width .3s ease; }
-    .pet-walker { position:absolute; z-index:2; bottom:0; left:calc(50% - 90px); width:180px; height:315px; transition:none; animation:none; transform:none; }
+    .pet-walker { position:absolute; z-index:2; bottom:0; left:2%; width:180px; height:315px; transition:left .45s ease; animation:astraPatrol 18s ease-in-out infinite; transform-origin:center bottom; }
     .pet-sprite { width:180px; height:315px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/%D0%90%D1%81%D1%82%D1%80%D0%B0.jpg"); background-size:contain; background-position:center bottom; background-repeat:no-repeat; animation:none; }
     @keyframes astraSteps { 0%,100% { background-position:0% center; } }
-    @keyframes astraPatrol { 0% { left:2%; transform:scaleX(1); } 46% { left:60%; transform:scaleX(1); } 50% { left:60%; transform:scaleX(-1); } 96% { left:2%; transform:scaleX(-1); } 100% { left:2%; transform:scaleX(1); } }
+    @keyframes astraPatrol { 0% { left:2%; transform:scaleX(1); } 46% { left:calc(98% - 180px); transform:scaleX(1); } 50% { left:calc(98% - 180px); transform:scaleX(-1); } 96% { left:2%; transform:scaleX(-1); } 100% { left:2%; transform:scaleX(1); } }
+    @keyframes astraWalkBob { from { transform:translateY(0) rotate(-1deg); } to { transform:translateY(-3px) rotate(1deg); } }
+    .pet-walker:not(.paused):not(.eating):not(.happy):not(.hugging):not(.playing) .pet-sprite { animation:astraWalkBob .42s ease-in-out infinite alternate; }
     .pet-speech { position:absolute; z-index:4; left:50%; top:8px; transform:translateX(-50%); background:#fff; color:#24183e; border-radius:10px; padding:5px 9px; font-size:11px; font-weight:bold; white-space:nowrap; box-shadow:0 2px 7px rgba(0,0,0,.25); }
     .pet-speech:empty { display:none; }
     .pet-speech.angry { color:#a11b3e; background:#fff0f3; }
@@ -115,7 +117,9 @@
     .pet-scene.feeding .pet-food { animation:astraCatch .85s ease-in forwards; }
     @keyframes astraCatch { 0% { opacity:1; top:0; } 75% { opacity:1; top:48px; } 100% { opacity:0; top:58px; } }
     .pet-walker.paused { animation-play-state:paused; }
-    .pet-walker.eating, .pet-walker.happy { left:calc(50% - 70px); }
+    .pet-walker.eating, .pet-walker.happy { left:calc(50% - 70px); animation:none; }
+    .pet-walker.hugging { animation:astraHug .55s ease-in-out infinite alternate; }
+    .pet-walker.playing { animation:petPlay .35s ease-in-out infinite alternate; }
     .pet-walker.angry .pet-sprite { animation:none; background-position:33.333% center; }
     .pet-walker.eating .pet-sprite { animation:none; background-position:66.667% center; }
     .pet-walker.happy .pet-sprite { animation:none; background-position:100% center; }
