@@ -992,6 +992,24 @@
 #t-gacha .gacha-history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.055);color:#fff}
 #t-gacha .gacha-history-item span{font-size:10px;color:#eac67e;white-space:nowrap}
 @media(max-width:380px){#t-gacha .gacha-stat-pills{gap:5px}#t-gacha .gacha-stat-pill{font-size:10px;padding:8px 2px}#t-gacha .gacha-img-box{width:148px;height:148px}}
+
+/* Companion room: selected character art, responsive roster and safe top spacing */
+body{padding:64px 12px 82px!important}
+#t-prof .pet-switcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;width:100%;padding:4px 0 8px!important}
+#t-prof .pet-switch-btn{flex:initial!important;width:100%!important;min-width:0!important;max-width:none!important;padding:7px 2px!important;gap:4px!important;border-radius:13px!important;overflow:hidden!important}
+#t-prof .pet-switch-btn img{display:block;width:38px!important;height:43px!important;max-width:100%;object-fit:contain}
+#t-prof .pet-switch-btn span{display:block;width:100%;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:center;font-size:clamp(8px,2.55vw,10px)!important;line-height:1.15;letter-spacing:-.15px}
+#t-prof .pet-sprite{position:relative!important;background-image:none!important;background:none!important}
+#t-prof .pet-sprite-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 7px rgba(0,0,0,.25));transition:transform .28s ease,filter .28s ease}
+#t-prof .pet-pose-mark{position:absolute;z-index:7;right:5px;top:6px;min-width:25px;min-height:25px;display:grid;place-items:center;font-size:25px;line-height:1;filter:drop-shadow(0 2px 4px #0009);pointer-events:none}
+#t-prof .pet-pose-mark:empty{display:none}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).sleeping .pet-sprite-image{transform:rotate(-10deg) translateY(9px) scale(.83);filter:brightness(.82) saturate(.72) drop-shadow(0 6px 6px #0007)}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).tired .pet-sprite-image{transform:rotate(-5deg) translateY(7px) scale(.92);filter:brightness(.82) saturate(.7)}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).eating .pet-sprite-image{transform:translateY(-3px) scale(1.035)}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).happy .pet-sprite-image,#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).hugging .pet-sprite-image{transform:translateY(-7px) scale(1.06) rotate(2deg);filter:brightness(1.08) saturate(1.12)}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).playing .pet-sprite-image{transform:translateY(-7px) scale(1.07) rotate(-3deg)}
+#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).angry .pet-sprite-image,#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).overfed .pet-sprite-image{transform:rotate(-2deg) scale(1.025);filter:saturate(1.35) contrast(1.08) drop-shadow(0 0 8px #f0445580)}
+@media(max-width:360px){#t-prof .pet-switcher{gap:4px!important}#t-prof .pet-switch-btn{padding:6px 1px!important}#t-prof .pet-switch-btn img{width:33px!important;height:39px!important}#t-prof .pet-switch-btn span{font-size:8px!important}}
 </style>
 </head>
 <body>
@@ -1044,7 +1062,7 @@
 
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp"></span><span class="room-plant"></span><span class="room-rug"></span>
-        <div class="pet-bed" id="pet-bed" aria-hidden="true"><span class="pet-bed-pillow"></span><span class="pet-bed-blanket"></span></div><div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Питомец"></div></div>
+        <div class="pet-bed" id="pet-bed" aria-hidden="true"><span class="pet-bed-pillow"></span><span class="pet-bed-blanket"></span></div><div class="pet-walker" id="pet-walker" data-pet-id="luni"><div class="pet-sprite" id="pet-sprite"><img class="pet-sprite-image" id="pet-sprite-image" src="Луни.jpg" alt="Луни"><span class="pet-pose-mark" id="pet-pose-mark" aria-hidden="true"></span></div></div>
         <span class="pet-accessory-display" id="pet-accessory-display"></span>
         <span class="pet-evolution-label" id="pet-evolution-label">Питомец • обычная форма</span>
         <div class="pet-food" id="pet-food"></div>
@@ -2096,7 +2114,7 @@
 
   function applyAstraMood() {
     const walker=document.getElementById("pet-walker"); if(!walker)return;
-    if(["eating","happy","hugging","playing","hit-reaction"].some(c=>walker.classList.contains(c)))return;
+    if(["eating","happy","hugging","playing","hit-reaction"].some(c=>walker.classList.contains(c))){updateCompanionSpriteVisual();return;}
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
     const now=Date.now(),name=currentPetName(),state=getCurrentPetState();
     if(state.overfedUntil>now){walker.classList.add("paused","overfed");showPetMessage(name+" обиделась и пока не хочет общаться.",true,true);}
@@ -2106,6 +2124,7 @@
     else if(state.ignoreUntil>now){walker.classList.add("paused","angry");showPetMessage(name+" обижена и пока не хочет общаться…",true,true);}
     else if((Number(st.astraTrust)||0)<=15){walker.classList.add("paused","angry");showPetMessage(name+" пока обижена и осторожничает…",true,true);}
     else {const b=document.getElementById("pet-say");if(b){b.textContent="";b.classList.remove("angry");}}
+    updateCompanionSpriteVisual();
   }
   function updatePetHunger() {
     const now = Date.now();
@@ -3395,23 +3414,71 @@
     if(!st.petPersonalStates[id]) st.petPersonalStates[id]={ignoreUntil:0,hitCooldown:0,overfedUntil:id==="ast"?(Number(st.petOverfedUntil)||0):0};
     return st.petPersonalStates[id];
   }
+  function updateCompanionSpriteVisual(){
+    const pet=getCurrentPet(),walker=document.getElementById("pet-walker"),image=document.getElementById("pet-sprite-image"),mark=document.getElementById("pet-pose-mark"),label=document.getElementById("pet-evolution-label");
+    if(!walker||!image)return;
+    walker.dataset.petId=pet.id;
+    const has=c=>walker.classList.contains(c);
+    let pose="Обычная форма",markText="",imagePath=pet.img;
+    if(has("sleeping")){pose="Спит";markText="💤";}
+    else if(has("eating")){pose="Ест";markText="🍰";}
+    else if(has("angry")||has("overfed")){pose="Злится";markText="💢";}
+    else if(has("tired")){pose="Устала";markText="💤";}
+    else if(has("hugging")){pose="Радуется";markText="💗";}
+    else if(has("happy")){pose="Радуется";markText="♡";}
+    else if(has("playing")){pose="Играет";markText="✨";}
+    if(pet.id==="ast"){
+      const astraPoses={
+        normal:"ChibiChu_Studio_transparent_20261205_080000217_1.png",
+        paused:"ChibiChu_Studio_transparent_20261205_080102558_2.png",
+        tired:"ChibiChu_Studio_transparent_20261205_102557164_1.png",
+        sleeping:"ChibiChu_Studio_transparent_20261205_102641782_3.png",
+        angry:"ChibiChu_Studio_transparent_20261205_102855994_4.png",
+        eating:"ChibiChu_Studio_transparent_20261205_175120786_4.png",
+        happy:"ChibiChu_Studio_transparent_20261205_081249974_4.png",
+        playing:"ChibiChu_Studio_transparent_20261205_081232523_3.png"
+      };
+      const key=has("sleeping")?"sleeping":has("eating")?"eating":has("angry")||has("overfed")?"angry":has("tired")?"tired":has("happy")||has("hugging")?"happy":has("playing")?"playing":has("paused")?"paused":"normal";
+      imagePath="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+astraPoses[key];
+    }else{
+      imagePath="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(pet.img);
+    }
+    const nextSrc=pet.id==="ast"?imagePath:imagePath;
+    if(image.getAttribute("src")!==nextSrc)image.src=nextSrc;
+    image.alt=pet.n+" — "+pose.toLowerCase();
+    if(mark)mark.textContent=pet.id==="ast"?"":markText;
+    if(label)label.textContent=pet.n+" • "+pose;
+    const scene=document.getElementById("pet-scene");
+    if(scene)scene.classList.toggle("bedtime",has("sleeping"));
+  }
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
-    const available=HEROES.filter(h=>h.id==="niks"||h.id==="ast"||st.unl.includes(h.id)||st.companionOwned.includes(h.id)).sort((a,b)=>a.id==="niks"?-1:b.id==="niks"?1:0);
-    if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
-    box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
-    const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
+    const petIds=["niks","luni","kiki","mik"];
+    const available=petIds.map(id=>HEROES.find(h=>h.id===id)).filter(Boolean);
+    if(!available.some(h=>h.id===st.companionId))st.companionId="luni";
+    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
+    const pet=getCurrentPet(),title=document.getElementById("pet-card-title");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
-    if(sprite){if(pet.id==="ast"){sprite.style.removeProperty("background-image");sprite.style.backgroundSize="auto 100%";}else{sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";}sprite.style.backgroundPosition="center bottom";sprite.style.backgroundRepeat="no-repeat";}
-    if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
     if(hungerTitle)hungerTitle.innerText="️ Голод "+pet.n;
     if(fatigueTitle)fatigueTitle.innerText=" Усталость "+pet.n;
     if(fatiguePanelTitle)fatiguePanelTitle.innerText="Насколько "+pet.n+" устал(а)";
-    updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();
+    updateCompanionSpriteVisual();updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();
+  }
+  const petWalkerForVisual=document.getElementById("pet-walker");
+  if(petWalkerForVisual&&typeof MutationObserver!=="undefined"){
+    const petVisualObserver=new MutationObserver(()=>updateCompanionSpriteVisual());
+    petVisualObserver.observe(petWalkerForVisual,{attributes:true,attributeFilter:["class"]});
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
-  function selectCompanion(id){const allowed=id==="niks"||id==="ast"||st.unl.includes(id)||st.companionOwned.includes(id);if(!allowed)return;st.companionId=id;const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}renderPetSwitcher();loadAstraChat();updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();save();}
+  function selectCompanion(id){
+    if(!["niks","luni","kiki","mik"].includes(id))return;
+    st.companionId=id;
+    const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}
+    const walker=document.getElementById("pet-walker");
+    if(walker)walker.classList.remove("eating","happy","hugging","playing","hit-reaction");
+    renderPetSwitcher();loadAstraChat();updatePetHunger();updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();save();
+  }
   function chooseAstraStory(choice){const ch=ASTRA_STORY[Math.min(st.storyStep,ASTRA_STORY.length-1)];const result=choice===0?ch.ra:ch.rb;st.storyChoices.push(result);addAstraDiary(result);if(st.storyStep<ASTRA_STORY.length-1)st.storyStep++;else st.storyStep=0;save();}
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
