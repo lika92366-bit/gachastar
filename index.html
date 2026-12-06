@@ -4381,7 +4381,8 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
     if(preview)preview.style.background=bg.css;
   }
   function renderCosmeticShop() {
-    const el=document.getElementById("cosmetic-shop"); if(!el)return;
+    const el=document.getElementById("cosmetic-shop");
+    if(!el)return;
     const isFrames=customizeActiveTab==="frames";
     const items=isFrames?PROFILE_FRAMES:PROFILE_BACKGROUNDS;
     const owned=isFrames?st.ownedFrames:st.ownedProfileBgs;
@@ -4401,31 +4402,74 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
       const preview=isFrames
         ? '<div class="cosmetic-product-visual frame-visual '+(x.tone||'')+'"><div class="frame-sample">✦</div></div>'
         : '<div class="cosmetic-product-visual background-visual" style="background:'+x.css+'"><span>'+x.ico+'</span></div>';
-      const buttonText=isSelected?"✓ Надето":isOwned?"Надеть":x.price+" ⭐";
-      const action=isOwned
-        ? 'onclick="buyCosmetic(\''+(isFrames?'frame':'bg')+'\',\''+x.id+'\','+x.price+')"'
-        : 'onclick="buyCosmetic(\''+(isFrames?'frame':'bg')+'\',\''+x.id+'\','+x.price+')"';
-      return '<article class="customize-product '+(isSelected?'is-selected':'')+'">'+preview+'<div class="customize-product-name">'+x.name+'</div><div class="customize-product-status">'+(isSelected?'Сейчас надето':isOwned?'Уже куплено':'Доступно в магазине')+'</div><button class="customize-product-button '+(isSelected?'is-equipped':'')+'" '+(isSelected?'disabled':'')+' '+action+'>'+(isSelected?'✓ Надето':isOwned?'Надеть':'Купить · '+x.price+' ⭐')+'</button></article>';
+      const action=isSelected?"✓ Надето":isOwned?"Надеть":"Купить · "+x.price+" ⭐";
+      const status=isSelected?"Сейчас надето":isOwned?"Уже куплено":"Доступно в магазине";
+      return '<article class="customize-product '+(isSelected?'is-selected':'')+'">'+preview+
+        '<div class="customize-product-name">'+x.name+'</div>'+
+        '<div class="customize-product-status">'+status+'</div>'+
+        '<button type="button" class="customize-product-button '+(isSelected?'is-equipped':'')+'" '+
+        (isSelected?'disabled':'')+' data-cosmetic-action="'+(isOwned?'equip':'buy')+'" data-cosmetic-type="'+(isFrames?'frame':'bg')+'" data-cosmetic-id="'+x.id+'">'+action+'</button></article>';
     }).join("");
     renderCustomizePreview();
   }
-  function buyCosmetic(type,id,price) {
-    const list=type==="frame"?st.ownedFrames:st.ownedProfileBgs;
-    const item=(type==="frame"?PROFILE_FRAMES:PROFILE_BACKGROUNDS).find(x=>x.id===id);
+  function buyCosmetic(type,id) {
+    const isFrame=type==="frame";
+    const list=isFrame?st.ownedFrames:st.ownedProfileBgs;
+    const items=isFrame?PROFILE_FRAMES:PROFILE_BACKGROUNDS;
+    const item=items.find(x=>x.id===id);
     if(!item)return;
-    if(!list.includes(id)){if(st.stars<price)return alert("Не хватает звёзд!");st.stars-=price;list.push(id);}
-    if(type==="frame")st.selectedFrame=id;else st.selectedProfileBg=id;
+    if(list.includes(id)){equipCosmetic(type,id);return;}
+    const price=Math.max(0,Number(item.price)||0);
+    if((Number(st.stars)||0)<price){
+      alert("Не хватает звёзд! Нужно ещё "+(price-st.stars)+" ⭐.");
+      return;
+    }
+    st.stars-=price;
+    list.push(id);
     save();
     renderCosmeticShop();
     applyProfileCosmetics();
     renderCustomizePreview();
   }
+  function equipCosmetic(type,id) {
+    const isFrame=type==="frame";
+    const list=isFrame?st.ownedFrames:st.ownedProfileBgs;
+    if(!list.includes(id))return;
+    const item=(isFrame?PROFILE_FRAMES:PROFILE_BACKGROUNDS).find(x=>x.id===id);
+    if(!item)return;
+    if(isFrame)st.selectedFrame=id;else st.selectedProfileBg=id;
+    save();
+    applyProfileCosmetics();
+    renderCustomizePreview();
+    renderCosmeticShop();
+  }
   function applyProfileCosmetics() {
     const frame=PROFILE_FRAMES.find(x=>x.id===st.selectedFrame)||PROFILE_FRAMES[0];
     const bg=PROFILE_BACKGROUNDS.find(x=>x.id===st.selectedProfileBg)||PROFILE_BACKGROUNDS[0];
-    const ava=document.getElementById("p-ava-img"),card=document.getElementById("profile-main-card");
-    if(ava)ava.style.border=frame.css;
-    if(card)card.style.background=bg.css;
+    const ava=document.getElementById("p-ava-img");
+    const card=document.getElementById("profile-main-card");
+    const previewFrame=document.getElementById("customize-preview-frame");
+    const preview=document.getElementById("customize-preview");
+    if(ava){
+      ava.style.setProperty("border",frame.css,"important");
+      ava.style.setProperty("box-shadow","0 0 13px rgba(225,145,183,.28)","important");
+    }
+    if(card)card.style.setProperty("background",bg.css,"important");
+    if(previewFrame)previewFrame.style.setProperty("border",frame.css,"important");
+    if(preview)preview.style.setProperty("background",bg.css,"important");
+  }
+  // Делегирование: обработчик продолжает работать после перерисовки карточек.
+  if(!document.documentElement.dataset.cosmeticClickHandler){
+    document.documentElement.dataset.cosmeticClickHandler="1";
+    document.addEventListener("click",event=>{
+      const button=event.target.closest("#cosmetic-shop [data-cosmetic-action]");
+      if(!button)return;
+      event.preventDefault();
+      const type=button.dataset.cosmeticType;
+      const id=button.dataset.cosmeticId;
+      if(button.dataset.cosmeticAction==="buy")buyCosmetic(type,id);
+      else if(button.dataset.cosmeticAction==="equip")equipCosmetic(type,id);
+    });
   }
   const ASTRA_OUTFITS = [
     {id:"default",name:"Домашний стиль",ico:"",price:0,filter:"none"},
@@ -5100,6 +5144,7 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
     if (id === "clubs") loadPlayerClubs();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
+    if (id === "customize") { renderCosmeticShop(); applyProfileCosmetics(); renderCustomizePreview(); }
   }
 
   // При загрузке оставляем открытой только вкладку, отмеченную active в HTML.
