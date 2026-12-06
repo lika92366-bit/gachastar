@@ -3464,7 +3464,7 @@ body{padding:64px 12px 82px!important}
     const petIds=["ast","niks","luni","kiki","mik","noa","kail","tian","endry","yui"];
     const available=petIds.map(id=>HEROES.find(h=>h.id===id)).filter(Boolean);
     if(!available.some(h=>h.id===st.companionId))st.companionId="luni";
-    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+(h.id==="ast"?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png":h.img)+'" alt="'+h.n+'"></button>').join("");
+    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+(h.id==="ast"?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png":h.img)+'" alt="'+h.n+'"><span>'+h.n+'</span></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
