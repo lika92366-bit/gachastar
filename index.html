@@ -2855,6 +2855,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
   async function publishAdminAnnouncement() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
     const input = document.getElementById("admin-announcement-input");
+    if(!input)return alert("Поле объявления не найдено. Обнови страницу.");
     const message = input.value.trim();
     if (!message) return alert("Сначала напиши текст объявления.");
     try {
@@ -2867,14 +2868,17 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
   }
   async function publishAdminEvent() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
-    const title = document.getElementById("admin-event-title").value.trim();
-    const message = document.getElementById("admin-event-text").value.trim();
+    const titleInput=document.getElementById("admin-event-title");
+    const textInput=document.getElementById("admin-event-text");
+    if(!titleInput||!textInput)return alert("Поля события не найдены. Обнови страницу.");
+    const title = titleInput.value.trim();
+    const message = textInput.value.trim();
     if (!title || !message) return alert("Добавь название и описание события.");
     try {
       const r = await fetch(DB + "/events/secret-current.json", { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ title, text:message, by:TELEGRAM_USERNAME, createdAt:Date.now(), expiresAt:Date.now()+86400000 }) });
       if (!r.ok) throw new Error("network");
-      document.getElementById("admin-event-title").value = "";
-      document.getElementById("admin-event-text").value = "";
+      titleInput.value = "";
+      textInput.value = "";
       await loadCommunityUpdates();
       alert(" Секретное событие запущено на 24 часа!");
     } catch(e) { alert("Не удалось запустить событие, Попробуй ещё раз."); }
