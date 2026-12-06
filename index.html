@@ -1793,6 +1793,13 @@ body:has(#t-characters.active) header h1,body:has(#t-characters.active) .logo,bo
 body:has(#t-bonds.active) header h1,body:has(#t-bonds.active) .logo,body:has(#t-bonds.active) .site-title,
 body:has(#t-studio.active) header h1,body:has(#t-studio.active) .logo,body:has(#t-studio.active) .site-title,
 body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-staff.active) .site-title{color:#f8eaf1!important}
+
+/* Nested-screen controls stay below the fixed music and star controls. */
+#t-characters,#t-bonds,#t-studio,#t-staff,#t-customize{padding-top:0!important}
+#t-characters .more-screen-back,#t-bonds .more-screen-back,#t-studio .more-screen-back,#t-staff .more-screen-back,#t-customize .customize-back{
+position:relative!important;z-index:3!important;display:inline-flex!important;margin-top:58px!important;margin-bottom:12px!important;
+scroll-margin-top:calc(70px + env(safe-area-inset-top));
+}
 </style>
 </head>
 <body>
@@ -2831,12 +2838,18 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
     st.adminInvisible = !st.adminInvisible;
     save();
+    const button=document.getElementById("admin-invisible-btn");
+    if(button)button.textContent=st.adminInvisible?"️ Выключить невидимку":"️ Включить невидимку";
+    draw();
     alert(st.adminInvisible ? "️ Невидимка включена: тебя скроет из рейтинга." : "️ Невидимка выключена.");
   }
   function toggleAdminFrame() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
     st.adminFrame = !st.adminFrame;
     save();
+    const button=document.getElementById("admin-frame-btn");
+    if(button)button.textContent=st.adminFrame?"Выключить особый титул и рамку":"Включить особый титул и рамку";
+    draw();
     alert(st.adminFrame ? " Особый титул и рамка включены!" : "Обычное оформление профиля восстановлено.");
   }
   async function publishAdminAnnouncement() {
@@ -5146,6 +5159,42 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
     if (id === "customize") { renderCosmeticShop(); applyProfileCosmetics(); renderCustomizePreview(); }
+  }
+
+
+  function dispatchUpdatedScreenInline(element, attr) {
+    const source=element && element.getAttribute(attr);
+    if(!source)return false;
+    const match=source.trim().match(/^([A-Za-z_$][\w$]*)\s*\(([\s\S]*)\)\s*;?$/);
+    if(!match)return false;
+    const fn=window[match[1]];
+    if(typeof fn!=="function"){console.error("[GachaStar] Handler missing:",match[1],element);return false;}
+    const raw=match[2].trim();
+    const tokens=raw ? raw.match(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?|true|false|null/g)||[] : [];
+    const residue=raw.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?|true|false|null/g,"").replace(/[\s,]/g,"");
+    if(residue){console.error("[GachaStar] Unsupported inline args:",source);return false;}
+    const args=tokens.map(token=>{
+      if(token[0]==='"'||token[0]==="'")return token.slice(1,-1).replace(/\\(['"\\])/g,"$1");
+      if(token==="true")return true;if(token==="false")return false;if(token==="null")return null;
+      return Number(token);
+    });
+    try{fn.apply(window,args);}catch(error){console.error("[GachaStar] "+match[1]+" failed:",error);alert("Не удалось выполнить действие. Проверь консоль браузера.");}
+    return true;
+  }
+  if(!document.documentElement.dataset.updatedScreensDelegation){
+    document.documentElement.dataset.updatedScreensDelegation="1";
+    document.addEventListener("click",event=>{
+      const button=event.target?.closest?.("#t-characters button[onclick],#t-bonds button[onclick],#t-studio button[onclick],#t-staff button[onclick],#t-customize button[onclick]");
+      if(!button)return;
+      event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+      dispatchUpdatedScreenInline(button,"onclick");
+    },true);
+    document.addEventListener("change",event=>{
+      const control=event.target?.closest?.("#t-bonds select[onchange]");
+      if(!control)return;
+      event.stopPropagation();event.stopImmediatePropagation();
+      dispatchUpdatedScreenInline(control,"onchange");
+    },true);
   }
 
   // При загрузке оставляем открытой только вкладку, отмеченную active в HTML.
