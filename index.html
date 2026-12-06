@@ -2367,13 +2367,16 @@ body{padding:64px 12px 82px!important}
 
   function feedAstra() {
     const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    // Кормление доступно даже при злости, обиде и нулевом доверии.
     state.ignoreUntil=0;state.overfedUntil=0;
     st.petHunger=Math.min(100,Number(st.petHunger||0)+35);st.petHungerAt=now;
     st.petFatigue=Math.min(100,Number(st.petFatigue||0)+5);st.petFatigueAt=now;
     setPetTrustDirect(3);addAstraBond(2);addAstraDiary("Ты покормила "+name+". Она довольно замурлыкала.");
     const scene=document.getElementById("pet-scene"),w=document.getElementById("pet-walker"),food=document.getElementById("pet-food");
+    const bowl=document.querySelector("#t-prof .room-food-bowl span");
     if(petMotionTimer)clearTimeout(petMotionTimer);
     if(food){food.textContent="🍰  🥣";food.style.opacity="1";}
+    if(bowl){bowl.textContent="🍰";setTimeout(()=>{bowl.textContent="♡";},3500);}
     scene.classList.remove("feeding");w.classList.remove("angry","happy","overfed","tired","sleeping","hugging","playing","hit-reaction");
     w.classList.add("paused","eating");void scene.offsetWidth;scene.classList.add("feeding");
     petActionFeedback("Лови вкусняшку! 🍰","Ура, вкусняшка! Я уже проголодалась~");
