@@ -9,7 +9,12 @@
     :root { --bg: #050505; --card: #151010; --card2: #241010; --gold: #ff4545; --pink: #ff2020; --purple: #a10f18; --muted: #c09b9b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background: #050505 !important; color: #fff; padding: 12px 12px 82px; }
-    .header { text-align: center; margin-bottom: 12px; }
+    .header { position:relative; z-index:1; text-align:center; width:100%; min-height:104px; padding:48px 58px 0; margin:0 auto 16px; box-sizing:border-box; }
+    .header h1 { line-height:1.15; white-space:nowrap; }
+    .header p { max-width:100%; overflow-wrap:anywhere; line-height:1.35; }
+    .profile-star-badge { top:calc(10px + env(safe-area-inset-top)) !important; right:12px !important; }
+    .music-float { top:calc(10px + env(safe-area-inset-top)) !important; left:12px !important; }
+    @media(max-width:380px){ .header{padding-left:48px;padding-right:48px;min-height:108px} .header h1{font-size:21px} .header p{font-size:11px} }
     .header h1 { color: var(--gold); font-size: 23px; text-shadow: 0 0 12px rgba(255,209,102,0.3); }
     .header p { color: var(--muted); font-size: 12px; }
     .card { background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); }
@@ -1757,7 +1762,7 @@ body{padding:64px 12px 82px!important}
     </div>
   </div>
 
-  <div id="t-quest" class="tab quest-screen">
+  <div id="t-quest" class="tab quest-screen" hidden aria-hidden="true">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="quest-heading-row">
       <div><div class="quest-eyebrow">ТВОИ НАГРАДЫ</div><div class="quest-heading">Ежедневные квесты</div></div>
@@ -1840,7 +1845,7 @@ body{padding:64px 12px 82px!important}
       </div>
       <div class="games-grid">
         <button class="games-tile" onclick="go('fish')"><span class="games-icon">🐠</span><b>Аквариум</b><small>Корми рыбок и собирай ⭐</small><span class="games-arrow">›</span></button>
-        <button class="games-tile" onclick="go('quest')"><span class="games-icon">📜</span><b>Квесты</b><small>Ежедневные задания</small><span class="games-arrow">›</span></button>
+        <button class="games-tile" onclick="openDailyQuests()"><span class="games-icon">📜</span><b>Квесты</b><small>Ежедневные задания</small><span class="games-arrow">›</span></button>
         <button class="games-tile" onclick="go('minigames')"><span class="games-icon">🎮</span><b>Мини-игры</b><small>Викторины и испытания</small><span class="games-arrow">›</span></button>
         <button class="games-tile" onclick="go('clubs')"><span class="games-icon">🛡️</span><b>Клубы игроков</b><small>Создавай команды и играй вместе</small><span class="games-arrow">›</span></button>
       </div>
@@ -4535,8 +4540,14 @@ body{padding:64px 12px 82px!important}
   document.querySelectorAll(".tab").forEach(x => {
     const isActive = x.classList.contains("active");
     x.hidden = !isActive;
+    x.style.display = isActive ? "" : "none";
     x.setAttribute("aria-hidden", String(!isActive));
   });
+
+  // Квесты — отдельный экран, открывается только из карточки в разделе «Игры».
+  function openDailyQuests() {
+    go("quest");
+  }
 
   loadCommunityUpdates();
   setInterval(loadCommunityUpdates, 60000);
