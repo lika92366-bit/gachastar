@@ -2999,6 +2999,7 @@ body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-
     document.getElementById("p-ava-img").style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";
     document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit;
     document.getElementById("p-fgt").innerText = "️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
+    applyProfileCosmetics();
 
     document.getElementById("grid").innerHTML = HEROES.map(h => {
       const ok = st.unl.includes(h.id);
