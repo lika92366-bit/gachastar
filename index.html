@@ -1000,12 +1000,15 @@
 
 /* Companion room: selected character art, responsive roster and safe top spacing */
 body{padding:64px 12px 82px!important}
-#t-prof .pet-switcher{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;width:100%;padding:4px 0 8px!important}
-#t-prof .pet-switch-btn{flex:initial!important;width:100%!important;min-width:0!important;max-width:none!important;padding:7px 2px!important;gap:4px!important;border-radius:13px!important;overflow:hidden!important}
-#t-prof .pet-switch-btn img{display:block;width:38px!important;height:43px!important;max-width:100%;object-fit:contain}
+#t-prof .pet-switcher{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;width:100%;padding:3px 1px 6px!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#t-prof .pet-switch-btn{display:flex!important;flex:0 0 84px!important;flex-shrink:0!important;flex-direction:column!important;align-items:center!important;width:84px!important;min-width:84px!important;max-width:84px!important;padding:7px 4px!important;gap:4px!important;border-radius:13px!important;overflow:hidden!important}
+#t-prof .pet-switch-btn img{display:block;width:64px!important;height:58px!important;max-width:100%;object-fit:contain;object-position:center}
 #t-prof .pet-switch-btn span{display:block;width:100%;min-width:0;overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:center;font-size:clamp(8px,2.55vw,10px)!important;line-height:1.15;letter-spacing:-.15px}
 #t-prof .pet-sprite{position:relative!important;background-image:none!important;background:none!important}
 #t-prof .pet-sprite-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 7px rgba(0,0,0,.25));transition:transform .28s ease,filter .28s ease}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping){width:270px!important;height:330px!important;max-height:85%;}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite{width:270px!important;height:330px!important;}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite-image{transform:scale(1.18);transform-origin:center bottom;}
 #t-prof .pet-pose-mark{position:absolute;z-index:7;right:5px;top:6px;min-width:25px;min-height:25px;display:grid;place-items:center;font-size:25px;line-height:1;filter:drop-shadow(0 2px 4px #0009);pointer-events:none}
 #t-prof .pet-pose-mark:empty{display:none}
 #t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).sleeping .pet-sprite-image{transform:rotate(-10deg) translateY(9px) scale(.83);filter:brightness(.82) saturate(.72) drop-shadow(0 6px 6px #0007)}
@@ -3458,10 +3461,10 @@ body{padding:64px 12px 82px!important}
   }
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
-    const petIds=["ast","niks","luni","kiki","mik","noa","kail","tian","endry","yui","volder","nastya","yumili"];
+    const petIds=["ast","niks","luni","kiki","mik","noa","kail","tian","endry","yui"];
     const available=petIds.map(id=>HEROES.find(h=>h.id===id)).filter(Boolean);
     if(!available.some(h=>h.id===st.companionId))st.companionId="luni";
-    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
+    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+(h.id==="ast"?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png":h.img)+'" alt="'+h.n+'"></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
