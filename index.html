@@ -1450,8 +1450,7 @@
     save();
     const walker=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
-    if(st.petFatigue<25){st.petSleepUntil=Date.now()+45000;st.petFatigue=Math.min(100,st.petFatigue+15);walker.classList.remove("angry","eating","happy","overfed","tired","playing");walker.classList.add("paused","sleeping");showPetMessage(petName+" уютно устроилась у тебя на руках и уснула… ",false,true);updatePetFatigueUI();save();petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;resetAstraWalk();save();},45000);return;}
-    walker.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping","playing");
+    walker.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping","playing","hugging");
     walker.classList.add("paused","hugging");
     showPetMessage("Обнимашкии! Мне так хорошо ");
     petMotionTimer=setTimeout(resetAstraWalk,2200);
@@ -1489,6 +1488,8 @@
     save();
     const scene = document.getElementById("pet-scene");
     const walker = document.getElementById("pet-walker");
+    const food = document.getElementById("pet-food");
+    if(food) food.textContent = "🍎";
     if (petMotionTimer) clearTimeout(petMotionTimer);
     scene.classList.remove("feeding");
     walker.classList.remove("angry", "happy", "eating", "overfed", "tired", "sleeping");
@@ -1499,6 +1500,7 @@
     petMotionTimer = setTimeout(() => {
       scene.classList.remove("feeding");
       walker.classList.remove("eating");
+      if(food) food.textContent = "";
       walker.classList.add("happy");
       showPetMessage("Ням! Спасибо за вкусняшку! :3");
       updatePetHungerUI(); updatePetFatigueUI();
