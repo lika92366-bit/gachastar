@@ -4537,6 +4537,10 @@ body{padding:64px 12px 82px!important}
   applyTheme(); save(); initAqua(); updateSpinUI();
   updatePresence(true);
   setInterval(() => updatePresence(true), 60000);
+  setInterval(() => {
+    const topTab = document.getElementById("t-top");
+    if (topTab && topTab.classList.contains("active")) loadTop();
+  }, 30000);
   document.addEventListener("click", () => updatePresence(), {passive:true});
   document.addEventListener("keydown", () => updatePresence(), {passive:true});
   document.addEventListener("visibilitychange", () => {
