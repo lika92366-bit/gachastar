@@ -2154,6 +2154,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
           <button class="btn btn-s" id="admin-invisible-btn" onclick="toggleAdminInvisible()">️ Включить невидимку</button>
           <button class="btn btn-s" id="admin-frame-btn" onclick="toggleAdminFrame()"> Включить особый титул и рамку</button>
           <button class="btn btn-s" id="admin-pet-reset-btn" type="button" onclick="resetAstraTestStats()">↻ Сбросить состояние питомца / Восстановить статы</button>
+          <button class="btn btn-s" id="admin-daily-reset-btn" type="button" onclick="resetAllDailyLimitsForTests()">↻ Сбросить все дневные лимиты (для тестов)</button>
           <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;"> Объявление всем игрокам</div>
           <textarea id="admin-announcement-input" maxlength="220" placeholder="Напиши новость для всех игроков..." style="width:100%;min-height:65px;box-sizing:border-box;"></textarea>
           <button class="btn btn-s" onclick="publishAdminAnnouncement()"> Опубликовать объявление</button>
@@ -2867,6 +2868,21 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     addAstraDiary("Команда восстановила состояние Астры для тестирования реакций.");
     save();
     alert("Астра восстановлена: сытость 100%, бодрость 100%, доверие 100%, настроение хорошее.");
+  }
+  function resetAllDailyLimitsForTests() {
+    if(!isGachaStaff())return alert("Доступ только для команды GachaStar.");
+    st.heroActivityDaily={};
+    st.characterBondDaily={};
+    st.lastDaily=0;
+    st.loginClaimDate="";
+    st.loginLastDate="";
+    st.mysteryGiftDate="";
+    save();
+    renderCharacterHub();
+    renderCharacterBonds();
+    renderMysteryGift();
+    renderNewFeatures();
+    alert("Готово! Сброшены лимиты занятий, связей, ежедневных наград и тайного подарка. Теперь их можно тестировать повторно.");
   }
   function toggleAdminInvisible() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
@@ -4826,22 +4842,34 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     {id:"#32151c",name:"Вишнёвый"},{id:"#17243d",name:"Ночной"},{id:"#342344",name:"Лавандовый"},{id:"#1d342c",name:"Лесной"},{id:"#e8d8c8",name:"Светлый"}
   ];
   function studioSceneHtml(photo, compact) {
-    const ids=(photo.ids||[]).filter(id=>HEROES.some(h=>h.id===id&&st.unl.includes(id)));
-    const bg=STUDIO_BACKGROUNDS.some(x=>x.id===photo.bg)?photo.bg:"#32151c";
-    const heroes=ids.map(id=>{const h=HEROES.find(x=>x.id===id);return '<img class="studio-hero" src="'+h.img+'" alt="'+h.n+'" onerror="this.style.display=\'none\'">';}).join("");
+    const record=photo&&typeof photo==="object"?photo:{};
+    const sourceIds=Array.isArray(record.ids)?record.ids:[];
+    const ids=sourceIds.filter(id=>HEROES.some(h=>h.id===id&&Array.isArray(st.unl)&&st.unl.includes(id)));
+    const bg=STUDIO_BACKGROUNDS.some(x=>x.id===record.bg)?record.bg:"#32151c";
+    const heroes=ids.map(id=>{
+      const h=HEROES.find(x=>x.id===id);
+      return h?'<img class="studio-hero" src="'+h.img+'" alt="'+h.n+'" onerror="this.style.display=\'none\'">':"";
+    }).join("");
     return '<div class="studio-stage" style="background:'+bg+'">'+(heroes||'<span class="studio-empty">Персонажи больше не доступны</span>')+'</div>';
   }
   function renderPhotoStudio() {
-    const owned=HEROES.filter(h=>st.unl.includes(h.id));
-    const selected=Array.isArray(st.studioSelected)?st.studioSelected:[];
+    const owned=HEROES.filter(h=>Array.isArray(st.unl)&&st.unl.includes(h.id));
+    const selected=(Array.isArray(st.studioSelected)?st.studioSelected:[]).filter(id=>owned.some(h=>h.id===id)).slice(0,3);
     const chars=document.getElementById("studio-characters");
-    if(chars) chars.innerHTML=owned.map(h=>'<button class="studio-char-btn '+(selected.includes(h.id)?'active':'')+'" onclick="toggleStudioCharacter(\''+h.id+'\')">'+(selected.includes(h.id)?'✓ ':'＋ ')+h.n+'</button>').join("");
+    if(chars)chars.innerHTML=owned.map(h=>'<button type="button" class="studio-char-btn '+(selected.includes(h.id)?'active':'')+'" onclick="toggleStudioCharacter(\''+h.id+'\')">'+(selected.includes(h.id)?'✓ ':'＋ ')+h.n+'</button>').join("");
     const bgs=document.getElementById("studio-backgrounds");
-    if(bgs) bgs.innerHTML=STUDIO_BACKGROUNDS.map(x=>'<button class="studio-bg-choice '+(st.studioBg===x.id?'active':'')+'" title="'+x.name+'" aria-label="'+x.name+'" style="background:'+x.id+'" onclick="setStudioBackground(\''+x.id+'\')"></button>').join("");
+    if(bgs)bgs.innerHTML=STUDIO_BACKGROUNDS.map(x=>'<button type="button" class="studio-bg-choice '+(st.studioBg===x.id?'active':'')+'" title="'+x.name+'" aria-label="'+x.name+'" style="background:'+x.id+'" onclick="setStudioBackground(\''+x.id+'\')"></button>').join("");
     const preview=document.getElementById("studio-preview");
-    if(preview) preview.innerHTML=studioSceneHtml({ids:selected,bg:st.studioBg});
+    if(preview)preview.innerHTML=studioSceneHtml({ids:selected,bg:st.studioBg});
     const album=document.getElementById("studio-album");
-    if(album) album.innerHTML=(st.photoAlbum||[]).length?(st.photoAlbum||[]).slice().reverse().map((p,i)=>'<div class="studio-photo">'+studioSceneHtml(p,true)+'<p style="font-size:10px;color:var(--muted);text-align:center;margin:6px 0">'+new Date(p.date||Date.now()).toLocaleDateString("ru-RU")+'</p><button class="btn btn-s" style="width:100%" onclick="removeStudioPhoto('+(st.photoAlbum.length-1-i)+')">Удалить из альбома</button></div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Здесь будут твои фотографии с персонажами.</p>';
+    if(!album)return;
+    const photos=(Array.isArray(st.photoAlbum)?st.photoAlbum:[]).filter(p=>p&&typeof p==="object");
+    st.photoAlbum=photos.slice(-30);
+    album.innerHTML=photos.length?photos.slice().reverse().map((p,i)=>{
+      const index=photos.length-1-i;
+      const date=Number(p.date)>0?new Date(Number(p.date)):new Date();
+      return '<div class="studio-photo">'+studioSceneHtml(p,true)+'<p style="font-size:10px;color:var(--muted);text-align:center;margin:6px 0">'+date.toLocaleDateString("ru-RU")+'</p><button type="button" class="btn btn-s" style="width:100%" onclick="removeStudioPhoto('+index+')">Удалить из альбома</button></div>';
+    }).join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Здесь будут твои фотографии с персонажами.</p>';
   }
   function toggleStudioCharacter(id) {
     if(!st.unl.includes(id))return;
@@ -4856,17 +4884,35 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     st.studioBg=bg;save();renderPhotoStudio();
   }
   function saveStudioPhoto() {
-    const ids=(st.studioSelected||[]).filter(id=>st.unl.includes(id));
-    if(!ids.length)return alert("Сначала выбери хотя бы одного персонажа.");
-    st.photoAlbum=Array.isArray(st.photoAlbum)?st.photoAlbum:[];
-    st.photoAlbum.push({ids,bg:st.studioBg,date:Date.now()});
-    st.photoAlbum=st.photoAlbum.slice(-30);
-    save();renderPhotoStudio();
-    alert("Фотография сохранена в альбом!");
+    try {
+      const owned=Array.isArray(st.unl)?st.unl:[];
+      const ids=(Array.isArray(st.studioSelected)?st.studioSelected:[]).filter(id=>owned.includes(id)).slice(0,3);
+      if(!ids.length)return alert("Сначала выбери хотя бы одного персонажа.");
+      const bg=STUDIO_BACKGROUNDS.some(x=>x.id===st.studioBg)?st.studioBg:STUDIO_BACKGROUNDS[0].id;
+      const album=(Array.isArray(st.photoAlbum)?st.photoAlbum:[]).filter(p=>p&&typeof p==="object");
+      album.push({ids:ids.slice(),bg,date:Date.now()});
+      st.photoAlbum=album.slice(-30);
+      save();
+      renderPhotoStudio();
+      alert("Фотография сохранена в альбом!");
+    } catch(error) {
+      console.error("[GachaStar] saveStudioPhoto failed:",error);
+      alert("Не удалось сохранить фото. Подробности ошибки есть в консоли.");
+    }
   }
   function removeStudioPhoto(index) {
-    if(!Array.isArray(st.photoAlbum)||!st.photoAlbum[index])return;
-    st.photoAlbum.splice(index,1);save();renderPhotoStudio();
+    try {
+      const album=(Array.isArray(st.photoAlbum)?st.photoAlbum:[]).filter(p=>p&&typeof p==="object");
+      const position=Number(index);
+      if(!Number.isInteger(position)||position<0||position>=album.length)return;
+      album.splice(position,1);
+      st.photoAlbum=album;
+      save();
+      renderPhotoStudio();
+    } catch(error) {
+      console.error("[GachaStar] removeStudioPhoto failed:",error);
+      alert("Не удалось удалить фото. Подробности ошибки есть в консоли.");
+    }
   }
   function getBondPair() {
     const pair=Array.isArray(st.characterBondPair)?st.characterBondPair:[];
