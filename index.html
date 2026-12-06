@@ -883,6 +883,38 @@
 #t-prof .pet-actions .btn{border-radius:14px;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 @media(max-width:360px){#t-prof .profile-actions{gap:7px}#t-prof .profile-bonus-btn,#t-prof .profile-invite-btn{font-size:11px;padding-left:5px;padding-right:5px}#t-prof .pet-switch-btn{flex-basis:76px}}
 
+/* Pet mascot + chat: dark crimson iOS glass */
+#t-prof .pet-switch-wrap{gap:9px;color:#d9cbd2}
+#t-prof .pet-switcher{gap:9px;padding:4px 3px 10px}
+#t-prof .pet-switch-btn{background:rgba(30,25,31,.82)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;color:#f6eaf0!important}
+#t-prof .pet-switch-btn.active{background:linear-gradient(145deg,rgba(132,24,57,.48),rgba(35,25,33,.92))!important;border:1px solid rgba(255,75,132,.72)!important;box-shadow:0 0 20px rgba(238,35,108,.3),inset 0 1px 0 rgba(255,160,190,.12)!important}
+#t-prof .pet-hunger{background:rgba(28,23,29,.84)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:22px!important;padding:11px 13px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#t-prof .pet-hunger-head{align-items:center;color:#f3e7ed}
+#t-prof .pet-hunger-head b{font-size:11px;font-weight:750}
+#t-prof .pet-hunger-head span{font-size:11px;font-weight:800;color:#ff9cbd;font-variant-numeric:tabular-nums}
+#t-prof .pet-hunger-track{height:9px!important;background:rgba(8,7,10,.88)!important;border:1px solid rgba(255,255,255,.055);border-radius:999px!important;margin-top:8px!important;overflow:hidden}
+#t-prof .pet-hunger-fill{height:100%;border-radius:999px!important;background:linear-gradient(90deg,#9d173f 0%,#ed285f 58%,#ff6a9a 100%)!important;box-shadow:0 0 10px rgba(235,37,99,.38);transition:width .35s ease!important}
+#t-prof #astra-trust-fill{background:linear-gradient(90deg,#85183d,#d92365 58%,#ff78a8)!important}
+#t-prof .pet-meter-note{font-size:10px;color:#bbaab3;margin-top:6px;line-height:1.35}
+#t-prof .pet-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important;margin-top:11px}
+#t-prof .pet-actions .btn{min-width:0!important;min-height:44px!important;height:44px!important;flex:none!important;padding:7px 5px!important;border-radius:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;white-space:nowrap!important;font-size:11px!important;font-weight:750!important;line-height:1.1!important;color:#fff2f7!important;background:linear-gradient(150deg,rgba(111,25,54,.96),rgba(48,26,37,.98))!important;border:1px solid rgba(255,120,164,.2)!important;box-shadow:0 5px 12px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.09)!important;transition:transform .16s ease,filter .16s ease!important}
+#t-prof .pet-actions .btn:active{transform:translateY(1px) scale(.96)!important;filter:brightness(1.18)}
+#t-prof .pet-sprite.pet-action-bounce{animation:petActionBounce .58s cubic-bezier(.2,.8,.25,1)!important}
+@keyframes petActionBounce{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-17px) scale(1.035)}52%{transform:translateY(0) scale(.98)}72%{transform:translateY(-6px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
+#t-prof .astra-chat{background:rgba(25,20,27,.88)!important;border:1px solid rgba(255,255,255,.085)!important;border-radius:22px!important;padding:13px!important;box-shadow:0 10px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)!important}
+#t-prof #astra-chat-title{color:#ffe7f0;font-size:13px}
+#t-prof .astra-chat-log{background:rgba(8,7,10,.3)!important;border:1px solid rgba(255,255,255,.045)!important;border-radius:16px!important;padding:9px!important}
+#t-prof .astra-bubble{border:1px solid rgba(255,255,255,.055);border-radius:15px!important;padding:9px 11px!important}
+#t-prof .astra-bubble.pet{background:linear-gradient(145deg,rgba(104,27,54,.94),rgba(49,29,39,.96))!important;color:#ffeaf1}
+#t-prof .astra-bubble.me{background:linear-gradient(145deg,rgba(74,34,52,.96),rgba(39,29,38,.98))!important;color:#fcebf2}
+#t-prof .astra-chat-quick{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+#t-prof .astra-chat-quick::-webkit-scrollbar{display:none}
+#t-prof .astra-chat-quick button{flex:0 0 auto;padding:7px 10px;border-radius:999px;background:rgba(112,35,63,.32);border:1px solid rgba(255,111,157,.2);color:#ffdce9;font-size:10px;font-weight:700;white-space:nowrap}
+#t-prof .astra-chat-quick button:active{transform:scale(.96);background:rgba(166,37,82,.48)}
+#t-prof .astra-chat-row{gap:7px}
+#t-prof .astra-chat-row input{background:rgba(8,7,10,.72)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important;color:#fff!important}
+#t-prof .astra-chat-row button{border-radius:14px!important;background:linear-gradient(135deg,#ed326f,#a51e54)!important;border:1px solid rgba(255,150,185,.25);box-shadow:0 5px 14px rgba(201,29,91,.2)}
+@media(max-width:360px){#t-prof .pet-actions{gap:6px!important}#t-prof .pet-actions .btn{font-size:10px!important;padding:6px 3px!important}}
 </style>
 </head>
 <body>
@@ -944,11 +976,10 @@
         <div class="pet-hunger-head"><b id="pet-hunger-title">️ Голод питомца</b><span id="pet-hunger-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-hunger-fill"></div></div>
       </div>
-      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()"><span id="pet-fatigue-title"> Усталость питомца</span></button>
-      <div class="pet-hunger" id="pet-fatigue-panel" hidden>
-        <div class="pet-hunger-head"><b id="pet-fatigue-panel-title">Насколько питомец устал</b><span id="pet-fatigue-text">100%</span></div>
+      <div class="pet-hunger pet-fatigue-meter" id="pet-fatigue-panel">
+        <div class="pet-hunger-head"><b id="pet-fatigue-title">💤 Усталость питомца</b><span id="pet-fatigue-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-fatigue-fill"></div></div>
-        <div style="font-size:10px;color:var(--muted);margin-top:5px">Чем меньше процент, тем сильнее Астра хочет спать.</div>
+        <div class="pet-meter-note">Чем ниже процент, тем сильнее питомец хочет спать.</div>
       </div>
       <div class="pet-hunger" style="margin-top:8px">
         <div class="pet-hunger-head"><b id="pet-trust-title"> Доверие питомца</b><span id="astra-trust-text">50 / 100</span></div>
@@ -956,12 +987,12 @@
         <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Питомец пока присматривается к тебе.</div>
       </div>
       <div class="pet-actions">
-        <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()"> Погладить</button>
-        <button class="btn btn-s" style="background:#b84b86" onclick="hugAstra()"> Обнять</button>
-        <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()"> Покормить</button>
-        <button class="btn btn-s" style="background:#9f334f" onclick="hitAstra()"> Ударить</button>
-        <button class="btn btn-s" style="background:#397c72" onclick="playWithPet()"> Играть</button>
-        <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()"> Дремать рядом</button>
+        <button class="btn btn-s" onclick="petMascot()">✋ Погладить</button>
+        <button class="btn btn-s" onclick="hugAstra()">🫂 Обнять</button>
+        <button class="btn btn-s" onclick="feedAstra()">🍰 Покормить</button>
+        <button class="btn btn-s" onclick="hitAstra()">💥 Ударить</button>
+        <button class="btn btn-s" onclick="playWithPet()">🎮 Играть</button>
+        <button class="btn btn-s" onclick="napWithPet()">💤 Дремать</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
 
@@ -969,6 +1000,11 @@
         <b id="astra-chat-title">Поговорить с питомцем</b>
         <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:4px;">Питомец ждёт твоё сообщение</div>
         <div class="astra-chat-log" id="astra-chat-log"></div>
+        <div class="astra-chat-quick">
+          <button type="button" onclick="quickAstraReply('Привет!')">Привет!</button>
+          <button type="button" onclick="quickAstraReply('Как настроение?')">Как настроение?</button>
+          <button type="button" onclick="quickAstraReply('Что делаешь?')">Что делаешь?</button>
+        </div>
         <div class="astra-chat-row">
           <input id="astra-chat-input" maxlength="180" placeholder="Написать питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
           <button type="button" onclick="sendAstraMessage()">Отправить</button>
@@ -2311,6 +2347,13 @@
     if(q.includes("?"))return pick(["Хороший вопрос… А ты сама как думаешь?","Дай-ка подумать, Можешь рассказать, почему спрашиваешь?","Хм, давай разберёмся вместе."]);
     return pick(v.default);
   }
+  function quickAstraReply(message) {
+    const input = document.getElementById("astra-chat-input");
+    if (!input) return;
+    input.value = message;
+    sendAstraMessage();
+  }
+
   function sendAstraMessage() {
     const input = document.getElementById("astra-chat-input");
     const status = document.getElementById("astra-chat-status");
@@ -2332,6 +2375,17 @@
       input.focus();
     }, 450 + Math.random() * 650);
   }
+  document.addEventListener("click", function(e) {
+    const action = e.target && e.target.closest ? e.target.closest("#t-prof .pet-actions button") : null;
+    if (!action) return;
+    const sprite = document.getElementById("pet-sprite");
+    if (!sprite) return;
+    sprite.classList.remove("pet-action-bounce");
+    void sprite.offsetWidth;
+    sprite.classList.add("pet-action-bounce");
+    window.setTimeout(() => sprite.classList.remove("pet-action-bounce"), 650);
+  });
+
   loadAstraChat();
   let lastPetChatActivity=Date.now();
   if(st.petLastSeenAt && Date.now()-st.petLastSeenAt>6*60*60*1000){
