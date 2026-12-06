@@ -89,6 +89,7 @@
     .tab, .tab:not(.active) { display: none !important; }
     .tab.active { display: block !important; }
     .tab[hidden] { display: none !important; }
+    #t-prof > #profile-main-card { margin-top: 64px !important; }
 
 
     .pet-scene { position:relative; height:390px; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); margin-bottom:9px;
@@ -3457,7 +3458,7 @@ body{padding:64px 12px 82px!important}
   }
   function renderPetSwitcher(){
     const box=document.getElementById("pet-switcher");if(!box)return;
-    const petIds=["niks","luni","kiki","mik"];
+    const petIds=["ast","niks","luni","kiki","mik","noa","kail","tian","endry","yui","volder","nastya","yumili"];
     const available=petIds.map(id=>HEROES.find(h=>h.id===id)).filter(Boolean);
     if(!available.some(h=>h.id===st.companionId))st.companionId="luni";
     box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
@@ -3476,7 +3477,7 @@ body{padding:64px 12px 82px!important}
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
   function selectCompanion(id){
-    if(!["niks","luni","kiki","mik"].includes(id))return;
+    if(!HEROES.some(h=>h.id===id))return;
     st.companionId=id;
     const bubble=document.getElementById("pet-say");if(bubble){bubble.innerText="";bubble.classList.remove("angry");}
     const walker=document.getElementById("pet-walker");
