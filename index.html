@@ -5395,53 +5395,13 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     if (!document.hidden) updatePresence(true);
   });
 
-  // Надёжная обработка действий питомца: ловим клик на window,
-  // раньше возможных document-обработчиков, которые могут перехватить нажатие.
-  function releasePetMoodLocks() {
-    const state=getCurrentPetState();
-    state.ignoreUntil=0;
-    state.overfedUntil=0;
-    document.querySelectorAll("#t-prof .pet-actions [data-pet-action]").forEach(button=>{
-      button.disabled=false;
-      button.removeAttribute("disabled");
-      button.removeAttribute("aria-disabled");
-    });
-  }
-  function handlePetActionClick(event){
-    const target=event.target;
-    const button=target&&target.closest?target.closest("#t-prof .pet-actions [data-pet-action]"):null;
-    if(!button)return;
-    const actions={pet:petMascot,hug:hugAstra,feed:feedAstra,hit:hitAstra,play:playWithPet,nap:napWithPet};
-    const run=actions[button.dataset.petAction];
-    if(typeof run!=="function")return;
-    event.preventDefault();
-    event.stopPropagation();
-    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-    try{
-      releasePetMoodLocks();
-      run();
-      const sprite=document.getElementById("pet-sprite");
-      if(sprite){
-        sprite.classList.remove("pet-action-bounce");
-        void sprite.offsetWidth;
-        sprite.classList.add("pet-action-bounce");
-        setTimeout(()=>sprite.classList.remove("pet-action-bounce"),650);
-      }
-    }catch(error){
-      console.error("[GachaStar] Pet action failed:",button.dataset.petAction,error);
-      const status=document.getElementById("astra-chat-status");
-      if(status)status.textContent="Не получилось выполнить действие. Попробуй ещё раз.";
-    }
-  }
+  // Кнопки питомца вызывают функции напрямую через onclick в HTML.
+  // Не перехватываем их клики на window/document, чтобы не блокировать inline-обработчики.
   document.querySelectorAll("#t-prof .pet-actions [data-pet-action]").forEach(button=>{
     button.disabled=false;
     button.removeAttribute("disabled");
     button.removeAttribute("aria-disabled");
   });
-  if(!window.__gachaStarPetActionsBound){
-    window.__gachaStarPetActionsBound=true;
-    window.addEventListener("click",handlePetActionClick,true);
-  }
 </script>
 </body>
 </html>
