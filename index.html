@@ -249,6 +249,26 @@
     @keyframes welcomePop { 0% { opacity:0; transform:translate(-50%,-24px) scale(.92); } 12%,78% { opacity:1; transform:translate(-50%,0) scale(1); } 100% { opacity:0; transform:translate(-50%,-12px) scale(.98); } }
     .music-float{position:fixed;top:10px;right:12px;z-index:99999;width:44px;height:44px;border:1px solid #ff0000;border-radius:50%;background:#080000;color:#fff;font-size:20px;box-shadow:0 0 12px rgba(255,0,0,.65);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
     .music-float:active{transform:scale(.94)}
+    .studio-backgrounds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}
+    .studio-bg-choice{border:2px solid rgba(255,255,255,.18);border-radius:10px;width:42px;height:34px;cursor:pointer}
+    .studio-bg-choice.active{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.55)}
+    .studio-stage{min-height:190px;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;overflow:hidden;background:#32151c}
+    .studio-stage .studio-hero{height:150px;max-width:30%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,.4))}
+    .studio-stage .studio-empty{font-size:12px;color:#fff;text-align:center}
+    .studio-photo{margin:10px 0;padding:10px;border-radius:12px;background:var(--card2)}
+    .studio-photo .studio-stage{min-height:130px}
+    .studio-photo .studio-stage .studio-hero{height:100px}
+    .studio-characters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .studio-char-btn{background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;padding:8px;font-size:12px}
+    .studio-char-btn.active{border-color:#ff4545;box-shadow:0 0 8px rgba(255,0,0,.35)}
+    .studio-char-btn:disabled{opacity:.55}
+    .bond-pair-select{display:flex;align-items:center;gap:8px;margin:12px 0}
+    .bond-select{min-width:0;flex:1;background:#160909;color:#fff;border:1px solid #8e2929;border-radius:9px;padding:10px;font-size:12px}
+    .bond-meter{height:10px;border-radius:20px;background:#351717;overflow:hidden;margin:8px 0}
+    .bond-meter-fill{height:100%;background:linear-gradient(90deg,#ff4545,#ff9a9a);border-radius:20px;transition:width .25s}
+    .bond-hero-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+    .bond-hero-row img{width:72px;height:88px;object-fit:contain}
+    .bond-story{padding:10px;border-radius:10px;background:var(--card2);font-size:12px;text-align:center;color:#fff;margin-top:10px}
   </style>
 </head>
 <body>
@@ -690,6 +710,8 @@
         <button class="hub-btn" onclick="go('mailbox')"><span>✉️</span><b>Почтовый ящик</b><small>Письма и подарки</small></button>
         <button class="hub-btn" onclick="go('customize')"><span>🎨</span><b>Оформление профиля</b><small>Рамки и фоны</small></button>
         <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец и её комнаты</small></button>
+        <button class="hub-btn" onclick="go('studio')"><span>📸</span><b>Фотостудия</b><small>Создавай кадры с героями</small></button>
+        <button class="hub-btn" onclick="go('bonds')"><span>♡</span><b>Связи персонажей</b><small>Дружба и совместные моменты</small></button>
       </div>
     </div>
 
@@ -737,6 +759,41 @@
 
   <div id="t-customize" class="tab">
     <div class="card"><div class="title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div><p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p><div class="cosmetic-grid" id="cosmetic-shop"></div></div>
+  </div>
+
+  <div id="t-studio" class="tab">
+    <div class="card">
+      <div class="title">📸 ФОТОСТУДИЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px">Выбери до трёх открытых персонажей, фон — и создай свой кадр.</p>
+      <div id="studio-characters" class="cosmetic-grid"></div>
+      <div class="feature-title" style="margin-top:12px">ФОН ФОТОГРАФИИ</div>
+      <div id="studio-backgrounds" class="studio-backgrounds"></div>
+      <div id="studio-preview" class="studio-stage"></div>
+      <button class="btn" style="width:100%;margin-top:10px" onclick="saveStudioPhoto()">Сохранить в альбом</button>
+    </div>
+    <div class="card">
+      <div class="title">МОЙ ФОТОАЛЬБОМ</div>
+      <div id="studio-album"></div>
+    </div>
+  </div>
+
+  <div id="t-bonds" class="tab">
+    <div class="card">
+      <div class="title">♡ СВЯЗИ ПЕРСОНАЖЕЙ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Выбирай двух открытых персонажей, проводи с ними время и укрепляй их дружбу.</p>
+      <div class="bond-pair-select">
+        <select id="bond-first" class="bond-select" onchange="setBondPair()"></select>
+        <span>＋</span>
+        <select id="bond-second" class="bond-select" onchange="setBondPair()"></select>
+      </div>
+      <div id="bond-display"></div>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="spendTimeWithCharacters()">Провести время вместе</button>
+      <p id="bond-daily-note" style="font-size:10px;color:var(--muted);text-align:center;margin-top:8px">Совместное время укрепляет дружбу.</p>
+    </div>
+    <div class="card">
+      <div class="title">ВАШИ ДРУЖЕСКИЕ ИСТОРИИ</div>
+      <div id="bond-history"></div>
+    </div>
   </div>
 
   <div id="t-shop" class="tab">
@@ -832,6 +889,12 @@
     stars: raw.stars !== undefined ? Math.max(0, Number(raw.stars) || 0) : 100,
     xp: Number(raw.xp) || 20,
     unl: Array.isArray(raw.unl) ? raw.unl : ["luni", "kiki", "mik", "noa"],
+    studioSelected: Array.isArray(raw.studioSelected) ? raw.studioSelected.slice(0,3) : [],
+    studioBg: raw.studioBg || "#32151c",
+    photoAlbum: Array.isArray(raw.photoAlbum) ? raw.photoAlbum.slice(-30) : [],
+    characterBonds: raw.characterBonds && typeof raw.characterBonds === "object" ? raw.characterBonds : {},
+    characterBondDaily: raw.characterBondDaily && typeof raw.characterBondDaily === "object" ? raw.characterBondDaily : {},
+    characterBondPair: Array.isArray(raw.characterBondPair) ? raw.characterBondPair : [],
     decors: Array.isArray(raw.decors) ? raw.decors : ["weed"],
     fgt: raw.fgt || "luni",
     bp: raw.bp || {},
@@ -2644,13 +2707,122 @@
   if (shouldShowEntryWelcome) playEntryDecorations();
 
   renderAstraMiniState();
+  const STUDIO_BACKGROUNDS = [
+    {id:"#32151c",name:"Вишнёвый"},{id:"#17243d",name:"Ночной"},{id:"#342344",name:"Лавандовый"},{id:"#1d342c",name:"Лесной"},{id:"#e8d8c8",name:"Светлый"}
+  ];
+  function studioSceneHtml(photo, compact) {
+    const ids=(photo.ids||[]).filter(id=>HEROES.some(h=>h.id===id&&st.unl.includes(id)));
+    const bg=STUDIO_BACKGROUNDS.some(x=>x.id===photo.bg)?photo.bg:"#32151c";
+    const heroes=ids.map(id=>{const h=HEROES.find(x=>x.id===id);return '<img class="studio-hero" src="'+h.img+'" alt="'+h.n+'" onerror="this.style.display=\'none\'">';}).join("");
+    return '<div class="studio-stage" style="background:'+bg+'">'+(heroes||'<span class="studio-empty">Персонажи больше не доступны</span>')+'</div>';
+  }
+  function renderPhotoStudio() {
+    const owned=HEROES.filter(h=>st.unl.includes(h.id));
+    const selected=Array.isArray(st.studioSelected)?st.studioSelected:[];
+    const chars=document.getElementById("studio-characters");
+    if(chars) chars.innerHTML=owned.map(h=>'<button class="studio-char-btn '+(selected.includes(h.id)?'active':'')+'" onclick="toggleStudioCharacter(\''+h.id+'\')">'+(selected.includes(h.id)?'✓ ':'＋ ')+h.n+'</button>').join("");
+    const bgs=document.getElementById("studio-backgrounds");
+    if(bgs) bgs.innerHTML=STUDIO_BACKGROUNDS.map(x=>'<button class="studio-bg-choice '+(st.studioBg===x.id?'active':'')+'" title="'+x.name+'" aria-label="'+x.name+'" style="background:'+x.id+'" onclick="setStudioBackground(\''+x.id+'\')"></button>').join("");
+    const preview=document.getElementById("studio-preview");
+    if(preview) preview.innerHTML=studioSceneHtml({ids:selected,bg:st.studioBg});
+    const album=document.getElementById("studio-album");
+    if(album) album.innerHTML=(st.photoAlbum||[]).length?(st.photoAlbum||[]).slice().reverse().map((p,i)=>'<div class="studio-photo">'+studioSceneHtml(p,true)+'<p style="font-size:10px;color:var(--muted);text-align:center;margin:6px 0">'+new Date(p.date||Date.now()).toLocaleDateString("ru-RU")+'</p><button class="btn btn-s" style="width:100%" onclick="removeStudioPhoto('+(st.photoAlbum.length-1-i)+')">Удалить из альбома</button></div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Здесь будут твои фотографии с персонажами.</p>';
+  }
+  function toggleStudioCharacter(id) {
+    if(!st.unl.includes(id))return;
+    const list=Array.isArray(st.studioSelected)?st.studioSelected:[];
+    if(list.includes(id)) st.studioSelected=list.filter(x=>x!==id);
+    else if(list.length<3) st.studioSelected=[...list,id];
+    else return alert("В одном кадре можно выбрать не больше трёх персонажей.");
+    save();renderPhotoStudio();
+  }
+  function setStudioBackground(bg) {
+    if(!STUDIO_BACKGROUNDS.some(x=>x.id===bg))return;
+    st.studioBg=bg;save();renderPhotoStudio();
+  }
+  function saveStudioPhoto() {
+    const ids=(st.studioSelected||[]).filter(id=>st.unl.includes(id));
+    if(!ids.length)return alert("Сначала выбери хотя бы одного персонажа.");
+    st.photoAlbum=Array.isArray(st.photoAlbum)?st.photoAlbum:[];
+    st.photoAlbum.push({ids,bg:st.studioBg,date:Date.now()});
+    st.photoAlbum=st.photoAlbum.slice(-30);
+    save();renderPhotoStudio();
+    alert("Фотография сохранена в альбом!");
+  }
+  function removeStudioPhoto(index) {
+    if(!Array.isArray(st.photoAlbum)||!st.photoAlbum[index])return;
+    st.photoAlbum.splice(index,1);save();renderPhotoStudio();
+  }
+  function getBondPair() {
+    const pair=Array.isArray(st.characterBondPair)?st.characterBondPair:[];
+    const owned=HEROES.filter(h=>st.unl.includes(h.id));
+    let a=owned.find(h=>h.id===pair[0])||owned[0];
+    let b=owned.find(h=>h.id===pair[1]&&h.id!==a?.id)||owned.find(h=>h.id!==a?.id);
+    return [a,b].filter(Boolean);
+  }
+  function bondKey(a,b) { return [a,b].sort().join("__"); }
+  function renderCharacterBonds() {
+    const owned=HEROES.filter(h=>st.unl.includes(h.id));
+    const first=document.getElementById("bond-first"),second=document.getElementById("bond-second");
+    const display=document.getElementById("bond-display");
+    const note=document.getElementById("bond-daily-note");
+    const history=document.getElementById("bond-history");
+    if(!first||!second||!display)return;
+    if(owned.length<2) {
+      first.innerHTML=second.innerHTML="";
+      display.innerHTML='<p style="font-size:12px;color:var(--muted);text-align:center">Открой ещё одного персонажа, чтобы создавать дружеские связи.</p>';
+      if(note)note.innerText="Нужно минимум два открытых персонажа.";
+      if(history)history.innerHTML="";
+      return;
+    }
+    const pair=getBondPair(),[a,b]=pair;
+    const options=owned.map(h=>'<option value="'+h.id+'">'+h.n+'</option>').join("");
+    first.innerHTML=options;second.innerHTML=options;
+    first.value=a.id;second.value=b.id;
+    const key=bondKey(a.id,b.id),points=Math.max(0,Math.min(100,Number(st.characterBonds[key])||0));
+    const level=Math.min(5,Math.floor(points/20)+1),next=points>=100?100:(level*20);
+    const lines=[
+      "Они пока только знакомятся. Дай им время узнать друг друга.",
+      "Они уже узнают друг друга и охотнее проводят время вместе.",
+      "Между ними появляется доверие — они начинают лучше понимать друг друга.",
+      "Они стали хорошими друзьями и чаще поддерживают друг друга.",
+      "Это очень близкие друзья: у них уже есть свои маленькие традиции.",
+      "Их дружба достигла максимального уровня!"
+    ];
+    display.innerHTML='<div class="bond-hero-row"><img src="'+a.img+'" alt="'+a.n+'" onerror="this.style.display=\'none\'"><span style="font-size:18px;color:var(--gold)">♡</span><img src="'+b.img+'" alt="'+b.n+'" onerror="this.style.display=\'none\'"></div><div style="text-align:center;font-weight:bold">'+a.n+' и '+b.n+'</div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:10px"><b>Уровень дружбы '+level+'/6</b><span style="color:var(--muted)">'+points+' / 100</span></div><div class="bond-meter"><div class="bond-meter-fill" style="width:'+points+'%"></div></div><div class="bond-story">'+lines[level-1]+'</div>';
+    const today=new Date().toDateString(),done=st.characterBondDaily[key]===today;
+    if(note)note.innerText=points>=100?"Максимальная дружба уже достигнута!":done?"Сегодня они уже провели время вместе. Возвращайся завтра!":"Совместное время можно провести один раз в день для каждой пары.";
+    if(history) {
+      const pairs=Object.entries(st.characterBonds||{}).filter(([,v])=>Number(v)>0).sort((x,y)=>Number(y[1])-Number(x[1])).slice(0,8);
+      history.innerHTML=pairs.length?pairs.map(([k,v])=>{const ids=k.split("__"),x=HEROES.find(h=>h.id===ids[0]),y=HEROES.find(h=>h.id===ids[1]);return x&&y?'<div class="item"><b>'+x.n+' + '+y.n+'</b><span style="color:var(--gold);font-size:11px">'+v+'/100 ♡</span></div>':""}).join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Пока нет сложившихся дружеских пар.</p>';
+    }
+  }
+  function setBondPair() {
+    const a=document.getElementById("bond-first")?.value,b=document.getElementById("bond-second")?.value;
+    if(!a||!b||a===b)return renderCharacterBonds();
+    st.characterBondPair=[a,b];save();renderCharacterBonds();
+  }
+  function spendTimeWithCharacters() {
+    const pair=getBondPair();
+    if(pair.length!==2)return alert("Нужно открыть двух персонажей.");
+    const [a,b]=pair,key=bondKey(a.id,b.id),today=new Date().toDateString();
+    st.characterBonds=st.characterBonds||{};
+    st.characterBondDaily=st.characterBondDaily||{};
+    if(Number(st.characterBonds[key])>=100)return alert("У этой пары уже максимальный уровень дружбы!");
+    if(st.characterBondDaily[key]===today)return alert("Эта пара уже провела время вместе сегодня. Возвращайся завтра!");
+    st.characterBonds[key]=Math.min(100,(Number(st.characterBonds[key])||0)+10);
+    st.characterBondDaily[key]=today;
+    save();renderCharacterBonds();
+    alert(a.n+" и "+b.n+" стали немного ближе! +10 к дружбе ♡");
+  }
+
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
@@ -2660,6 +2832,8 @@
     if (id === "fish") initAqua();
     if (id === "world") { renderWorld(); loadCommunityUpdates(); }
     if (id === "astra") renderAstraExtras();
+    if (id === "studio") renderPhotoStudio();
+    if (id === "bonds") renderCharacterBonds();
   }
 
   loadCommunityUpdates();
