@@ -632,6 +632,8 @@
         <button class="hub-btn" onclick="go('pvp')"><span></span><b>Шипомёт</b><small>Случайная пара и общий чат </small></button>
         <button class="hub-btn" onclick="go('fish')"><span></span><b>Аквариум</b><small>Корми рыбок и собирай ⭐</small></button>
         <button class="hub-btn" onclick="go('quest')"><span></span><b>Квесты</b><small>Ежедневные задания</small></button>
+        <button class="hub-btn" onclick="go('minigames')"><span>🎮</span><b>Мини-игры</b><small>Викторины и испытания</small></button>
+        <button class="hub-btn" onclick="go('clubs')"><span>♧</span><b>Клубы игроков</b><small>Создавай команды и играй вместе</small></button>
       </div>
     </div>
   </div>
@@ -731,6 +733,40 @@
       <div class="title">ВАШИ ДРУЖЕСКИЕ ИСТОРИИ</div>
       <div id="bond-history"></div>
     </div>
+  </div>
+
+  <div id="t-minigames" class="tab">
+    <div class="card">
+      <div class="title">МИНИ-ИГРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Играй, проверяй себя и зарабатывай опыт со звёздами.</p>
+      <div class="hub-grid">
+        <button class="hub-btn" onclick="startMiniGame('hero')"><span>✦</span><b>Угадай персонажа</b><small>Узнай героя по подсказке</small></button>
+        <button class="hub-btn" onclick="startMiniGame('quiz')"><span>?</span><b>Викторина GachaStar</b><small>Вопросы о мире игры</small></button>
+        <button class="hub-btn" onclick="startMiniGame('memory')"><span>▦</span><b>Проверка памяти</b><small>Запомни последовательность</small></button>
+      </div>
+    </div>
+    <div class="card" id="mini-game-card">
+      <div class="title">ВЫБЕРИ ИГРУ</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center">За правильный ответ начисляется опыт. За ежедневную победу можно получить звёзды.</p>
+      <div id="mini-game-area"></div>
+    </div>
+    <div class="card"><div class="title">ТВОИ РЕЗУЛЬТАТЫ</div><div id="mini-game-stats"></div></div>
+  </div>
+
+  <div id="t-clubs" class="tab">
+    <div class="card">
+      <div class="title">КЛУБЫ ИГРОКОВ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Объединяйся с другими игроками, выполняй задания и набирай очки клуба.</p>
+      <input id="club-name" class="bond-select" maxlength="24" placeholder="Название нового клуба" style="width:100%;margin-bottom:8px">
+      <button class="btn" style="width:100%" onclick="createPlayerClub()">Создать клуб</button>
+      <div style="display:flex;gap:7px;margin-top:12px">
+        <input id="club-code" class="bond-select" maxlength="8" placeholder="Код клуба" style="min-width:0;flex:1">
+        <button class="btn btn-s" onclick="joinPlayerClub()">Вступить</button>
+      </div>
+      <p id="club-status" style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px"></p>
+    </div>
+    <div class="card"><div class="title">МОЙ КЛУБ</div><div id="my-club"></div></div>
+    <div class="card"><div class="title">ОТКРЫТЫЕ КЛУБЫ</div><div id="club-list"></div></div>
   </div>
 
   <div id="t-shop" class="tab">
@@ -2802,13 +2838,103 @@
     if(result)result.textContent=message+" Дружба +5, опыт +5.";
   }
 
+
+  const MINI_QUESTIONS = [
+    {q:"Как называется питомец GachaStar?",a:["Астра","Луни","Юи"],c:0},
+    {q:"Что можно собирать в аквариуме?",a:["Звёзды и декор","Машины","Книги"],c:0},
+    {q:"Где игроки могут общаться и объединяться?",a:["В клубах","В магазине","В настройках"],c:0},
+    {q:"Что повышает дружбу с героями?",a:["Совместные занятия","Покупка темы","Выход из игры"],c:0}
+  ];
+  let miniCurrent=null, miniMemorySeq=[];
+  function renderMiniStats(){
+    const el=document.getElementById("mini-game-stats");if(!el)return;
+    el.innerHTML="<div class='item'><b>Победы</b><b>"+(Number(st.miniWins)||0)+"</b></div><div class='item'><b>Правильные ответы</b><b>"+(Number(st.miniCorrect)||0)+"</b></div>";
+  }
+  function startMiniGame(type){
+    const area=document.getElementById("mini-game-area");if(!area)return;
+    miniCurrent=type;
+    if(type==="hero"){
+      const h=HEROES[Math.floor(Math.random()*HEROES.length)];
+      area.innerHTML="<p style='margin:12px 0;text-align:center'>"+({luni:"Любит загадки и исследовать новое.",kiki:"Обожает весёлые и необычные идеи.",mik:"Любит порядок и продуманные планы.",noa:"Предпочитает уют и добрые истории.",kail:"Обожает испытания.",niks:"Ценит свободу и необычные идеи.",ast:"Любит заботу и игры.",tian:"Любит командную работу.",endry:"Обожает соревнования.",yui:"Любит творчество."}[h.id])+"</p><div class='hub-grid'>"+HEROES.slice().sort(()=>Math.random()-.5).slice(0,5).map(x=>"<button class='hub-btn' onclick='answerMiniGame("+JSON.stringify(x.id===h.id)+")'>"+x.n+"</button>").join("")+"</div>";
+      miniCurrentAnswer=h.id;
+    }else if(type==="quiz"){
+      const q=MINI_QUESTIONS[Math.floor(Math.random()*MINI_QUESTIONS.length)];
+      area.innerHTML="<p style='margin:12px 0;text-align:center;font-weight:bold'>"+q.q+"</p><div class='hub-grid'>"+q.a.map((a,i)=>"<button class='hub-btn' onclick='answerMiniGame("+JSON.stringify(i===q.c)+")'>"+a+"</button>").join("")+"</div>";
+    }else{
+      miniMemorySeq=Array.from({length:4},()=>Math.floor(Math.random()*4)+1);
+      area.innerHTML="<p style='text-align:center;margin:12px 0'>Запомни последовательность:</p><div style='font-size:28px;text-align:center;letter-spacing:8px;color:var(--gold)'>"+miniMemorySeq.join(" ")+"</div><p style='font-size:11px;text-align:center;color:var(--muted);margin:10px 0'>Введи числа в том же порядке, через пробел.</p><input id='memory-answer' class='bond-select' placeholder='Например: 1 2 3 4' style='width:100%'><button class='btn' style='width:100%;margin-top:8px' onclick='answerMemoryGame()'>Проверить</button>";
+    }
+  }
+  let miniCurrentAnswer="";
+  function answerMiniGame(correct){
+    const area=document.getElementById("mini-game-area");if(!area)return;
+    if(correct){st.miniWins=(Number(st.miniWins)||0)+1;st.miniCorrect=(Number(st.miniCorrect)||0)+1;addXP(10);if(!st.miniDaily||st.miniDaily!==new Date().toDateString()){st.stars+=5;st.miniDaily=new Date().toDateString();area.innerHTML="<p style='text-align:center;color:var(--gold)'>Верно! +10 XP и +5 ⭐ за первую победу сегодня!</p>";}else area.innerHTML="<p style='text-align:center;color:var(--gold)'>Верно! +10 XP. Отличная работа!</p>";}
+    else area.innerHTML="<p style='text-align:center'>Пока неверно. Попробуй ещё раз!</p>";
+    save();renderMiniStats();
+  }
+  function answerMemoryGame(){
+    const input=document.getElementById("memory-answer");if(!input)return;
+    const ok=input.value.trim().split(/\s+/).join(",")===miniMemorySeq.join(",");
+    answerMiniGame(ok);
+  }
+  async function loadPlayerClubs(){
+    const list=document.getElementById("club-list"),mine=document.getElementById("my-club");if(!list||!mine)return;
+    list.innerHTML="Загружаем клубы...";
+    try{
+      const data=await(await fetch(DB+"/clubs.json")).json()||{};
+      const clubs=Object.entries(data).map(([id,c])=>({id,...c}));
+      const own=clubs.find(c=>(c.members||{} )[UID]);
+      mine.innerHTML=own?("<b>"+escapeClubText(own.name)+"</b><p style='font-size:11px;color:var(--muted);margin:6px 0'>Код приглашения: <b>"+own.code+"</b> · Участников: "+Object.keys(own.members||{}).length+" · Очки: "+(own.points||0)+"</p><button class='btn btn-s' onclick='clubDailyTask("+JSON.stringify(own.id)+")'>Выполнить задание клуба</button>"):"<p style='color:var(--muted);font-size:12px'>Ты пока не состоишь в клубе.</p>";
+      list.innerHTML=clubs.length?clubs.slice(0,20).map(c=>"<div class='item'><div><b>"+escapeClubText(c.name)+"</b><br><small style='color:var(--muted)'>Участников: "+Object.keys(c.members||{}).length+" · Очки: "+(c.points||0)+"</small></div><button class='btn btn-s' onclick='joinPlayerClub("+JSON.stringify(c.code)+")'>Вступить</button></div>").join(""):"<p style='font-size:12px;color:var(--muted)'>Пока клубов нет. Создай первый!</p>";
+    }catch(e){list.textContent="Не удалось загрузить клубы. Попробуй позже.";}
+  }
+  function escapeClubText(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  async function createPlayerClub(){
+    const inp=document.getElementById("club-name"),name=inp?.value.trim();
+    if(!name)return alert("Введи название клуба.");
+    const status=document.getElementById("club-status");if(status)status.textContent="Создаём клуб...";
+    try{
+      const code=Math.random().toString(36).slice(2,7).toUpperCase();
+      const club={name,code,owner:UID,members:{[UID]:{name:TELEGRAM_NAME,username:TELEGRAM_USERNAME}},points:0,created:Date.now(),daily:{}};
+      const res=await fetch(DB+"/clubs.json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(club)});
+      const out=await res.json();if(!out.name)throw Error("save failed");
+      if(status)status.textContent="Клуб создан! Код: "+code;
+      inp.value="";await loadPlayerClubs();
+    }catch(e){if(status)status.textContent="Не удалось создать клуб. Попробуй ещё раз.";}
+  }
+  async function joinPlayerClub(codeArg){
+    const inp=document.getElementById("club-code"),code=String(codeArg||inp?.value||"").trim().toUpperCase();
+    if(!code)return alert("Введи код клуба.");
+    try{
+      const data=await(await fetch(DB+"/clubs.json")).json()||{};
+      const found=Object.entries(data).find(([id,c])=>String(c.code).toUpperCase()===code);
+      if(!found)return alert("Клуб с таким кодом не найден.");
+      const [id,club]=found;
+      if(Object.keys(club.members||{}).length>=30)return alert("В клубе уже 30 участников.");
+      await fetch(DB+"/clubs/"+id+"/members/"+UID+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:TELEGRAM_NAME,username:TELEGRAM_USERNAME})});
+      if(inp)inp.value="";const status=document.getElementById("club-status");if(status)status.textContent="Ты вступил(а) в клуб «"+club.name+"»!";
+      await loadPlayerClubs();
+    }catch(e){alert("Не удалось вступить в клуб. Попробуй позже.");}
+  }
+  async function clubDailyTask(id){
+    try{
+      const ref=await(await fetch(DB+"/clubs/"+id+".json")).json();if(!ref)return;
+      const day=new Date().toDateString();
+      if(ref.daily&&ref.daily[UID]===day)return alert("Ты уже выполнил(а) задание клуба сегодня!");
+      await fetch(DB+"/clubs/"+id+"/daily/"+UID+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(day)});
+      await fetch(DB+"/clubs/"+id+"/points.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify((Number(ref.points)||0)+10)});
+      st.stars+=5;addXP(10);save();alert("Задание клуба выполнено! +10 очков клубу, +5 ⭐ и +10 XP.");
+      loadPlayerClubs();
+    }catch(e){alert("Не удалось выполнить задание клуба.");}
+  }
+
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",characters:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
@@ -2818,6 +2944,8 @@
     if (id === "fish") initAqua();
     if (id === "world") { renderWorld(); loadCommunityUpdates(); }
     if (id === "characters") renderCharacterHub();
+    if (id === "minigames") renderMiniStats();
+    if (id === "clubs") loadPlayerClubs();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
   }
