@@ -944,6 +944,54 @@
 #t-prof .pet-walker.hit-reaction .pet-sprite{animation:astraHitReaction .42s ease-in-out 3!important;filter:brightness(1.08) saturate(1.3)}
 #t-prof .pet-walker.hit-reaction:after{content:"💢";position:absolute;right:4px;top:0;z-index:9;font-size:30px;animation:petHitMark .5s ease-in-out 3;pointer-events:none}
 @keyframes petHitMark{0%,100%{opacity:0;transform:scale(.5) rotate(-15deg)}40%,75%{opacity:1;transform:scale(1.1) rotate(9deg)}}
+
+/* Gacha: dark burgundy iOS glass refresh */
+#t-gacha.gacha-tab{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+#t-gacha .card,#t-gacha .gacha-stats-card{border:1px solid rgba(255,185,205,.12)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(49,20,34,.88),rgba(22,12,22,.94))!important;box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important}
+#t-gacha .gacha-card{position:relative;overflow:visible;text-align:center;padding:24px 16px 18px!important;border-color:rgba(255,199,112,.2)!important}
+#t-gacha .rarity-badge{position:relative;z-index:2;display:table;margin:0 auto 16px;padding:8px 17px;border-radius:999px;font-size:11px;letter-spacing:.65px;line-height:1.25;color:#271407;background:linear-gradient(135deg,#fff0b0,#f6bd50 55%,#c77c20);box-shadow:0 0 20px rgba(255,190,75,.38),inset 0 1px 0 #fff8;white-space:nowrap}
+#t-gacha .rarity-badge-3{background:linear-gradient(135deg,#d9efff,#70baff);box-shadow:0 0 18px #3d9dff55}
+#t-gacha .rarity-badge-4{background:linear-gradient(135deg,#f0dcff,#bd86ff);box-shadow:0 0 18px #a855f755}
+#t-gacha .rarity-badge-5,#t-gacha .rarity-badge-6{background:linear-gradient(135deg,#fff0b0,#f6bd50 55%,#c77c20);box-shadow:0 0 22px #f4b94266}
+#t-gacha .gacha-img-box{position:relative;width:164px;height:164px;margin:0 auto 12px;border:1px solid rgba(255,255,255,.22)!important;border-radius:26px!important;overflow:hidden;background:rgba(40,18,32,.8)!important;box-shadow:0 0 0 5px rgba(255,255,255,.025),0 12px 28px #0007;transition:box-shadow .3s ease,transform .3s ease}
+#t-gacha .gacha-img-box img{width:100%;height:100%;object-fit:cover}
+#t-gacha .gacha-img-box.rarity-5,#t-gacha .gacha-img-box.rarity-6{box-shadow:0 0 0 1px #f7c75d88,0 0 30px #f5b94255,0 12px 28px #0008}
+#t-gacha .gacha-img-box.rarity-4{box-shadow:0 0 0 1px #c28aff88,0 0 30px #a855f755,0 12px 28px #0008}
+#t-gacha .gacha-img-box.rarity-3{box-shadow:0 0 0 1px #6abaff88,0 0 30px #3299ff55,0 12px 28px #0008}
+#t-gacha .gacha-hero-name{font-size:21px;margin:0 0 5px;color:#fff;letter-spacing:.2px}
+#t-gacha .gacha-result-note{color:#f5c46e;font-size:12px;min-height:18px;margin:0 0 14px}
+#t-gacha .gacha-charge-wrap{max-width:290px;margin:0 auto 13px;padding:10px 13px;border-radius:17px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075)}
+#t-gacha .gacha-charge-label{display:flex;justify-content:space-between;align-items:center;color:#cbbac3;font-size:9px;letter-spacing:.8px}
+#t-gacha .gacha-charge-label b{color:#fff;font-size:11px;letter-spacing:0}
+#t-gacha .gacha-charges{display:flex;justify-content:center;gap:19px;margin-top:7px}
+#t-gacha .gacha-charge{font-size:22px;color:#75616b;opacity:.38;filter:grayscale(1);transition:.25s}
+#t-gacha .gacha-charge.is-charged{color:#ffdc76;opacity:1;filter:none;text-shadow:0 0 8px #ffc44d,0 0 17px #ff5b55;animation:gachaChargeGlow 2s ease-in-out infinite alternate}
+@keyframes gachaChargeGlow{to{filter:brightness(1.3);transform:translateY(-2px)}}
+#t-gacha .gacha-spin-btn{display:block;width:100%;min-height:56px;margin:0 auto;padding:13px 16px;border:1px solid rgba(255,224,170,.5)!important;border-radius:18px!important;background:linear-gradient(110deg,#ff394f,#b80f3e 55%,#f0a52e)!important;color:#fff!important;font-size:15px;font-weight:850;letter-spacing:.2px;text-shadow:0 1px 2px #4d071a;box-shadow:0 8px 0 #68102d,0 12px 22px #e22b5540,inset 0 1px 0 #ffffff80;transition:transform .15s,filter .15s}
+#t-gacha .gacha-spin-btn:not(:disabled):active{transform:translateY(4px);box-shadow:0 4px 0 #68102d,0 8px 15px #e22b5540}
+#t-gacha .gacha-spin-btn.is-cooldown{background:linear-gradient(145deg,rgba(105,75,86,.65),rgba(45,31,42,.9))!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 #ffffff12,0 5px 16px #0004;color:#e8dce2!important;text-shadow:none}
+#t-gacha .gacha-timer{margin:12px 0 0;color:#c4aeb9;font-size:11px;line-height:1.5}
+#t-gacha .gacha-stats-card{padding:13px}
+#t-gacha .gacha-stat-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#t-gacha .gacha-stat-pill{padding:9px 3px;text-align:center;border-radius:13px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:#eee}
+#t-gacha .rarity-pill-1{color:#d8d0d5}.rarity-pill-3{color:#83c9ff!important;background:#2678b51c!important}.rarity-pill-4{color:#d7aaff!important;background:#9c4bd51c!important}.rarity-pill-5{color:#ffd47c!important;background:#c58b241c!important}.rarity-pill-6{color:#ff9bc1!important;background:#d83c791c!important}
+#t-gacha .gacha-total{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:11px;color:#bdaab4;font-size:11px}
+#t-gacha .gacha-total b{color:#fff;font-size:12px}
+#t-gacha .gacha-total span{opacity:.35;margin:0 3px}
+#t-gacha .gacha-altar{padding:17px!important}
+#t-gacha .gacha-altar .title,#t-gacha .gacha-history-card .title{margin-bottom:7px}
+#t-gacha .gacha-altar-note{margin:0 0 14px;text-align:center;color:#c5b2bc;font-size:11px;line-height:1.5}
+#t-gacha .gacha-shard-row{display:flex;justify-content:center;gap:12px;margin:0 auto 10px}
+#t-gacha .gacha-shard-slot{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;border:1px dashed rgba(255,255,255,.19);background:rgba(255,255,255,.035);color:#76636e;font-size:25px;transition:.25s}
+#t-gacha .gacha-shard-slot.has-shard{border:1px solid #e8b75b;background:linear-gradient(145deg,#69461f88,#2a1b22);color:#ffe49b;text-shadow:0 0 12px #ffc44d;box-shadow:0 0 18px #f6b94238,inset 0 1px 0 #fff4}
+#t-gacha .gacha-shard-count{text-align:center;color:#cbbac3;font-size:11px;margin-bottom:12px}
+#t-gacha .gacha-shard-count b{color:#ffd47c;font-size:14px}
+#t-gacha .gacha-craft-btn{width:100%;min-height:49px;border-radius:16px!important;background:linear-gradient(110deg,#f3bd55,#bd7726)!important;color:#271607!important;border:1px solid #ffe0a080!important;box-shadow:0 6px 0 #70421b,0 10px 18px #0004,inset 0 1px 0 #fff9;font-size:12px;font-weight:850}
+#t-gacha .gacha-craft-btn:disabled{opacity:.42;filter:saturate(.5);box-shadow:none}
+#t-gacha .gacha-history-list{display:flex;flex-direction:column;gap:6px;color:#cbbac3;font-size:12px;text-align:left}
+#t-gacha .gacha-history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.055);color:#fff}
+#t-gacha .gacha-history-item span{font-size:10px;color:#eac67e;white-space:nowrap}
+@media(max-width:380px){#t-gacha .gacha-stat-pills{gap:5px}#t-gacha .gacha-stat-pill{font-size:10px;padding:8px 2px}#t-gacha .gacha-img-box{width:148px;height:148px}}
 </style>
 </head>
 <body>
@@ -1059,27 +1107,37 @@
     <div class="feature-card"><div class="feature-title">ОБЩИЙ ДНЕВНИК ВСТРЕЧ</div><p class="feature-hint">Здесь хранятся ваши последние совместные моменты со всеми героями.</p><div id="character-hub-diary"></div></div>
   </div>
 
-  <div id="t-gacha" class="tab">
+  <div id="t-gacha" class="tab gacha-tab">
     <div class="card gacha-card">
-      <div class="rarity-badge" id="g-rar">5 ЛЕГЕНДАРНЫЙ</div>
-      <div class="gacha-img-box"><img id="g-img" src="Луни.jpg" onerror="this.src='Астра.jpg'" alt="Герой"></div>
-      <h2 id="g-name" style="font-size:20px;margin-bottom:4px;">Луни</h2>
-      <p id="g-desc" style="color:var(--gold);font-size:12px;min-height:16px;"> Доступно 3 бесплатные карточки!</p>
-      <button class="btn" id="spin-btn" onclick="spin()"> Испытать удачу (3/3)</button>
-      <p id="spin-timer" style="color:var(--muted);font-size:11px;margin-top:6px;">Обновляется каждые 2 часа</p>
+      <div class="rarity-badge" id="g-rar">5★ ЛЕГЕНДАРНЫЙ</div>
+      <div class="gacha-img-box rarity-5" id="gacha-portrait"><img id="g-img" src="Луни.jpg" onerror="this.src='Астра.jpg'" alt="Герой"></div>
+      <h2 id="g-name" class="gacha-hero-name">Луни</h2>
+      <p id="g-desc" class="gacha-result-note">Твоя следующая удача уже близко ✨</p>
+      <div class="gacha-charge-wrap">
+        <div class="gacha-charge-label"><span>БЕСПЛАТНЫЕ ПОПЫТКИ</span><b id="gacha-charge-count">3 / 3</b></div>
+        <div class="gacha-charges" id="gacha-charges" aria-label="Осталось 3 попытки">
+          <span class="gacha-charge">⚡</span><span class="gacha-charge">⚡</span><span class="gacha-charge">⚡</span>
+        </div>
+      </div>
+      <button class="btn gacha-spin-btn" id="spin-btn" onclick="spin()">✨ Испытать удачу (3/3)</button>
+      <p id="spin-timer" class="gacha-timer">3 бесплатные крутки каждые 2 часа</p>
     </div>
-    <div class="stats-bar" id="g-stats">1: 0 | 3: 1 | 5: 2 | 6: 0 | ⭐ 410</div>
-
-    <div class="card">
-      <div class="title">️ АЛТАРЬ СЛИЯНИЯ ПОВТОРОК</div>
-      <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px;">За каждый повтор даётся +1 осколок, Объедини 3 осколка в редкую награду!</p>
-      <div style="text-align:center;font-size:13px;margin-bottom:8px;"> Твои осколки: <b id="shards-cnt" style="color:var(--gold)">0</b> / 3</div>
-      <button class="btn" id="craft-btn" style="background:linear-gradient(90deg,#f59e0b,#d97706)" onclick="craftHero()">️ Объединить 3 осколка (+120 ⭐ / герой)</button>
+    <div class="gacha-stats-card">
+      <div class="gacha-stat-pills" id="g-stats"></div>
+      <div class="gacha-total">Всего круток <b id="gacha-total-spins">0</b> <span>·</span> Баланс <b id="gacha-star-balance">0 ⭐</b></div>
     </div>
-
-    <div class="card">
-      <div class="title"> ИСТОРИЯ ВЫПАДЕНИЙ</div>
-      <div id="gacha-hist" style="font-size:12px;color:var(--muted);text-align:center;">Пока пусто — сделай крутку!</div>
+    <div class="card gacha-altar">
+      <div class="title">💎 АЛТАРЬ СЛИЯНИЯ ПОВТОРОК</div>
+      <p class="gacha-altar-note">Собирай осколки за повторных героев и объединяй три в награду.</p>
+      <div class="gacha-shard-row" id="gacha-shard-slots">
+        <div class="gacha-shard-slot">✧</div><div class="gacha-shard-slot">✧</div><div class="gacha-shard-slot">✧</div>
+      </div>
+      <div class="gacha-shard-count">Осколки <b id="shards-cnt">0</b> / 3</div>
+      <button class="btn gacha-craft-btn" id="craft-btn" onclick="craftHero()">💠 Объединить 3 осколка (+120 ⭐ / герой)</button>
+    </div>
+    <div class="card gacha-history-card">
+      <div class="title">📜 ИСТОРИЯ ВЫПАДЕНИЙ</div>
+      <div id="gacha-hist" class="gacha-history-list">Пока пусто — сделай крутку!</div>
     </div>
   </div>
 
@@ -1984,11 +2042,19 @@
 
     renderAchievements();
 
-    document.getElementById("g-stats").innerText = `1: ${st.counts["1"]} | 3: ${st.counts["3"]} | 5: ${st.counts["5"]} | 6: ${st.counts["6"]} | ⭐ ${st.stars}`;
-    document.getElementById("shards-cnt").innerText = st.shards;
-    document.getElementById("craft-btn").disabled = st.shards < 3;
+    const rarityKeys=["1","3","4","5","6"];
+    const totalGachaSpins=rarityKeys.reduce((sum,key)=>sum+(Number(st.counts[key])||0),0);
+    document.getElementById("g-stats").innerHTML=rarityKeys.map(key=>'<span class="gacha-stat-pill rarity-pill-'+key+'">'+key+'★: '+(Number(st.counts[key])||0)+'</span>').join("");
+    const totalEl=document.getElementById("gacha-total-spins"),balanceEl=document.getElementById("gacha-star-balance");
+    if(totalEl)totalEl.textContent=totalGachaSpins.toLocaleString("ru-RU");
+    if(balanceEl)balanceEl.textContent=Number(st.stars||0).toLocaleString("ru-RU")+" ⭐";
+    document.getElementById("shards-cnt").innerText=st.shards;
+    const craftBtn=document.getElementById("craft-btn");if(craftBtn)craftBtn.disabled=st.shards<3;
+    const shardSlots=document.getElementById("gacha-shard-slots");
+    if(shardSlots)shardSlots.innerHTML=Array.from({length:3},(_,i)=>'<div class="gacha-shard-slot '+(i<Math.min(3,st.shards)?'has-shard':'')+'">'+(i<Math.min(3,st.shards)?'💎':'✧')+'</div>').join("");
+    updateGachaRarityVisual(document.getElementById("g-rar").textContent||"5");
     if (st.hist.length) {
-      document.getElementById("gacha-hist").innerHTML = st.hist.slice(0, 4).map(x => `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#fff;"> <b>${x.n}</b> (${x.rar})</div>`).join("");
+      document.getElementById("gacha-hist").innerHTML = st.hist.slice(0, 8).map(x => `<div class="gacha-history-item"><b>${x.n}</b><span>${String(x.rar).replace(/^([1-6])\\s*/,"$1★ ")}</span></div>`).join("");
     }
 
     document.getElementById("hunger-txt").innerText = Math.round(st.hunger) + "%";
@@ -2419,19 +2485,29 @@
   }
 
   const MAX_SPINS = 3, COOLDOWN = 2 * 60 * 60 * 1000;
+  function updateGachaRarityVisual(rarity) {
+    const match=String(rarity||"5").match(/[1-6]/),level=match?match[0]:"5";
+    const portrait=document.getElementById("gacha-portrait"),badge=document.getElementById("g-rar");
+    if(portrait)portrait.className="gacha-img-box rarity-"+level;
+    if(badge){badge.className="rarity-badge rarity-badge-"+level;badge.innerText=String(rarity||"5 ЛЕГЕНДАРНЫЙ").replace(/^([1-6])\s*/,"$1★ ");}
+  }
   function updateSpinUI() {
-    const now = Date.now();
-    if (now - st.lastReset >= COOLDOWN) { st.spinsLeft = MAX_SPINS; st.lastReset = now; save(); }
-    const btn = document.getElementById("spin-btn"), tEl = document.getElementById("spin-timer");
-    if (!btn) return;
-    if (st.spinsLeft > 0) {
-      btn.disabled = false; btn.innerText = ` Испытать удачу (${st.spinsLeft}/${MAX_SPINS})`;
-      tEl.innerText = `Бесплатных попыток: ${st.spinsLeft} из ${MAX_SPINS}`;
-    } else {
-      btn.disabled = true;
-      const d = COOLDOWN - (now - st.lastReset);
-      const ts = `${String(Math.floor(d/3600000)).padStart(2,'0')}:${String(Math.floor((d%3600000)/60000)).padStart(2,'0')}:${String(Math.floor((d%60000)/1000)).padStart(2,'0')}`;
-      btn.innerText = `⏳ Ждём: ${ts}`; tEl.innerText = `Новые 3 карточки через ${ts}`;
+    const now=Date.now();
+    if(now-st.lastReset>=COOLDOWN){st.spinsLeft=MAX_SPINS;st.lastReset=now;save();}
+    const btn=document.getElementById("spin-btn"),tEl=document.getElementById("spin-timer");
+    if(!btn)return;
+    const left=Math.max(0,Math.min(MAX_SPINS,Number(st.spinsLeft)||0));
+    const count=document.getElementById("gacha-charge-count"),charges=document.getElementById("gacha-charges");
+    if(count)count.textContent=left+" / "+MAX_SPINS;
+    if(charges){charges.innerHTML=Array.from({length:MAX_SPINS},(_,i)=>'<span class="gacha-charge '+(i<left?'is-charged':'')+'">⚡</span>').join("");charges.setAttribute("aria-label","Осталось "+left+" попыток");}
+    if(left>0){
+      btn.disabled=false;btn.classList.remove("is-cooldown");btn.innerText="✨ Испытать удачу ("+left+"/"+MAX_SPINS+")";
+      if(tEl)tEl.innerText="Доступно круток: "+left+" из 3!";
+    }else{
+      const d=Math.max(0,COOLDOWN-(now-st.lastReset));
+      const ts=String(Math.floor(d/3600000)).padStart(2,"0")+":"+String(Math.floor(d%3600000/60000)).padStart(2,"0")+":"+String(Math.floor(d%60000/1000)).padStart(2,"0");
+      btn.disabled=true;btn.classList.add("is-cooldown");btn.innerText="⏳ Ждём: "+ts;
+      if(tEl)tEl.innerText="Попытки закончились. Новые 3 крутки через: "+ts;
     }
   }
   setInterval(updateSpinUI, 1000);
@@ -2441,7 +2517,7 @@
     if (st.spinsLeft === MAX_SPINS) st.lastReset = Date.now();
     st.spinsLeft -= 1; st.qSpin += 1; addXP(15);
     const h = HEROES[Math.floor(Math.random() * HEROES.length)];
-    document.getElementById("g-rar").innerText = h.rar;
+    updateGachaRarityVisual(h.rar);
     document.getElementById("g-img").src = h.img;
     document.getElementById("g-name").innerText = h.n;
     const sk = h.rar.slice(0, 2); st.counts[sk] = (st.counts[sk] || 0) + 1;
