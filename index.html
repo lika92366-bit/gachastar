@@ -87,7 +87,7 @@
     .hub-btn small { font-size:10px; color:var(--muted); text-align:center; }
     .tab { display: none; } .tab.active { display: block; }
 
-    .pet-scene { position:relative; height:340px; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); margin-bottom:9px;
+    .pet-scene { position:relative; height:390px; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); margin-bottom:9px;
       background:linear-gradient(180deg,#f4dfc9 0 69%,#b97852 69% 72%,#87533e 100%); }
     .pet-scene::before { content:""; position:absolute; z-index:0; left:9%; top:7%; width:34%; height:46%; border:8px solid #8b5e52; border-radius:7px; box-shadow:0 0 0 3px #f7e5d3,0 5px 14px #593b3b55; background:
       linear-gradient(90deg,transparent 47%,#8b5e52 48% 52%,transparent 53%),
@@ -104,9 +104,9 @@
     .pet-hunger-head { display:flex; justify-content:space-between; gap:8px; }
     .pet-hunger-track { height:8px; background:#130f26; border-radius:8px; overflow:hidden; margin-top:5px; }
     .pet-hunger-fill { height:100%; width:100%; background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e); transition:width .3s ease; }
-    .pet-walker { position:absolute; z-index:2; bottom:0; left:2%; width:180px; height:315px; transition:left .45s ease; animation:astraPatrol 18s ease-in-out infinite; transform-origin:center bottom; }
-    .pet-sprite { width:180px; height:315px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"); background-size:auto 100%; background-position:center bottom; background-repeat:no-repeat; animation:none; }
-    @keyframes astraPatrol { 0% { left:2%; transform:scaleX(1); } 46% { left:calc(98% - 180px); transform:scaleX(1); } 50% { left:calc(98% - 180px); transform:scaleX(-1); } 96% { left:2%; transform:scaleX(-1); } 100% { left:2%; transform:scaleX(1); } }
+    .pet-walker { position:absolute; z-index:2; bottom:0; left:2%; width:240px; height:380px; transition:left .45s ease; animation:astraPatrol 18s ease-in-out infinite; transform-origin:center bottom; }
+    .pet-sprite { width:240px; height:380px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"); background-size:auto 100%; background-position:center bottom; background-repeat:no-repeat; animation:none; }
+    @keyframes astraPatrol { 0% { left:2%; transform:scaleX(1); } 46% { left:calc(98% - 240px); transform:scaleX(1); } 50% { left:calc(98% - 240px); transform:scaleX(-1); } 96% { left:2%; transform:scaleX(-1); } 100% { left:2%; transform:scaleX(1); } }
     @keyframes astraWalkBob { from { transform:translateY(0) rotate(-1deg); } to { transform:translateY(-3px) rotate(1deg); } }
     .pet-walker:not(.paused):not(.eating):not(.happy):not(.hugging):not(.playing) .pet-sprite { animation:astraWalkBob .42s ease-in-out infinite alternate; }
     .pet-walker.paused:not(.angry):not(.overfed):not(.tired):not(.sleeping):not(.eating):not(.happy) .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080102558_2.png"); }
@@ -114,6 +114,8 @@
     .pet-walker.sleeping { width:315px; height:180px; left:calc(50% - 157px); bottom:8px; animation:none; }
     .pet-walker.sleeping .pet-sprite { width:315px; height:180px; background-size:100% auto; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102641782_3.png"); }
     .pet-walker.overfed .pet-sprite, .pet-walker.angry .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102855994_4.png"); }
+    .pet-walker.hit-reaction .pet-sprite { animation:astraHitReaction .55s ease-in-out 2; }
+    @keyframes astraHitReaction { 0%,100% { transform:translateX(0) rotate(0); } 20% { transform:translateX(-7px) rotate(-4deg); } 45% { transform:translateX(6px) rotate(4deg); } 70% { transform:translateX(-4px) rotate(-2deg); } }
     .pet-walker.eating .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_175120786_4.png"); }
     .pet-walker.happy .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_081249974_4.png"); }
     .pet-walker.playing .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_081232523_3.png"); }
@@ -1383,12 +1385,12 @@
     changeAstraTrust(-25);
     const walker=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
-    walker.classList.remove("happy","eating","overfed","tired","sleeping");
-    walker.classList.add("paused","angry");
+    walker.classList.remove("happy","eating","overfed","tired","sleeping","hit-reaction");
+    walker.classList.add("paused","angry","hit-reaction");
     showPetMessage(petName+" расстроился(ась) и пока не хочет общаться. ",true,true);
     addAstraDiary(petName+" расстроился(ась) после неприятного взаимодействия.");
     save();
-    petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused");applyAstraMood();},3500);
+    petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused","hit-reaction");applyAstraMood();},3500);
   }
 
   function playWithPet() {
