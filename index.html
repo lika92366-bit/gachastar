@@ -389,6 +389,8 @@
         <button class="btn btn-s" onclick="characterDailyAction('train')">Потренироваться</button>
         <button class="btn btn-s" onclick="characterDailyAction('walk')">Погулять</button>
         <button class="btn btn-s" onclick="characterDailyAction('create')">Создать что-то вместе</button>
+        <button class="btn btn-s" onclick="characterDailyAction('quest')">Выполнить задание</button>
+        <button class="btn btn-s" onclick="characterDailyAction('gift')">Подарить подарок · 15 ⭐</button>
       </div><div id="character-focus-result" class="world-note">Выбери занятие — у каждого героя будет своя реакция.</div></div>
     <div class="feature-card"><div class="feature-title">ИСТОРИЯ ДНЯ</div><div id="character-daily-story" class="world-note"></div></div>
     <div class="feature-card"><div class="feature-title">ОБЩИЙ ДНЕВНИК ВСТРЕЧ</div><p class="feature-hint">Здесь хранятся ваши последние совместные моменты со всеми героями.</p><div id="character-hub-diary"></div></div>
@@ -2731,22 +2733,24 @@
 
 
   const CHARACTER_PROFILES = {
-    luni:{tag:"Любит загадки, новые места и спокойные вечера.",style:"Наблюдательный и любознательный герой"},
-    kiki:{tag:"Обожает весёлые идеи, игры и маленькие сюрпризы.",style:"Энергичный и творческий герой"},
-    mik:{tag:"Предпочитает продуманные планы и честные разговоры.",style:"Спокойный и рассудительный герой"},
-    noa:{tag:"Любит уют, интересные истории и внимание к деталям.",style:"Внимательный и мечтательный герой"},
-    kail:{tag:"Выбирает сложные испытания и не боится приключений.",style:"Смелый и решительный герой"},
-    niks:{tag:"Ценит свободу, необычные идеи и самостоятельность.",style:"Независимый и загадочный герой"},
-    ast:{tag:"Любит заботу, игры и совместные приключения.",style:"Живая и любознательная спутница"},
-    tian:{tag:"Любит командные задания и моменты, проведённые вместе.",style:"Дружный дуэт, который действует сообща"},
-    endry:{tag:"Интересуется открытиями, соревнованиями и новыми задачами.",style:"Целеустремлённый и активный герой"},
-    yui:{tag:"Любит творчество, красивые мелочи и добрые разговоры.",style:"Мягкий и творческий герой"}
+    luni:{tag:"Любит загадки, новые места и спокойные вечера.",style:"Наблюдательный и любознательный герой",task:"Найди три интересные детали в новой локации."},
+    kiki:{tag:"Обожает весёлые идеи, игры и маленькие сюрпризы.",style:"Энергичный и творческий герой",task:"Придумай новое развлечение для всей команды."},
+    mik:{tag:"Предпочитает продуманные планы и честные разговоры.",style:"Спокойный и рассудительный герой",task:"Составь план небольшого приключения."},
+    noa:{tag:"Любит уют, интересные истории и внимание к деталям.",style:"Внимательный и мечтательный герой",task:"Найди красивое место и придумай ему историю."},
+    kail:{tag:"Выбирает сложные испытания и не боится приключений.",style:"Смелый и решительный герой",task:"Пройди тренировочное испытание."},
+    niks:{tag:"Ценит свободу, необычные идеи и самостоятельность.",style:"Независимый и загадочный герой",task:"Отыщи необычную идею для следующей вылазки."},
+    ast:{tag:"Любит заботу, игры и совместные приключения.",style:"Живая и любознательная спутница",task:"Устрой весёлую игру и подними всем настроение."},
+    tian:{tag:"Любит командные задания и моменты, проведённые вместе.",style:"Дружный дуэт, который действует сообща",task:"Выполните одно командное задание вместе."},
+    endry:{tag:"Интересуется открытиями, соревнованиями и новыми задачами.",style:"Целеустремлённый и активный герой",task:"Попробуй установить личный рекорд."},
+    yui:{tag:"Любит творчество, красивые мелочи и добрые разговоры.",style:"Мягкий и творческий герой",task:"Придумай идею для маленького творческого проекта."}
   };
   const CHARACTER_ACTIONS = {
     talk:{label:"Поговорили",lines:["Вы обсудили планы и узнали друг о друге кое-что новое.","Разговор получился тёплым — герой поделился своей мыслью.","Вы придумали тему для следующей встречи."]},
     train:{label:"Потренировались",lines:["Вы устроили небольшую тренировку и поддерживали друг друга.","Вы попробовали новое упражнение и стали увереннее.","Тренировка закончилась дружеским соревнованием."]},
     walk:{label:"Погуляли",lines:["Вы исследовали новое место и нашли интересную мелочь.","Прогулка подарила вам несколько весёлых воспоминаний.","Вы выбрали красивое место и немного отдохнули."]},
-    create:{label:"Создали вместе",lines:["Вы придумали совместный проект и выбрали ему название.","Вы сделали набросок общей идеи для будущего события.","Вы собрали маленькую коллекцию памятных вещей."]}
+    create:{label:"Создали вместе",lines:["Вы придумали совместный проект и выбрали ему название.","Вы сделали набросок общей идеи для будущего события.","Вы собрали маленькую коллекцию памятных вещей."]},
+    quest:{label:"Выполнили задание",lines:["Вы справились с заданием и записали результат в дневник.","Задание выполнено! Герой доволен вашей командной работой.","Вы прошли испытание и стали ещё немного ближе."]},
+    gift:{label:"Получили подарок",cost:15,lines:["Подарок очень понравился! Герой поблагодарил тебя.","Маленький подарок сделал этот день приятнее.","Герой обрадовался сюрпризу и сохранил его на память."]}
   };
   function renderCharacterHub(){
     const roster=document.getElementById("character-hub-roster");
@@ -2763,7 +2767,7 @@
     }).join("");
     const profile=document.getElementById("character-focus-profile");
     const level=Math.floor((Number(bonds[focus.id])||0)/20)+1,desc=CHARACTER_PROFILES[focus.id];
-    if(profile)profile.innerHTML='<div class="character-focus-head"><img src="'+focus.img+'" alt="'+focus.n+'" onerror="this.style.display=&quot;none&quot;"><div><b style="font-size:17px">'+focus.n+'</b><p>'+desc.style+'</p><p>'+desc.tag+'</p><p>Уровень дружбы: '+level+' · '+(Number(bonds[focus.id])||0)+'/100</p></div></div><div class="hunger-bar"><div class="hunger-fill" style="width:'+(Number(bonds[focus.id])||0)+'%"></div></div>';
+    if(profile)profile.innerHTML='<div class="character-focus-head"><img src="'+focus.img+'" alt="'+focus.n+'" onerror="this.style.display=&quot;none&quot;"><div><b style="font-size:17px">'+focus.n+'</b><p>'+desc.style+'</p><p>'+desc.tag+'</p><p><b>Личное задание:</b> '+desc.task+'</p><p>Уровень дружбы: '+level+' · '+(Number(bonds[focus.id])||0)+'/100</p></div></div><div class="hunger-bar"><div class="hunger-fill" style="width:'+(Number(bonds[focus.id])||0)+'%"></div></div>';
     const day=document.getElementById("character-daily-story");
     if(day){const idx=Math.floor(Date.now()/86400000)%HEROES.length,daily=HEROES[idx],d=CHARACTER_PROFILES[daily.id];day.innerHTML='<b>Герой дня: '+daily.n+'</b><p>'+d.tag+'</p><p>Сегодня можно уделить время любому персонажу — выбери его выше и проведи совместное занятие. Завтра история дня сменится.</p>';}
     const diary=document.getElementById("character-hub-diary");
@@ -2776,6 +2780,8 @@
     st.heroActivityDaily=st.heroActivityDaily||{};
     const today=new Date().toDateString(),key=today+"_"+hero.id+"_"+kind;
     if(st.heroActivityDaily[key]){alert("Сегодня вы уже занимались этим с "+hero.n+". Попробуй другое занятие или вернись завтра!");return;}
+    if(action.cost&&st.stars<action.cost){alert("Для подарка нужно "+action.cost+" ⭐. Загляни в задания или бонусы!");return;}
+    if(action.cost)st.stars-=action.cost;
     st.heroActivityDaily[key]=true;
     st.heroBonds=st.heroBonds||{};
     st.heroBonds[hero.id]=Math.min(100,(Number(st.heroBonds[hero.id])||0)+5);
