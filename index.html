@@ -2594,7 +2594,7 @@
     box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
-    if(sprite){sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";}
+    if(sprite){if(pet.id==="ast"){sprite.style.removeProperty("background-image");}else{sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';}sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";sprite.style.backgroundRepeat="no-repeat";}
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
     if(hungerTitle)hungerTitle.innerText="️ Голод "+pet.n;
