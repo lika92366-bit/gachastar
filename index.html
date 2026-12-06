@@ -148,9 +148,6 @@
     .world-note{background:#fff5d6;color:#49345b;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin:8px 0}
     .world-find{display:flex;gap:8px;justify-content:center;margin:10px 0}
     .world-find button{font-size:30px;background:var(--card2);border:1px solid #8e70b8;border-radius:12px;padding:10px 17px}
-    .world-chat-log{height:130px;overflow:auto;background:var(--card2);border-radius:10px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:6px;margin:8px 0}
-    .world-chat-line{padding:7px 9px;border-radius:10px;background:#40356c;max-width:90%;overflow-wrap:anywhere}
-    .world-chat-line.me{align-self:flex-end;background:#704080}
     .feature-card{background:var(--card);border-radius:18px;padding:14px;margin:12px 0;border:1px solid rgba(255,255,255,.07)}
     .feature-title{color:var(--gold);font-weight:bold;text-align:center;font-size:15px;margin-bottom:9px}
     .mail-row{background:var(--card2);border-radius:12px;padding:10px;margin:7px 0;font-size:12px}
@@ -357,6 +354,15 @@
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
 
+      <div class="astra-chat">
+        <b id="astra-chat-title">Поговорить с питомцем</b>
+        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:4px;">Питомец ждёт твоё сообщение</div>
+        <div class="astra-chat-log" id="astra-chat-log"></div>
+        <div class="astra-chat-row">
+          <input id="astra-chat-input" maxlength="180" placeholder="Написать питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
+          <button type="button" onclick="sendAstraMessage()">Отправить</button>
+        </div>
+      </div>
    </div>
   </div>
   <div id="t-astra" class="tab">
@@ -672,16 +678,6 @@
       <div class="title"> ТАЙНАЯ ЗАПИСКА</div>
       <div class="world-note" id="world-note">Кажется, кто-то оставил тебе записку...</div>
       <button class="btn btn-s" style="width:100%" onclick="revealWorldNote()">Прочитать записку</button>
-    </div>
-    <div class="card">
-      <div class="title"> ПОБОЛТАТЬ С ПЕРСОНАЖЕМ</div>
-      <select id="world-character" class="inp" style="width:100%;margin-bottom:6px;"></select>
-      <div class="world-chat-log" id="world-chat-log"><div class="world-chat-line">Выбери героя и напиши ему что-нибудь!</div></div>
-      <div class="bet-row" style="margin-bottom:0;">
-        <input id="world-chat-input" class="inp" maxlength="180" placeholder="Написать персонажу..." onkeydown="if(event.key==='Enter')sendWorldChat()">
-        <button class="btn btn-s" onclick="sendWorldChat()"></button>
-      </div>
-      <p style="font-size:10px;color:var(--muted);margin-top:6px;">Сейчас это игровые заготовленные ответы, не настоящий ИИ.</p>
     </div>
   </div>
 
@@ -2197,8 +2193,6 @@
     const boxDone=st.worldBoxDate===new Date().toDateString();
     for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":""):""):"";}
     document.getElementById("world-find-status").innerText=boxDone?"Ты уже искал(а) звезду сегодня, Возвращайся завтра!":"Выбери одну коробочку!";
-    const sel=document.getElementById("world-character");
-    if(sel){sel.innerHTML=HEROES.filter(h=>st.unl.includes(h.id)).map(h=>'<option value="'+h.id+'">'+h.n+'</option>').join("");}
   }
   function claimWorldEvent(){
     if(st.worldEventClaimed)return;
@@ -2236,19 +2230,6 @@
       save();
     }
     document.getElementById("world-note").innerText=st.worldNoteText;
-  }
-  function sendWorldChat(){
-    const inp=document.getElementById("world-chat-input"),msg=inp.value.trim();if(!msg)return;
-    const sel=document.getElementById("world-character"),hero=HEROES.find(h=>h.id===sel.value)||HEROES[0];
-    const log=document.getElementById("world-chat-log");const add=(txt,who)=>{const d=document.createElement("div");d.className="world-chat-line "+(who==="me"?"me":"");d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;};
-    add(st.name+": "+msg,"me");inp.value="";
-    const q=msg.toLowerCase();let reply;
-    if(/привет|здравств|хай|ку\b/.test(q))reply="Привет! Это "+hero.n+"! Рад(а) тебя видеть! ";
-    else if(/как дела|как ты/.test(q))reply="У меня всё интересно! Сегодня в GachaStar столько всего происходит, А у тебя как?";
-    else if(/спасибо/.test(q))reply="Всегда пожалуйста! Заглядывай ко мне ещё. ";
-    else if(/кто ты|расскажи о себе/.test(q))reply="Я "+hero.n+"! Пока ты можешь узнавать меня постепенно, У каждого героя своя история.";
-    else reply=["Хм, интересная мысль! Расскажешь ещё?","Я запомню это на время нашего разговора! ","Ого! А что было дальше?","Мне нравится узнавать тебя получше как игрока GachaStar!"][Math.floor(Math.random()*4)];
-    window.setTimeout(()=>add(hero.n+": "+reply,"pet"),350);
   }
   function resetWorldDaily(){
     const today=new Date().toDateString();
