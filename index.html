@@ -1372,6 +1372,35 @@ body{padding:64px 12px 82px!important}
 #t-clubs .club-own-badge{flex:0 0 auto;padding:7px 9px;border-radius:11px;background:rgba(83,177,143,.12);border:1px solid rgba(116,218,180,.15);color:#a7e4c9;font-size:10px;font-weight:850}
 #t-clubs .club-empty-state{padding:12px;border-radius:14px;background:rgba(255,255,255,.035);color:#bcaab2;font-size:11px;line-height:1.45}
 
+
+/* REAL PLAYERS RANKING — dark burgundy iOS */
+#t-top{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:64px 12px 100px;margin:0 auto;overflow-x:hidden}
+#t-top .top-back{width:100%;margin:0 0 12px;padding:11px 14px;border:1px solid rgba(255,190,210,.12);border-radius:15px;background:rgba(78,31,49,.42);color:#f7dce6;text-align:left;font-size:13px;font-weight:800}
+#t-top .top-panel{width:100%;min-width:0;margin:0 0 12px;padding:15px;border:1px solid rgba(255,185,205,.12);border-radius:22px;background:linear-gradient(145deg,rgba(57,25,39,.88),rgba(22,15,22,.96));box-shadow:0 12px 28px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);overflow:hidden}
+#t-top .top-title{margin:0 0 13px;color:#ffe5ee;font-size:14px;font-weight:950;letter-spacing:.7px;text-align:center}
+#t-top #top-list{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%}
+#t-top .top-player{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;padding:10px;border:1px solid rgba(255,190,210,.09);border-radius:18px;background:rgba(255,255,255,.035);box-sizing:border-box}
+#t-top .top-player.top-first{border-color:rgba(255,211,112,.3);background:linear-gradient(110deg,rgba(139,96,39,.2),rgba(255,255,255,.035))}
+#t-top .top-player.top-second{border-color:rgba(207,218,232,.23);background:linear-gradient(110deg,rgba(128,145,164,.14),rgba(255,255,255,.035))}
+#t-top .top-player.top-third{border-color:rgba(210,139,94,.24);background:linear-gradient(110deg,rgba(143,76,45,.16),rgba(255,255,255,.035))}
+#t-top .top-player.is-me{border-color:rgba(255,74,145,.65);background:linear-gradient(110deg,rgba(177,34,91,.38),rgba(75,22,48,.48));box-shadow:0 0 18px rgba(255,48,130,.14),inset 0 0 18px rgba(255,65,143,.07)}
+#t-top .top-player-main{display:flex;align-items:center;gap:9px;flex:1;min-width:0;overflow:hidden}
+#t-top .top-rank{width:24px;flex:0 0 24px;text-align:center;color:#d9b8c5;font-size:12px;font-weight:900}
+#t-top .top-avatar-wrap{position:relative;width:42px;height:42px;flex:0 0 42px}
+#t-top .top-avatar{display:block;width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,190,210,.25);background:#2b1822}
+#t-top .top-online-dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border:2px solid #21131b;border-radius:50%;background:#66616a;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+#t-top .top-online-dot.online{background:#42e58b;box-shadow:0 0 9px rgba(66,229,139,.8)}
+#t-top .top-player-info{flex:1;min-width:0;overflow:hidden}
+#t-top .top-player-name{display:block;min-width:0;max-width:100%;font-size:12px;font-weight:900;color:#fff0f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t-top .top-player-sub{display:block;margin-top:3px;min-width:0;color:#c9a9b6;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#t-top .top-player-sub .online-label{color:#65e69b;font-weight:800}
+#t-top .top-you{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:7px;background:rgba(255,80,150,.2);color:#ffb5d1;font-size:8px;font-weight:950;vertical-align:1px}
+#t-top .top-stars{flex:0 0 auto;min-width:max-content;white-space:nowrap;flex-shrink:0;color:#ffd27b;font-size:11px;font-weight:950;font-variant-numeric:tabular-nums}
+#t-top .top-gap-text{color:#f4dce5;font-size:12px;line-height:1.55}
+#t-top .top-gap-text b{color:#ffd27b}
+#t-top .top-empty{padding:18px 10px;text-align:center;color:#bdaab3;font-size:12px}
+@media(max-width:360px){#t-top{padding-left:9px;padding-right:9px}#t-top .top-panel{padding:11px}#t-top .top-player{gap:6px;padding:8px}#t-top .top-player-main{gap:7px}#t-top .top-avatar-wrap,#t-top .top-avatar{width:38px;height:38px}#t-top .top-avatar-wrap{flex-basis:38px}#t-top .top-stars{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -1666,14 +1695,15 @@ body{padding:64px 12px 82px!important}
   </div>
 
   <div id="t-top" class="tab">
-    <div class="card">
-      <div class="title"> ТОП РЕАЛЬНЫХ ИГРОКОВ</div>
-      <div id="top-list"></div>
-    </div>
-    <div class="card" style="text-align:center;">
-      <div class="title"> ПУТЬ К 1-МУ МЕСТУ</div>
-      <p id="top-gap" style="font-size:12px;color:var(--gold);">Загрузка статистики лидера...</p>
-    </div>
+    <button class="top-back" type="button" onclick="go('more')">← Назад</button>
+    <section class="top-panel">
+      <div class="top-title">🏆 ТОП РЕАЛЬНЫХ ИГРОКОВ</div>
+      <div id="top-list"><div class="top-empty">Загружаем рейтинг...</div></div>
+    </section>
+    <section class="top-panel" style="text-align:center">
+      <div class="top-title">✨ ПУТЬ К 1-МУ МЕСТУ</div>
+      <p id="top-gap" class="top-gap-text">Загрузка статистики рейтинга...</p>
+    </section>
   </div>
 
   <div id="t-staff" class="tab">
@@ -2272,15 +2302,28 @@ body{padding:64px 12px 82px!important}
   function pow(h) { return h.p + (st.bp?.[h.id] || 0); }
   function foodReward() { return 5 + (st.foodLvl - 1) * 2; }
   function foodCost() { return [0, 100, 200, 350, 500, 700][st.foodLvl] || 9999; }
+  let lastPresenceWrite = 0;
+  function updatePresence(force = false) {
+    const now = Date.now();
+    if (!force && now - lastPresenceWrite < 30000) return;
+    lastPresenceWrite = now;
+    fetch(DB + "/users/" + UID + ".json", {
+      method: "PATCH",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({lastActiveAt: now})
+    }).catch(()=>{});
+  }
   function save() {
     st.name = TELEGRAM_NAME;
     st.customAva = "";
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     draw();
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
+    const now = Date.now();
+    lastPresenceWrite = now;
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@snickersj1" ? " Создатель GachaStar" : TELEGRAM_USERNAME.toLowerCase() === "@phantilios" ? " Админ по мелодиям" : "️ Администратор GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@snickersj1" ? " Создатель GachaStar" : TELEGRAM_USERNAME.toLowerCase() === "@phantilios" ? " Админ по мелодиям" : "️ Администратор GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true, lastActiveAt: now })
     }).catch(()=>{});
   }
 
@@ -3364,26 +3407,68 @@ body{padding:64px 12px 82px!important}
     loadChat();
   }
 
+  function topEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function topOrdinal(place) {
+    return place === 1 ? "1-м" : place === 2 ? "2-м" : place === 3 ? "3-м" : place + "-м";
+  }
   async function loadTop() {
     const el = document.getElementById("top-list");
+    const gapEl = document.getElementById("top-gap");
+    if (!el || !gapEl) return;
     try {
-      const d = await (await fetch(DB + "/users.json")).json();
-      if (!d) return;
-      const arr = Object.entries(d).map(([id, x]) => ({ id, ...x }))
+      const response = await fetch(DB + "/users.json");
+      if (!response.ok) throw new Error("Не удалось загрузить игроков");
+      const data = await response.json();
+      const arr = Object.entries(data || {}).map(([id, x]) => ({id, ...(x || {})}))
         .filter(x => String(x.username || "").toLowerCase() !== "@snickersj1" && !(String(x.username || "").toLowerCase() === "@vitsii10" && x.invisible === true))
-        .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0));
-      el.innerHTML = arr.map((x, i) => `
-        <div class="item ${x.id===UID?'me':''}">
-          <div style="display:flex;align-items:center;"><b>${i+1}.</b><img src="${x.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
-          <div><div style="font-weight:bold;font-size:13px;">${x.name}</div><div style="font-size:11px;color:var(--gold);">${x.tit || 'Игрок'}</div></div></div>
-          <b style="color:var(--gold)">${x.stars} ⭐</b>
-        </div>`).join("");
-      const leader = arr[0];
-      if (leader) {
-        const diff = leader.stars - st.stars;
-        document.getElementById("top-gap").innerText = diff <= 0 ? " Ты сейчас на 1-м месте среди игроков рейтинга!" : `До 1-го места (${leader.name}) осталось всего ${diff} ⭐!`;
+        .sort((a,b) => (Number(b.stars)||0) - (Number(a.stars)||0));
+      if (!arr.length) {
+        el.innerHTML = '<div class="top-empty">Пока игроков в рейтинге нет.</div>';
+        gapEl.textContent = "Рейтинг пока пуст.";
+        return;
       }
-    } catch(e) {}
+      const now = Date.now();
+      const meIndex = arr.findIndex(x => String(x.id) === UID);
+      el.innerHTML = arr.map((x,i) => {
+        const mine = String(x.id) === UID;
+        const online = Number(x.lastActiveAt) > 0 && now - Number(x.lastActiveAt) <= 3 * 60 * 1000;
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "";
+        const rankClass = i === 0 ? "top-first" : i === 1 ? "top-second" : i === 2 ? "top-third" : "";
+        const name = topEscape(x.name || x.username || "Игрок");
+        const title = topEscape(x.tit || "Игрок");
+        const avatar = topEscape(x.img || "Луни.jpg");
+        const stars = (Number(x.stars)||0).toLocaleString("ru-RU");
+        return `<article class="top-player ${rankClass} ${mine?"is-me":""}">
+          <div class="top-player-main">
+            <b class="top-rank">${medal || (i+1)+ "."}</b>
+            <span class="top-avatar-wrap">
+              <img src="${avatar}" onerror="this.onerror=null;this.src='Астра.jpg'" class="top-avatar" alt="">
+              <i class="top-online-dot ${online?"online":""}" title="${online?"Онлайн":"Не в сети"}"></i>
+            </span>
+            <span class="top-player-info">
+              <span class="top-player-name" title="${name}">${name}${mine?'<b class="top-you">ВЫ</b>':""}</span>
+              <span class="top-player-sub">${title}${online?'<span class="online-label"> · онлайн</span>':""}</span>
+            </span>
+          </div>
+          <b class="top-stars">${stars} ⭐</b>
+        </article>`;
+      }).join("");
+      if (meIndex < 0) {
+        gapEl.textContent = "Твой профиль пока не найден в базе рейтинга. Зайди в игру ещё раз, чтобы обновить запись.";
+      } else if (meIndex === 0) {
+        gapEl.innerHTML = "Ты на <b>1-м месте</b> рейтинга — удерживай лидерство! 👑";
+      } else {
+        const mine = arr[meIndex];
+        const above = arr[meIndex - 1];
+        const diff = Math.max(0, (Number(above.stars)||0) - (Number(mine.stars)||0));
+        gapEl.innerHTML = `Ты на <b>${topOrdinal(meIndex+1)} месте</b>. До игрока выше (${topEscape(above.name || above.username || "Игрок")}) не хватает <b>${diff.toLocaleString("ru-RU")} ⭐</b>.`;
+      }
+    } catch(e) {
+      el.innerHTML = '<div class="top-empty">Не удалось загрузить рейтинг. Попробуй позже.</div>';
+      gapEl.textContent = "Не удалось получить данные рейтинга.";
+    }
   }
 
   function drawQuests() {
@@ -4450,6 +4535,13 @@ body{padding:64px 12px 82px!important}
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
   applyTheme(); save(); initAqua(); updateSpinUI();
+  updatePresence(true);
+  setInterval(() => updatePresence(true), 60000);
+  document.addEventListener("click", () => updatePresence(), {passive:true});
+  document.addEventListener("keydown", () => updatePresence(), {passive:true});
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updatePresence(true);
+  });
 
   // Все шесть действий доступны при любом настроении и уровне доверия.
   // Обида влияет только на отображение настроения, но не блокирует нажатия.
