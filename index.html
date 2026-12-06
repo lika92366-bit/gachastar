@@ -688,6 +688,164 @@
   #t-more .more-icon-large { width:50px !important;height:50px !important;min-width:50px !important;flex-basis:50px !important; }
   #t-more .more-tile { min-height:145px !important;padding:11px !important; }
 }
+
+
+/* More section: five-card home + nested folder view */
+#t-more { padding-bottom:100px !important; }
+#t-more .more-main-view,
+#t-more .more-folder-view { width:100% !important; }
+#t-more .more-view-hidden { display:none !important; }
+#t-more .more-featured {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:9px !important;
+  width:100% !important;
+}
+#t-more .more-wide,
+#t-more .more-tile {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  margin:0 !important;
+  color:#fff !important;
+  background:rgba(255,255,255,.05) !important;
+  border:1px solid rgba(255,59,48,.2) !important;
+  box-shadow:0 7px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04) !important;
+  cursor:pointer !important;
+  -webkit-tap-highlight-color:transparent !important;
+  transition:transform .2s ease,background .2s ease,opacity .2s ease !important;
+}
+#t-more .more-wide {
+  width:100% !important;
+  min-height:76px !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  padding:10px 13px !important;
+  border-radius:21px !important;
+  text-align:left !important;
+}
+#t-more .more-icon {
+  position:relative !important;
+  display:flex !important;
+  flex-shrink:0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:linear-gradient(145deg,#ff526d 0%,#d91e45 45%,#681326 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 5px 13px rgba(255,59,48,.27) !important;
+  line-height:1 !important;
+}
+#t-more .more-icon::after {
+  content:"✦" !important;
+  position:absolute !important;
+  top:-6px !important;
+  right:-6px !important;
+  color:#ffb0bf !important;
+  font-size:11px !important;
+  text-shadow:0 0 7px rgba(255,80,120,.8) !important;
+}
+#t-more .more-icon-large {
+  width:48px !important;height:48px !important;min-width:48px !important;
+  flex:0 0 48px !important;border-radius:16px !important;font-size:24px !important;
+}
+#t-more .more-info {
+  flex:1 1 auto !important;min-width:0 !important;margin-left:12px !important;
+  display:flex !important;flex-direction:column !important;align-items:flex-start !important;
+  text-align:left !important;
+}
+#t-more .more-category {
+  display:block !important;margin:0 0 2px !important;color:#ff657e !important;
+  font-size:9px !important;font-weight:800 !important;letter-spacing:.09em !important;line-height:1.15 !important;
+}
+#t-more .more-heading {
+  display:block !important;margin:0 !important;color:#fff !important;
+  font-size:15px !important;font-weight:750 !important;line-height:1.18 !important;
+  text-align:left !important;overflow-wrap:anywhere !important;
+}
+#t-more .more-description {
+  display:block !important;margin-top:3px !important;color:rgba(255,255,255,.53) !important;
+  font-size:10px !important;line-height:1.2 !important;font-weight:400 !important;
+}
+#t-more .more-arrow {
+  width:30px !important;height:30px !important;min-width:30px !important;flex:0 0 30px !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  margin-left:8px !important;border-radius:50% !important;background:rgba(255,255,255,.08) !important;
+  color:rgba(255,255,255,.92) !important;font-size:24px !important;line-height:1 !important;
+}
+#t-more .more-main-grid {
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:9px !important;width:100% !important;margin-top:9px !important;
+}
+#t-more .more-main-grid .more-tile {
+  min-height:116px !important;height:116px !important;width:100% !important;
+  padding:10px !important;border-radius:21px !important;
+  display:flex !important;flex-direction:column !important;justify-content:space-between !important;
+  align-items:flex-start !important;text-align:left !important;
+}
+#t-more .more-icon-small {
+  width:39px !important;height:39px !important;min-width:39px !important;flex:0 0 39px !important;
+  border-radius:13px !important;font-size:20px !important;
+}
+#t-more .more-main-grid .more-heading {
+  margin-top:5px !important;font-size:13px !important;font-weight:700 !important;line-height:1.15 !important;
+}
+#t-more .more-tile-bottom {
+  display:flex !important;align-items:flex-end !important;justify-content:space-between !important;
+  width:100% !important;min-width:0 !important;margin-top:3px !important;gap:4px !important;
+}
+#t-more .more-tile-bottom small {
+  display:block !important;flex:1 1 auto !important;min-width:0 !important;
+  color:rgba(255,255,255,.52) !important;font-size:9px !important;line-height:1.2 !important;
+  font-weight:400 !important;overflow-wrap:anywhere !important;
+}
+#t-more .more-main-grid .more-arrow {
+  width:24px !important;height:24px !important;min-width:24px !important;flex-basis:24px !important;
+  margin-left:0 !important;font-size:20px !important;
+}
+#t-more .more-folder-card { position:relative !important; }
+#t-more .more-folder-tag {
+  position:absolute !important;top:11px !important;right:11px !important;
+  padding:3px 6px !important;border-radius:7px !important;
+  background:rgba(255,75,105,.14) !important;font-size:8px !important;
+}
+#t-more .more-folder-view { padding-top:2px !important; }
+#t-more .more-folder-top {
+  display:flex !important;align-items:center !important;gap:12px !important;
+  margin-bottom:13px !important;
+}
+#t-more .more-back {
+  flex-shrink:0 !important;padding:9px 12px !important;border-radius:13px !important;
+  border:1px solid rgba(255,59,48,.22) !important;background:rgba(255,255,255,.06) !important;
+  color:#fff !important;font-size:12px !important;font-weight:700 !important;
+}
+#t-more .more-folder-heading {
+  display:flex !important;flex-direction:column !important;gap:2px !important;
+  color:#fff !important;font-size:16px !important;font-weight:750 !important;
+}
+#t-more .more-folder-grid {
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+#t-more .more-folder-grid .more-tile {
+  min-height:142px !important;padding:12px !important;border-radius:22px !important;
+  display:flex !important;flex-direction:column !important;justify-content:space-between !important;
+  align-items:flex-start !important;text-align:left !important;
+}
+#t-more .more-folder-grid .more-heading { margin-top:9px !important;font-size:14px !important;line-height:1.2 !important; }
+#t-more .more-folder-grid .more-arrow { width:26px !important;height:26px !important;min-width:26px !important;flex-basis:26px !important;margin:0 !important; }
+#t-more .more-wide:active,
+#t-more .more-tile:active,
+#t-more .more-back:active { transform:scale(.97) !important;background:rgba(255,255,255,.1) !important; }
+#t-more .more-folder-enter { animation:moreFolderIn .24s ease both !important; }
+@keyframes moreFolderIn {
+  from { opacity:0;transform:translateX(12px); }
+  to { opacity:1;transform:translateX(0); }
+}
+@media (max-width:350px) {
+  #t-more .more-wide { min-height:70px !important;padding:9px 10px !important; }
+  #t-more .more-icon-large { width:43px !important;height:43px !important;min-width:43px !important;flex-basis:43px !important; }
+  #t-more .more-main-grid .more-tile { height:108px !important;min-height:108px !important;padding:9px !important; }
+}
 </style>
 </head>
 <body>
@@ -1044,24 +1202,14 @@
     <div class="card">
       <div class="title"> ДОПОЛНИТЕЛЬНО</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Статистика и настройки проекта.</p>
-      <div class="more-list">
+      <div class="more-main-view" id="more-main-view">
         <div class="more-featured">
           <button class="more-wide" type="button" onclick="go('top')">
             <span class="more-icon more-icon-large">🏆</span>
             <span class="more-info">
               <span class="more-category">ТОП</span>
               <span class="more-heading">Рейтинг</span>
-              <span class="more-description">Лучшие игроки</span>
-            </span>
-            <span class="more-arrow" aria-hidden="true">›</span>
-          </button>
-
-          <button class="more-wide" type="button" onclick="go('staff')">
-            <span class="more-icon more-icon-large">👑</span>
-            <span class="more-info">
-              <span class="more-category">КОМАНДА</span>
-              <span class="more-heading">Админы и создатели</span>
-              <span class="more-description">Команда GachaStar</span>
+              <span class="more-description">Лучшие игроки GachaStar</span>
             </span>
             <span class="more-arrow" aria-hidden="true">›</span>
           </button>
@@ -1075,25 +1223,54 @@
             </span>
             <span class="more-arrow" aria-hidden="true">›</span>
           </button>
+
+          <button class="more-wide" type="button" onclick="go('mailbox')">
+            <span class="more-icon more-icon-large">✉️</span>
+            <span class="more-info">
+              <span class="more-category">ПОЧТА</span>
+              <span class="more-heading">Почтовый ящик</span>
+              <span class="more-description">Письма и подарки</span>
+            </span>
+            <span class="more-arrow" aria-hidden="true">›</span>
+          </button>
         </div>
 
-        <div class="more-grid">
-          <button class="more-tile" type="button" onclick="go('mailbox')">
-            <span class="more-icon more-icon-small">✉️</span>
-            <span class="more-heading">Почтовый ящик</span>
-            <span class="more-tile-bottom"><small>Письма и подарки</small><span class="more-arrow" aria-hidden="true">›</span></span>
-          </button>
-
+        <div class="more-grid more-main-grid">
           <button class="more-tile" type="button" onclick="go('customize')">
             <span class="more-icon more-icon-small">🎨</span>
             <span class="more-heading">Оформление профиля</span>
             <span class="more-tile-bottom"><small>Рамки и фоны</small><span class="more-arrow" aria-hidden="true">›</span></span>
           </button>
 
+          <button class="more-tile more-folder-card" type="button" onclick="openMoreFolder()">
+            <span class="more-icon more-icon-small">📁</span>
+            <span class="more-heading">Студия и герои</span>
+            <span class="more-tile-bottom"><small>Персонажи, фото и команда</small><span class="more-arrow" aria-hidden="true">›</span></span>
+            <span class="more-category more-folder-tag">ПАПКА</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="more-folder-view" id="more-folder-view" aria-hidden="true">
+        <div class="more-folder-top">
+          <button class="more-back" type="button" onclick="closeMoreFolder()">← Назад</button>
+          <div class="more-folder-heading">
+            <span class="more-category">ПАПКА</span>
+            <span>Студия и герои</span>
+          </div>
+        </div>
+
+        <div class="more-folder-grid">
           <button class="more-tile" type="button" onclick="go('characters')">
             <span class="more-icon more-icon-small">✦</span>
             <span class="more-heading">Персонажи</span>
-            <span class="more-tile-bottom"><small>Истории, занятия и дружба со всеми</small><span class="more-arrow" aria-hidden="true">›</span></span>
+            <span class="more-tile-bottom"><small>Истории и занятия</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          </button>
+
+          <button class="more-tile" type="button" onclick="go('bonds')">
+            <span class="more-icon more-icon-small">♡</span>
+            <span class="more-heading">Связи персонажей</span>
+            <span class="more-tile-bottom"><small>Дружба и совместные моменты</small><span class="more-arrow" aria-hidden="true">›</span></span>
           </button>
 
           <button class="more-tile" type="button" onclick="go('studio')">
@@ -1102,10 +1279,10 @@
             <span class="more-tile-bottom"><small>Создавай кадры с героями</small><span class="more-arrow" aria-hidden="true">›</span></span>
           </button>
 
-          <button class="more-tile" type="button" onclick="go('bonds')">
-            <span class="more-icon more-icon-small">♡</span>
-            <span class="more-heading">Связи персонажей</span>
-            <span class="more-tile-bottom"><small>Дружба и совместные моменты</small><span class="more-arrow" aria-hidden="true">›</span></span>
+          <button class="more-tile" type="button" onclick="go('staff')">
+            <span class="more-icon more-icon-small">👑</span>
+            <span class="more-heading">Админы и создатели</span>
+            <span class="more-tile-bottom"><small>Команда GachaStar</small><span class="more-arrow" aria-hidden="true">›</span></span>
           </button>
         </div>
       </div>
@@ -3385,6 +3562,32 @@
       st.stars+=5;addXP(10);save();alert("Задание клуба выполнено! +10 очков клубу, +5 ⭐ и +10 XP.");
       loadPlayerClubs();
     }catch(e){alert("Не удалось выполнить задание клуба.");}
+  }
+
+  function openMoreFolder() {
+    const main = document.getElementById("more-main-view");
+    const folder = document.getElementById("more-folder-view");
+    if (!main || !folder) return;
+    main.classList.add("more-view-hidden");
+    folder.classList.remove("more-view-hidden");
+    folder.setAttribute("aria-hidden", "false");
+    folder.classList.remove("more-folder-enter");
+    void folder.offsetWidth;
+    folder.classList.add("more-folder-enter");
+    const moreTab = document.getElementById("t-more");
+    if (moreTab) moreTab.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closeMoreFolder() {
+    const main = document.getElementById("more-main-view");
+    const folder = document.getElementById("more-folder-view");
+    if (!main || !folder) return;
+    folder.classList.remove("more-folder-enter");
+    folder.classList.add("more-view-hidden");
+    folder.setAttribute("aria-hidden", "true");
+    main.classList.remove("more-view-hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function go(id, b) {
