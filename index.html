@@ -999,6 +999,41 @@
 @media(max-width:380px){#t-gacha .gacha-stat-pills{gap:5px}#t-gacha .gacha-stat-pill{font-size:10px;padding:8px 2px}#t-gacha .gacha-img-box{width:148px;height:148px}}
 
 /* Companion room: selected character art, responsive roster and safe top spacing */
+/* Cozy sunset bedroom — styles scoped to the pet room only */
+#t-prof .pet-scene{
+  height:390px!important;isolation:isolate;overflow:hidden;
+  border:1px solid #f7d6df!important;border-radius:18px!important;
+  background:linear-gradient(180deg,#f5dfe5 0 72%,#9b6b7c 72% 100%)!important;
+  box-shadow:inset 0 0 35px #fff3e7,0 8px 22px #3b1b3030;
+}
+#t-prof .pet-room-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#t-prof .pet-scene::before{content:"";position:absolute;z-index:1;left:0;right:0;top:auto;bottom:25%;width:auto;height:8px;border:0;border-radius:0;background:linear-gradient(#fff0e8,#b98191);box-shadow:0 2px 6px #633b5533}
+#t-prof .pet-scene::after{z-index:1;height:24%;background:linear-gradient(0deg,#70495f66,transparent 90%)}
+#t-prof .room-lamp{right:11%;top:51%;font-size:0;width:34px;height:53px;border-radius:18px 18px 8px 8px;background:linear-gradient(90deg,#f5c99b,#fff0c8,#d59b9c);box-shadow:0 0 24px #ffe4ad,0 5px 8px #55304c55}
+#t-prof .room-lamp:before{content:"";position:absolute;left:-9px;top:-9px;width:52px;height:20px;border-radius:50% 50% 5px 5px;background:#ffe9c2;box-shadow:0 0 20px #ffe6b4}
+#t-prof .room-plant{display:none}
+#t-prof .room-rug{left:34%;bottom:3%;width:36%;height:42px;border-radius:50%;background:repeating-radial-gradient(ellipse,#f6d8df 0 5px,#d99eb5 6px 9px);border:4px solid #f7e1e4;box-shadow:0 4px 8px #4c263d55;opacity:1}
+#t-prof .pet-bed{left:3%!important;bottom:24px!important;transform:none!important;width:31%!important;max-width:230px;height:94px!important;opacity:.92!important;z-index:2;background:linear-gradient(145deg,#d58eae,#87516f 65%,#54364f)!important;border:3px solid #f4c5d6!important;box-shadow:0 8px 15px #3d203b66,inset 0 4px 8px #fff5!important}
+#t-prof .pet-bed-pillow{left:10px;top:10px;width:32%;height:34px}
+#t-prof .pet-bed-blanket{right:8px;top:20px;width:58%;height:59px;background:linear-gradient(145deg,#e9a9c5,#a85c83)!important}
+#t-prof .room-nightstand{position:absolute;z-index:2;right:3%;bottom:25px;width:19%;height:76px;border-radius:9px 9px 5px 5px;background:linear-gradient(90deg,#81536d,#c28a9d 50%,#79516b);border:3px solid #e8b8c8;box-shadow:0 7px 12px #39203966}
+#t-prof .room-nightstand:before{content:"";position:absolute;left:-5px;right:-5px;top:-8px;height:12px;border-radius:5px;background:#e9bdc9;box-shadow:0 2px 5px #39203966}
+#t-prof .room-books{position:absolute;left:6px;bottom:12px;width:35px;height:25px;background:linear-gradient(0deg,#745b8c 0 28%,#f0c3b4 29% 56%,#9c6687 57%);border-radius:3px;box-shadow:0 2px 2px #4c294b}
+#t-prof .room-nightlight{position:absolute;right:12px;top:-35px;width:22px;height:30px;border-radius:14px 14px 5px 5px;background:#ffe7b0;box-shadow:0 0 18px 8px #ffe5ad88}
+#t-prof .room-potplant{position:absolute;right:0;top:-36px;font-size:28px;filter:drop-shadow(0 3px 2px #4c294b55)}
+#t-prof .room-food-bowl{position:absolute;z-index:6;right:24%;bottom:16px;width:48px;height:17px;border-radius:4px 4px 22px 22px;background:linear-gradient(#f7c5d5,#a95f83);border:2px solid #ffe4e9;box-shadow:0 4px 6px #42213c66;text-align:center;color:#fff4d8;font-size:12px;line-height:12px}
+#t-prof .room-food-bowl:before{content:"";position:absolute;left:-3px;right:-3px;top:-4px;height:6px;border-radius:50%;background:#ffe5ed;border:1px solid #bd7e9c}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping){width:220px!important;height:290px!important;max-height:85%;left:calc(50% - 110px)!important;bottom:0;animation:none!important}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite{width:220px!important;height:290px!important}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite-image{width:100%;height:100%;transform:none!important;object-fit:contain;object-position:center bottom}
+#t-prof .pet-walker.sleeping{left:calc(50% - 157px)!important;bottom:25px!important}
+#t-prof .pet-walker.sleeping .pet-sprite-image{object-fit:contain}
+#t-prof .pet-food{z-index:8}
+#t-prof .pet-switcher{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;width:100%;padding:3px 1px 6px!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#t-prof .pet-switch-btn{display:flex!important;flex:0 0 84px!important;flex-shrink:0!important;flex-direction:column!important;align-items:center!important;width:84px!important;min-width:84px!important;max-width:84px!important;padding:7px 4px!important;gap:4px!important}
+#t-prof .pet-switch-btn img{display:block;width:64px!important;height:58px!important;object-fit:contain;object-position:center}
+@media(max-width:360px){#t-prof .pet-switch-btn{flex-basis:84px!important;width:84px!important}}
+
 body{padding:64px 12px 82px!important}
 #t-prof .pet-switcher{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;width:100%;padding:3px 1px 6px!important;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 #t-prof .pet-switch-btn{display:flex!important;flex:0 0 84px!important;flex-shrink:0!important;flex-direction:column!important;align-items:center!important;width:84px!important;min-width:84px!important;max-width:84px!important;padding:7px 4px!important;gap:4px!important;border-radius:13px!important;overflow:hidden!important}
@@ -1069,7 +1104,44 @@ body{padding:64px 12px 82px!important}
       <div class="pet-switch-wrap"><span>Выбрать питомца:</span><div id="pet-switcher" class="pet-switcher"></div></div>
 
       <div class="pet-scene" id="pet-scene">
-        <div class="pet-speech" id="pet-say"></div><span class="room-lamp"></span><span class="room-plant"></span><span class="room-rug"></span>
+        <svg class="pet-room-art" viewBox="0 0 760 390" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wallGlow" x2="0" y2="1"><stop stop-color="#f8e6e5"/><stop offset="1" stop-color="#d9b8d0"/></linearGradient>
+            <linearGradient id="windowSky" x2="0" y2="1"><stop stop-color="#544d86"/><stop offset=".48" stop-color="#df91a0"/><stop offset="1" stop-color="#f6c99c"/></linearGradient>
+            <linearGradient id="floorWood" x2="0" y2="1"><stop stop-color="#b77e78"/><stop offset="1" stop-color="#754d61"/></linearGradient>
+            <linearGradient id="curtain" x2="1"><stop stop-color="#fff0ed" stop-opacity=".95"/><stop offset="1" stop-color="#d9b2d1" stop-opacity=".65"/></linearGradient>
+            <filter id="softRoomShadow"><feGaussianBlur stdDeviation="7"/></filter>
+          </defs>
+          <rect width="760" height="300" fill="url(#wallGlow)"/>
+          <path d="M0 0H760V18H0Z" fill="#fff3e8" opacity=".8"/>
+          <rect x="0" y="286" width="760" height="104" fill="url(#floorWood)"/>
+          <path d="M0 304H760M0 338H760M0 372H760M110 286V390M270 286V390M455 286V390M630 286V390" stroke="#f4c2b5" stroke-opacity=".25" stroke-width="3"/>
+          <path d="M0 286H760V297H0Z" fill="#f7d8d1"/>
+          <!-- sunset window -->
+          <rect x="238" y="48" width="284" height="183" rx="8" fill="#815f79" stroke="#fff0e8" stroke-width="12"/>
+          <rect x="251" y="61" width="258" height="157" rx="3" fill="url(#windowSky)"/>
+          <circle cx="448" cy="147" r="24" fill="#ffe2b1" opacity=".9"/>
+          <path d="M251 179Q320 142 383 177T509 168V218H251Z" fill="#77709b" opacity=".55"/>
+          <g fill="#fff8d9"><circle cx="290" cy="92" r="2.4"/><circle cx="342" cy="78" r="2"/><circle cx="390" cy="105" r="2.2"/><circle cx="475" cy="84" r="2"/><path d="M300 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M480 130l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+          <path d="M380 61V218M251 140H509" stroke="#f8e8e8" stroke-width="7"/>
+          <path d="M225 39Q250 65 245 245Q224 229 214 196Q229 110 225 39ZM535 39Q510 65 515 245Q536 229 546 196Q531 110 535 39Z" fill="url(#curtain)" stroke="#d7aabd" stroke-width="3"/>
+          <path d="M219 42Q380 22 541 42" fill="none" stroke="#a56f91" stroke-width="8" stroke-linecap="round"/>
+          <path d="M245 224L365 286H430L509 224" fill="#ffe4ba" opacity=".15"/>
+          <!-- framed wall art -->
+          <g stroke="#a66e83" stroke-width="5" fill="#fff0e8">
+            <rect x="42" y="92" width="94" height="105" rx="5"/><rect x="618" y="91" width="94" height="105" rx="5"/>
+          </g>
+          <g fill="none" stroke="#c887a3" stroke-width="4"><path d="M57 170Q87 112 121 170M58 179H120"/><path d="M635 167Q663 110 695 167M636 178H695"/></g>
+          <g fill="#e9a6b8"><circle cx="89" cy="140" r="12"/><circle cx="665" cy="139" r="12"/></g>
+          <!-- warm fairy lights -->
+          <path d="M15 31Q110 61 200 34T390 34T580 34T745 31" fill="none" stroke="#986c82" stroke-width="3"/>
+          <g fill="#ffe7a4" stroke="#fff5cb" stroke-width="2"><circle cx="38" cy="39" r="6"/><circle cx="100" cy="48" r="6"/><circle cx="165" cy="43" r="6"/><circle cx="230" cy="34" r="6"/><circle cx="300" cy="34" r="6"/><circle cx="370" cy="34" r="6"/><circle cx="440" cy="34" r="6"/><circle cx="510" cy="34" r="6"/><circle cx="580" cy="34" r="6"/><circle cx="650" cy="38" r="6"/><circle cx="720" cy="35" r="6"/></g>
+          <g fill="#f7d68f"><path d="M73 63l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/><path d="M680 67l4 8 8 4-8 4-4 8-4-8-8-4 8-4z"/></g>
+        </svg>
+        <div class="pet-speech" id="pet-say"></div>
+        <span class="room-lamp"></span><span class="room-plant"></span><span class="room-rug"></span>
+        <div class="room-nightstand" aria-hidden="true"><span class="room-books"></span><span class="room-nightlight"></span><span class="room-potplant">🌿</span></div>
+        <div class="room-food-bowl" aria-hidden="true"><span>♡</span></div>
         <div class="pet-bed" id="pet-bed" aria-hidden="true"><span class="pet-bed-pillow"></span><span class="pet-bed-blanket"></span></div><div class="pet-walker" id="pet-walker" data-pet-id="luni"><div class="pet-sprite" id="pet-sprite"><img class="pet-sprite-image" id="pet-sprite-image" src="Луни.jpg" alt="Луни"><span class="pet-pose-mark" id="pet-pose-mark" aria-hidden="true"></span></div></div>
         <span class="pet-accessory-display" id="pet-accessory-display"></span>
         <span class="pet-evolution-label" id="pet-evolution-label">Питомец • обычная форма</span>
