@@ -1636,6 +1636,75 @@ body{padding:64px 12px 82px!important}
   #t-shop .shop-category-toggle{font-size:10px!important}
 }
 
+
+/* MAILBOX — soft burgundy and rose inbox */
+#t-mailbox.mailbox-screen{padding-top:18px!important}
+#t-mailbox .mailbox-back{
+  display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+  padding:8px 14px;margin:0 0 12px;border-radius:12px;
+  color:#f8eaf0;background:rgba(94,53,72,.48);
+  border:1px solid rgba(231,177,198,.18);font-size:12px;font-weight:800;
+}
+#t-mailbox .mailbox-main-card{padding:17px!important;overflow:hidden}
+#t-mailbox .mailbox-heading{display:flex;align-items:center;gap:13px;margin:2px 0 17px}
+#t-mailbox .mailbox-heading-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+  border-radius:17px;font-size:27px;color:#ffe5ef;
+  background:radial-gradient(circle at 35% 25%,rgba(226,153,184,.35),rgba(92,48,69,.65));
+  border:1px solid rgba(241,186,208,.22);box-shadow:0 0 25px rgba(195,104,145,.15)}
+#t-mailbox .mailbox-kicker{font-size:9px;letter-spacing:1.6px;color:#d69ab2;font-weight:900;margin-bottom:4px}
+#t-mailbox .mailbox-heading .title{font-size:16px;text-align:left;margin:0 0 4px}
+#t-mailbox .mailbox-heading p{font-size:11px;margin:0;line-height:1.4}
+#t-mailbox .mailbox-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:11px 0;border-top:1px solid rgba(231,177,198,.11);border-bottom:1px solid rgba(231,177,198,.11)}
+#t-mailbox .mailbox-inbox-count{font-size:12px;font-weight:900;color:#ffeaf2}
+#t-mailbox .mailbox-toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+#t-mailbox .mailbox-action{min-height:34px;padding:7px 10px;border-radius:10px;
+  border:1px solid rgba(231,177,198,.17);background:rgba(83,48,65,.58);
+  color:#ead9e1;font-size:10px;font-weight:800}
+#t-mailbox .mailbox-action.primary{background:linear-gradient(135deg,#9a5c78,#673b54);color:#fff3f7;border-color:rgba(245,190,211,.25)}
+#t-mailbox .mailbox-action:disabled{opacity:.38;filter:saturate(.5)}
+#t-mailbox .mailbox-list{display:grid;gap:11px;padding-top:13px}
+#t-mailbox .mailbox-empty{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px 12px 28px}
+#t-mailbox .mailbox-empty-glow{position:relative;width:104px;height:104px;border-radius:32px;display:grid;place-items:center;
+  margin-bottom:17px;background:radial-gradient(circle,rgba(199,116,151,.23),rgba(92,48,69,.12) 65%,transparent 72%);
+  color:#f4c9d9;font-size:52px;text-shadow:0 0 22px rgba(231,145,179,.55)}
+#t-mailbox .mailbox-empty-glow:before{content:"";position:absolute;inset:10px;border-radius:28px;border:1px solid rgba(230,166,190,.2);transform:rotate(8deg)}
+#t-mailbox .mailbox-empty-glow i{position:absolute;right:4px;top:7px;font-size:18px;color:#f5c5d8;font-style:normal}
+#t-mailbox .mailbox-empty h2{margin:0 0 8px;color:#fff0f5;font-size:19px;font-weight:900}
+#t-mailbox .mailbox-empty p{max-width:275px;margin:0;color:#bfaeb8;font-size:11px;line-height:1.65}
+#t-mailbox .mailbox-empty-note{margin-top:17px;padding:7px 12px;border-radius:20px;background:rgba(122,70,94,.2);
+  border:1px solid rgba(226,169,191,.12);color:#d4a9bb;font-size:9px}
+#t-mailbox .mailbox-letter{padding:13px!important;margin:0!important}
+#t-mailbox .mail-letter-top{display:flex;align-items:center;gap:10px}
+#t-mailbox .mail-letter-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;
+  background:rgba(173,104,135,.19);border:1px solid rgba(231,177,198,.14);color:#f5c9da;font-size:19px}
+#t-mailbox .mail-letter-heading{min-width:0;flex:1;display:grid;gap:4px}
+#t-mailbox .mail-letter-heading b{color:#fff0f5;font-size:12px;overflow-wrap:anywhere}
+#t-mailbox .mail-letter-heading span,#t-mailbox .mail-letter-date{color:#bdaeb7;font-size:9px}
+#t-mailbox .mail-letter-date{white-space:nowrap}
+#t-mailbox .mail-letter-message{margin:12px 0!important;color:#d3c3cb!important;font-size:11px;line-height:1.55}
+#t-mailbox .mail-letter-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;border-top:1px solid rgba(231,177,198,.1)}
+#t-mailbox .mail-letter-reward{display:flex;align-items:center;gap:8px}
+#t-mailbox .mail-letter-reward>span{font-size:22px;filter:drop-shadow(0 0 7px rgba(255,209,127,.3))}
+#t-mailbox .mail-letter-reward div{display:grid;gap:2px}
+#t-mailbox .mail-letter-reward b{font-size:10px;color:#f6e8ee}
+#t-mailbox .mail-letter-reward small{font-size:9px;color:#d7b4c4}
+#t-mailbox .mail-claim-button{min-width:82px}
+#t-mailbox .mail-claimed-label{font-size:10px;color:#d7aabd;font-weight:850}
+#t-mailbox .mailbox-letter.is-claimed{opacity:.78}
+body:has(#t-mailbox.active) .header h1,
+body:has(#t-mailbox.active) .header .logo,
+body:has(#t-mailbox.active) .header .site-title{color:#fff0f5!important;text-shadow:none!important}
+@media(max-width:390px){
+  #t-mailbox .mailbox-main-card{padding:13px!important}
+  #t-mailbox .mailbox-toolbar{align-items:flex-start}
+  #t-mailbox .mailbox-toolbar-actions{width:100%}
+  #t-mailbox .mailbox-action{font-size:9px;padding:7px 8px}
+  #t-mailbox .mail-letter-date{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -2228,8 +2297,22 @@ body{padding:64px 12px 82px!important}
     </div>
     </div>
 
-  <div id="t-mailbox" class="tab">
-    <div class="card"><div class="title">✉️ ПОЧТОВЫЙ ЯЩИК</div><p style="font-size:11px;color:var(--muted);text-align:center">Здесь появляются письма и подарки для тебя.</p><div id="mailbox-list"></div></div>
+  <div id="t-mailbox" class="tab mailbox-screen">
+    <button class="mailbox-back" type="button" onclick="go('more')">← Назад</button>
+    <div class="card mailbox-main-card">
+      <div class="mailbox-heading">
+        <div class="mailbox-heading-icon">✉</div>
+        <div><div class="mailbox-kicker">GACHASTAR • ПОЧТА</div><div class="title">ПОЧТОВЫЙ ЯЩИК</div><p>Письма, подарки и приятные сюрпризы</p></div>
+      </div>
+      <div class="mailbox-toolbar">
+        <div class="mailbox-inbox-count" id="mailbox-count">Входящие (0)</div>
+        <div class="mailbox-toolbar-actions">
+          <button class="mailbox-action primary" id="mailbox-claim-all" type="button" onclick="claimAllMail()">Забрать всё</button>
+          <button class="mailbox-action" id="mailbox-clear-read" type="button" onclick="clearReadMail()">Очистить прочитанные</button>
+        </div>
+      </div>
+      <div id="mailbox-list" class="mailbox-list"></div>
+    </div>
   </div>
 
   <div id="t-customize" class="tab">
@@ -4028,8 +4111,7 @@ body{padding:64px 12px 82px!important}
     document.getElementById("bond-fill").style.width = (bondProgress*10) + "%";
     const bondLines = ["Вы пока только знакомитесь, Астра присматривается к тебе!","Астра уже узнаёт тебя и радуется встречам.","Вы стали хорошими друзьями! Астра доверяет тебе.","Астра считает тебя очень близким другом! "];
     document.getElementById("bond-message").innerText = bondLines[Math.min(3,Math.floor(st.astraBond/25))];
-    const mailbox = document.getElementById("mailbox-list");
-    mailbox.innerHTML = st.mail.length ? st.mail.slice().reverse().map(m => '<div class="mail-row"><b>'+m.title+'</b><p>'+m.text+'</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted)">'+(m.date||"")+' • '+(m.claimed?"Получено":"Подарок: "+m.reward+" ⭐")+'</span>'+(m.claimed?'<b style="color:#22c55e"></b>':'<button class="btn btn-s" onclick="claimMail(\''+m.id+'\')">Забрать</button>')+'</div></div>').join("") : '<p style="font-size:12px;color:var(--muted);text-align:center">Пока писем нет, Загляни позже!</p>';
+    renderMailbox();
     const today = new Date().toDateString();
     const rewards = [10,15,20,25,30,35,50];
     const claimedToday = st.loginClaimDate === today;
@@ -4098,10 +4180,56 @@ body{padding:64px 12px 82px!important}
     alert('В тайной коробочке оказалось +'+reward+' ⭐ и +'+bonusXP+' XP!');
   }
 
+  function mailboxEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function renderMailbox() {
+    const list=document.getElementById("mailbox-list");
+    if(!list)return;
+    const mails=Array.isArray(st.mail)?st.mail:[];
+    const unread=mails.filter(m=>!m.claimed);
+    const count=document.getElementById("mailbox-count");
+    const claimAll=document.getElementById("mailbox-claim-all");
+    const clearRead=document.getElementById("mailbox-clear-read");
+    if(count)count.textContent="Входящие ("+unread.length+")";
+    if(claimAll)claimAll.disabled=!unread.length;
+    if(clearRead)clearRead.disabled=!mails.some(m=>m.claimed);
+    if(!mails.length){
+      list.innerHTML='<div class="mailbox-empty"><div class="mailbox-empty-glow"><span>✉</span><i>✦</i></div><h2>Пока здесь тихо</h2><p>Сюда приходят награды за события, подарки от друзей и бонусы от разработчиков.</p><span class="mailbox-empty-note">Новые письма появятся здесь</span></div>';
+      return;
+    }
+    list.innerHTML=mails.slice().reverse().map(m=>{
+      const reward=Number(m.reward)||0;
+      const sender=mailboxEscape(m.from||m.sender||"Команда GachaStar");
+      const title=mailboxEscape(m.title||"Новое письмо");
+      const message=mailboxEscape(m.text||"Для тебя есть небольшой подарок!");
+      const date=mailboxEscape(m.date||"");
+      return '<article class="mail-row mailbox-letter '+(m.claimed?'is-claimed':'')+'">'+
+        '<div class="mail-letter-top"><div class="mail-letter-icon">✉</div><div class="mail-letter-heading"><b>'+title+'</b><span>От: '+sender+'</span></div><span class="mail-letter-date">'+date+'</span></div>'+
+        '<p class="mail-letter-message">'+message+'</p>'+
+        '<div class="mail-letter-bottom"><div class="mail-letter-reward"><span>⭐</span><div><b>Награда</b><small>+'+reward+' звёзд</small></div></div>'+
+        (m.claimed?'<span class="mail-claimed-label">✓ Получено</span>':'<button class="mailbox-action primary mail-claim-button" type="button" onclick="claimMail(\''+mailboxEscape(m.id)+'\')">Забрать</button>')+
+        '</div></article>';
+    }).join("");
+  }
   function claimMail(id) {
-    const m=st.mail.find(x=>x.id===id); if(!m||m.claimed)return;
-    m.claimed=true; st.stars+=Number(m.reward)||0; addXP(10); save();
-    alert(" Подарок получен: +"+(Number(m.reward)||0)+" ⭐");
+    const m=st.mail.find(x=>String(x.id)===String(id)); if(!m||m.claimed)return;
+    m.claimed=true; st.stars+=Number(m.reward)||0; addXP(10); save(); renderMailbox();
+    alert("Подарок получен: +"+(Number(m.reward)||0)+" ⭐");
+  }
+  function claimAllMail() {
+    const pending=st.mail.filter(m=>!m.claimed);
+    if(!pending.length)return;
+    let total=0;
+    pending.forEach(m=>{m.claimed=true;total+=Number(m.reward)||0;addXP(10);});
+    st.stars+=total;save();renderMailbox();
+    alert("Получено писем: "+pending.length+" • Награда: +"+total+" ⭐");
+  }
+  function clearReadMail() {
+    const before=st.mail.length;
+    st.mail=st.mail.filter(m=>!m.claimed);
+    if(st.mail.length===before)return;
+    save();renderMailbox();
   }
   function claimLoginReward() {
     const today=new Date().toDateString(); if(st.loginClaimDate===today)return;
