@@ -4130,7 +4130,7 @@ body{padding:64px 12px 82px!important}
       miniCurrentAnswer=h.id;
     }else if(type==="quiz"){
       const q=MINI_QUESTIONS[Math.floor(Math.random()*MINI_QUESTIONS.length)];
-      area.innerHTML="<p class='mini-question'>"+q.q+"</p><div class='mini-quiz-choices'>"+q.a.map((a,i)=>"<button class='mini-quiz-choice' onclick='answerMiniQuiz(this,"+JSON.stringify(i===q.c)+")'><span>"+["А","Б","В"][i]+"</span><b>"+a+"</b></button>").join("")+"</div>";
+      area.innerHTML="<p class='mini-question'>"+q.q+"</p><div class='mini-quiz-choices'>"+q.a.map((a,i)=>"<button class='mini-quiz-choice' onclick='answerMiniQuiz(this,"+JSON.stringify(i===q.c)+","+q.c+")'><span>"+["А","Б","В"][i]+"</span><b>"+a+"</b></button>").join("")+"</div>";
     }else{
       miniMemorySeq=Array.from({length:4},()=>Math.floor(Math.random()*4)+1);
       area.innerHTML="<p class='mini-question'>Запомни последовательность</p><div class='mini-memory-numbers' id='mini-memory-numbers'>"+miniMemorySeq.join(" ")+"</div><p class='mini-hint' id='mini-memory-hint'>Числа исчезнут через 3 секунды…</p><div id='mini-memory-entry' class='mini-memory-entry' hidden><input id='memory-answer' class='bond-select' inputmode='numeric' autocomplete='off' placeholder='Например: 2 4 2 1'><button class='btn mini-check-btn' onclick='answerMemoryGame()'>Проверить</button></div>";
@@ -4143,10 +4143,9 @@ body{padding:64px 12px 82px!important}
       },3000);
     }
   }
-  function answerMiniQuiz(button,correct){
-    const buttons=[...document.querySelectorAll(".mini-quiz-choice")];buttons.forEach(b=>b.disabled=true);
-    button.classList.add(correct?"is-correct":"is-wrong");
-    if(!correct){const correctIndex=MINI_QUESTIONS.length;/* visual feedback remains on selected answer */}
+  function answerMiniQuiz(button,correct,correctIndex){
+    const buttons=[...document.querySelectorAll(".mini-quiz-choice")];buttons.forEach((b,i)=>{b.disabled=true;if(i===Number(correctIndex))b.classList.add("is-correct");});
+    if(!correct)button.classList.add("is-wrong");
     setTimeout(()=>answerMiniGame(correct),500);
   }
   let miniCurrentAnswer="";
