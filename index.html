@@ -1246,6 +1246,37 @@ body{padding:64px 12px 82px!important}
 #t-quest .quest-status.claimed{color:#b9e8d1;background:rgba(65,145,111,.13);border:1px solid rgba(119,208,166,.14)}
 #t-quest .quest-status.pending{color:#d8b8c5;background:rgba(255,255,255,.055);border:1px solid rgba(255,190,210,.09)}
 @media(max-width:390px){#t-quest .quest-heading{font-size:18px}#t-quest .quest-reset-badge{font-size:9px;padding:7px 8px}#t-quest .quest-item{gap:8px;padding:10px}#t-quest .quest-icon{width:42px;height:42px;flex-basis:42px}#t-quest .quest-action{max-width:82px}}
+
+/* Mini-games: compact dark-red iOS layout */
+#t-minigames .card{background:linear-gradient(145deg,rgba(49,20,29,.88),rgba(22,14,20,.94));border:1px solid rgba(255,154,177,.13);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.16)}
+#t-minigames .title{margin-bottom:12px}
+#t-minigames .mini-game-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#t-minigames .mini-game-tab{min-width:0;min-height:42px;padding:8px 4px;border:1px solid rgba(255,165,185,.13);border-radius:14px;background:rgba(255,255,255,.045);color:#e8dce1;font-size:11px;font-weight:750;white-space:nowrap}
+#t-minigames .mini-game-tab.active{background:linear-gradient(135deg,rgba(190,35,78,.42),rgba(95,22,43,.62));border-color:rgba(255,112,151,.32);color:#fff;box-shadow:0 4px 14px rgba(135,17,53,.2)}
+#t-minigames .mini-play-card{padding:13px;min-height:130px}
+#t-minigames .mini-question{text-align:center;font-size:14px;font-weight:750;margin:2px 0 10px;color:#fff}
+#t-minigames .mini-silhouette-stage{height:190px;display:flex;justify-content:center;align-items:center;margin:2px auto 10px}
+#t-minigames .mini-hero-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#t-minigames .mini-choice{height:44px;min-width:0;padding:5px 8px;border:1px solid rgba(255,155,181,.13);border-radius:13px;background:rgba(255,255,255,.055);color:#f7edf0;font-size:12px;font-weight:650;overflow:hidden;text-overflow:ellipsis}
+#t-minigames .mini-choice:active{background:rgba(196,42,88,.28)}
+#t-minigames .mini-hint{font-size:11px;color:var(--muted);text-align:center;margin:9px 0 0}
+#t-minigames .mini-quiz-choices{display:grid;gap:7px}
+#t-minigames .mini-quiz-choice{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;padding:7px 10px;border:1px solid rgba(255,155,181,.12);border-radius:13px;background:rgba(255,255,255,.045);color:#f7edf0;font-size:12px}
+#t-minigames .mini-quiz-choice span{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:rgba(187,37,79,.2);color:#ffb6c8;font-weight:800}
+#t-minigames .mini-quiz-choice.is-correct{background:rgba(35,154,91,.2);border-color:rgba(73,220,137,.55)}
+#t-minigames .mini-quiz-choice.is-wrong{background:rgba(190,44,65,.24);border-color:rgba(255,88,111,.55)}
+#t-minigames .mini-memory-numbers{font-size:34px;letter-spacing:10px;text-align:center;font-weight:850;color:#ffd2df;padding:14px 8px;border-radius:17px;background:linear-gradient(135deg,rgba(167,35,75,.22),rgba(255,255,255,.035));font-variant-numeric:tabular-nums}
+#t-minigames .mini-memory-numbers.is-hidden{color:#f8e9ee;letter-spacing:7px}
+#t-minigames .mini-memory-entry{margin-top:12px}
+#t-minigames .mini-memory-entry[hidden]{display:none}
+#t-minigames .mini-memory-entry input{width:100%;height:44px;text-align:center;background:rgba(48,22,32,.92);border:1px solid rgba(255,148,174,.17);border-radius:13px;color:#fff}
+#t-minigames .mini-check-btn{background:linear-gradient(135deg,#ff4b88,#b91f58);box-shadow:0 6px 16px rgba(207,34,91,.28)}
+#t-minigames .mini-stat-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:11px 12px;border:1px solid rgba(255,155,181,.11);border-radius:15px;background:rgba(255,255,255,.045);font-size:11px;color:#e9dce1}
+#t-minigames .mini-stat-pill b{font-size:16px;color:#ffd0dd}
+#t-minigames #mini-game-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#t-minigames .mini-empty{text-align:center;color:var(--muted);font-size:12px;padding:24px 6px}
+@media(max-width:360px){#t-minigames .mini-game-tab{font-size:10px;padding-inline:2px}#t-minigames .mini-stat-pill{padding:9px 8px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -1863,18 +1894,16 @@ body{padding:64px 12px 82px!important}
     <div class="card">
       <div class="title">МИНИ-ИГРЫ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Играй, проверяй себя и зарабатывай опыт со звёздами.</p>
-      <div class="hub-grid">
-        <button class="hub-btn" onclick="startMiniGame('hero')"><span>✦</span><b>Угадай персонажа</b><small>Узнай героя по подсказке</small></button>
-        <button class="hub-btn" onclick="startMiniGame('quiz')"><span>?</span><b>Викторина GachaStar</b><small>Вопросы о мире игры</small></button>
-        <button class="hub-btn" onclick="startMiniGame('memory')"><span>▦</span><b>Проверка памяти</b><small>Запомни последовательность</small></button>
+      <div class="mini-game-tabs" role="tablist" aria-label="Выбор мини-игры">
+        <button class="mini-game-tab active" data-mini="hero" onclick="startMiniGame('hero')">✦ Угадай героя</button>
+        <button class="mini-game-tab" data-mini="quiz" onclick="startMiniGame('quiz')">❓ Викторина</button>
+        <button class="mini-game-tab" data-mini="memory" onclick="startMiniGame('memory')">🔢 Память</button>
       </div>
     </div>
-    <div class="card" id="mini-game-card">
-      <div class="title">ВЫБЕРИ ИГРУ</div>
-      <p style="font-size:12px;color:var(--muted);text-align:center">За правильный ответ начисляется опыт. За ежедневную победу можно получить звёзды.</p>
-      <div id="mini-game-area"></div>
+    <div class="card mini-play-card" id="mini-game-card">
+      <div id="mini-game-area"><p class="mini-empty">Выбери режим выше, чтобы начать игру.</p></div>
     </div>
-    <div class="card"><div class="title">ТВОИ РЕЗУЛЬТАТЫ</div><div id="mini-game-stats"></div></div>
+    <div class="card mini-results-card"><div class="title">ТВОИ РЕЗУЛЬТАТЫ</div><div id="mini-game-stats"></div></div>
   </div>
 
   <div id="t-clubs" class="tab">
@@ -4084,23 +4113,41 @@ body{padding:64px 12px 82px!important}
   let miniCurrent=null, miniMemorySeq=[];
   function renderMiniStats(){
     const el=document.getElementById("mini-game-stats");if(!el)return;
-    el.innerHTML="<div class='item'><b>Победы</b><b>"+(Number(st.miniWins)||0)+"</b></div><div class='item'><b>Правильные ответы</b><b>"+(Number(st.miniCorrect)||0)+"</b></div>";
+    el.innerHTML="<div class='mini-stat-pill'><span>🏆 Победы</span><b>"+(Number(st.miniWins)||0)+"</b></div><div class='mini-stat-pill'><span>✦ Правильные ответы</span><b>"+(Number(st.miniCorrect)||0)+"</b></div>";
+  }
+  let miniMemoryTimer=null;
+  function setMiniGameTab(type){
+    document.querySelectorAll(".mini-game-tab").forEach(b=>b.classList.toggle("active",b.dataset.mini===type));
   }
   function startMiniGame(type){
     const area=document.getElementById("mini-game-area");if(!area)return;
-    miniCurrent=type;
+    if(miniMemoryTimer){clearTimeout(miniMemoryTimer);miniMemoryTimer=null;}
+    miniCurrent=type;setMiniGameTab(type);
     if(type==="hero"){
       const h=HEROES[Math.floor(Math.random()*HEROES.length)];
       const choices=[h,...HEROES.filter(x=>x.id!==h.id).sort(()=>Math.random()-.5).slice(0,4)].sort(()=>Math.random()-.5);
-      area.innerHTML="<p style='margin:10px 0;text-align:center;font-weight:bold'>Кто изображён на силуэте?</p><div style='display:flex;justify-content:center;align-items:center;min-height:190px;margin:8px 0'><img id='mini-hero-silhouette' src='"+h.img+"' alt='Силуэт персонажа' style='width:180px;height:190px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .25s'></div><div class='hub-grid' id='mini-hero-choices'>"+choices.map(x=>"<button class='hub-btn' onclick='answerHeroGuess("+JSON.stringify(x.id===h.id)+","+JSON.stringify(h.id)+")'>"+x.n+"</button>").join("")+"</div><p id='mini-hero-feedback' style='text-align:center;font-size:12px;color:var(--muted);margin-top:10px'>Выбери правильный ответ.</p>";
+      area.innerHTML="<p class='mini-question'>Кто изображён на силуэте?</p><div class='mini-silhouette-stage'><img id='mini-hero-silhouette' src='"+h.img+"' alt='Силуэт персонажа' style='width:180px;height:190px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .25s'></div><div class='mini-hero-choices' id='mini-hero-choices'>"+choices.map(x=>"<button class='mini-choice' onclick='answerHeroGuess("+JSON.stringify(x.id===h.id)+","+JSON.stringify(h.id)+")'>"+x.n+"</button>").join("")+"</div><p class='mini-hint'>Выбери правильный ответ.</p>";
       miniCurrentAnswer=h.id;
     }else if(type==="quiz"){
       const q=MINI_QUESTIONS[Math.floor(Math.random()*MINI_QUESTIONS.length)];
-      area.innerHTML="<p style='margin:12px 0;text-align:center;font-weight:bold'>"+q.q+"</p><div class='hub-grid'>"+q.a.map((a,i)=>"<button class='hub-btn' onclick='answerMiniGame("+JSON.stringify(i===q.c)+")'>"+a+"</button>").join("")+"</div>";
+      area.innerHTML="<p class='mini-question'>"+q.q+"</p><div class='mini-quiz-choices'>"+q.a.map((a,i)=>"<button class='mini-quiz-choice' onclick='answerMiniQuiz(this,"+JSON.stringify(i===q.c)+")'><span>"+["А","Б","В"][i]+"</span><b>"+a+"</b></button>").join("")+"</div>";
     }else{
       miniMemorySeq=Array.from({length:4},()=>Math.floor(Math.random()*4)+1);
-      area.innerHTML="<p style='text-align:center;margin:12px 0'>Запомни последовательность:</p><div style='font-size:28px;text-align:center;letter-spacing:8px;color:var(--gold)'>"+miniMemorySeq.join(" ")+"</div><p style='font-size:11px;text-align:center;color:var(--muted);margin:10px 0'>Введи числа в том же порядке, через пробел.</p><input id='memory-answer' class='bond-select' placeholder='Например: 1 2 3 4' style='width:100%'><button class='btn' style='width:100%;margin-top:8px' onclick='answerMemoryGame()'>Проверить</button>";
+      area.innerHTML="<p class='mini-question'>Запомни последовательность</p><div class='mini-memory-numbers' id='mini-memory-numbers'>"+miniMemorySeq.join(" ")+"</div><p class='mini-hint' id='mini-memory-hint'>Числа исчезнут через 3 секунды…</p><div id='mini-memory-entry' class='mini-memory-entry' hidden><input id='memory-answer' class='bond-select' inputmode='numeric' autocomplete='off' placeholder='Например: 2 4 2 1'><button class='btn mini-check-btn' onclick='answerMemoryGame()'>Проверить</button></div>";
+      miniMemoryTimer=setTimeout(()=>{
+        const numbers=document.getElementById("mini-memory-numbers"),hint=document.getElementById("mini-memory-hint"),entry=document.getElementById("mini-memory-entry");
+        if(miniCurrent!=="memory"||!numbers||!entry)return;
+        numbers.innerText="? ? ? ?";numbers.classList.add("is-hidden");
+        if(hint)hint.innerText="Теперь введи числа в правильном порядке.";
+        entry.hidden=false;miniMemoryTimer=null;
+      },3000);
     }
+  }
+  function answerMiniQuiz(button,correct){
+    const buttons=[...document.querySelectorAll(".mini-quiz-choice")];buttons.forEach(b=>b.disabled=true);
+    button.classList.add(correct?"is-correct":"is-wrong");
+    if(!correct){const correctIndex=MINI_QUESTIONS.length;/* visual feedback remains on selected answer */}
+    setTimeout(()=>answerMiniGame(correct),500);
   }
   let miniCurrentAnswer="";
   function answerMiniGame(correct){
@@ -4120,8 +4167,9 @@ body{padding:64px 12px 82px!important}
     }
   }
   function answerMemoryGame(){
-    const input=document.getElementById("memory-answer");if(!input)return;
+    const input=document.getElementById("memory-answer"),numbers=document.getElementById("mini-memory-numbers");if(!input||!numbers||numbers.innerText!=="? ? ? ?")return;
     const ok=input.value.trim().split(/\s+/).join(",")===miniMemorySeq.join(",");
+    input.disabled=true;const entry=document.getElementById("mini-memory-entry");if(entry)entry.querySelector("button").disabled=true;
     answerMiniGame(ok);
   }
   async function loadPlayerClubs(){
