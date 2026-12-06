@@ -1951,12 +1951,12 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
         <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Питомец пока присматривается к тебе.</div>
       </div>
       <div class="pet-actions">
-        <button class="btn btn-s" type="button" data-pet-action="pet">✋ Погладить</button>
-        <button class="btn btn-s" type="button" data-pet-action="hug">🫂 Обнять</button>
-        <button class="btn btn-s" type="button" data-pet-action="feed">🍰 Покормить</button>
-        <button class="btn btn-s" type="button" data-pet-action="hit">💥 Ударить</button>
-        <button class="btn btn-s" type="button" data-pet-action="play">🎮 Играть</button>
-        <button class="btn btn-s" type="button" data-pet-action="nap" id="pet-nap-button">💤 Уложить спать Астру</button>
+        <button class="btn btn-s" type="button" data-pet-action="pet" onclick="petMascot()">✋ Погладить</button>
+        <button class="btn btn-s" type="button" data-pet-action="hug" onclick="hugAstra()">🫂 Обнять</button>
+        <button class="btn btn-s" type="button" data-pet-action="feed" onclick="feedAstra()">🍰 Покормить</button>
+        <button class="btn btn-s" type="button" data-pet-action="hit" onclick="hitAstra()">💥 Ударить</button>
+        <button class="btn btn-s" type="button" data-pet-action="play" onclick="playWithPet()">🎮 Играть</button>
+        <button class="btn btn-s" type="button" data-pet-action="nap" id="pet-nap-button" onclick="napWithPet()">💤 Уложить спать Астру</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
 
