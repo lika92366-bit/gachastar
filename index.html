@@ -63,6 +63,12 @@
     .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
     .badge-item { background: var(--card2); padding: 8px; border-radius: 12px; font-size: 11px; display: flex; align-items: center; gap: 6px; }
     .badge-item.off { opacity: 0.35; filter: grayscale(1); }
+    .achievement-item { background:var(--card2);border-radius:12px;padding:9px;min-width:0;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(255,255,255,.07);font-size:11px; }
+    .achievement-item.locked { opacity:.72; }
+    .achievement-item .achievement-meta { color:var(--muted);font-size:10px;line-height:1.35; }
+    .achievement-item .achievement-reward { color:#ffd166;font-weight:bold;font-size:10px; }
+    .achievement-item button { margin-top:auto; }
+
     .nav { position: fixed; bottom: 0; left: 0; right: 0; min-height: 68px; box-sizing: border-box; background: #000; display: flex; justify-content: space-around; align-items: stretch; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); border-top: 2px solid #ff0000; z-index: 100; }
     .nav button { background: none; border: 0; border-radius: 9px; color: #ff6666; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; flex: 1 1 20%; min-width: 0; min-height: 54px; padding: 8px 2px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(255,0,0,.18); }
     .nav button.active { color: #fff; background: rgba(255,0,0,.16); font-weight: bold; }
@@ -695,7 +701,15 @@
         <div class="card"><div class="title"> НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
     <div class="card">
       <div class="title"> ДОСТИЖЕНИЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin:-3px 0 9px">Выполняй условия и забирай звёзды за каждое достижение.</p>
       <div class="badge-grid" id="badges-list"></div>
+    </div>
+    <div class="feature-card" id="mystery-gift-card">
+      <div class="feature-title">ТАЙНЫЙ ПОДАРОК</div>
+      <p style="font-size:12px;color:var(--muted);text-align:center;margin-bottom:9px">Внутри коробочки случайная награда. Заглядывай каждый день!</p>
+      <div style="font-size:42px;text-align:center;margin:8px 0">🎁</div>
+      <div id="mystery-gift-note" style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Тебя ждёт сюрприз!</div>
+      <button class="btn" id="mystery-gift-btn" onclick="claimMysteryGift()">Открыть коробочку</button>
     </div>
     <div class="feature-card">
       <div class="feature-title"> ПОЧТОВЫЙ ЯЩИК</div>
@@ -863,6 +877,8 @@
     astraIgnoreUntil: Number(raw.astraIgnoreUntil) || 0,
     astraHitCooldown: Number(raw.astraHitCooldown) || 0,
     mail: Array.isArray(raw.mail) ? raw.mail : [],
+    achievementClaims: Array.isArray(raw.achievementClaims) ? raw.achievementClaims : [],
+    mysteryGiftDate: raw.mysteryGiftDate || "",
     mailWelcomeSent: Boolean(raw.mailWelcomeSent),
     creatorBonusClaimed: Boolean(raw.creatorBonusClaimed),
     girlfriendBonusClaimed: Boolean(raw.girlfriendBonusClaimed),
@@ -1168,6 +1184,8 @@
     updatePetFatigueUI();
     updateAstraTrustUI();
     renderNewFeatures();
+    renderAchievements();
+    renderMysteryGift();
     renderAstraExtras();
 
     const lvl = Math.floor(st.xp / 100) + 1, curXp = st.xp % 100;
@@ -1191,17 +1209,7 @@
       </div>`;
     }).join("");
 
-    const badges = [
-      { ico: "", t: "Коллекционер (6+)", ok: st.unl.length >= 6 },
-      { ico: "", t: "Сапёр (1+ победа)", ok: st.wins >= 1 },
-      { ico: "", t: "Богач (700+ ⭐)", ok: st.stars >= 700 },
-      { ico: "", t: "Дизайнер (3+ декора)", ok: st.decors.length >= 3 },
-      { ico: "", t: "Друг Астры (дружба 5+)", ok: st.astraBond >= 5 },
-      { ico: "", t: "Почтальон (письмо получено)", ok: st.mail.some(m => m.claimed) },
-      { ico: "️", t: "Постоянство (серия 7 дней)", ok: st.loginStreak >= 7 },
-      { ico: "", t: "Стильный профиль", ok: st.ownedFrames.length + st.ownedProfileBgs.length >= 4 }
-    ];
-    document.getElementById("badges-list").innerHTML = badges.map(b => `<div class="badge-item ${b.ok?'':'off'}"><span style="font-size:18px">${b.ico}</span><b>${b.t}</b></div>`).join("");
+    renderAchievements();
 
     document.getElementById("g-stats").innerText = `1: ${st.counts["1"]} | 3: ${st.counts["3"]} | 5: ${st.counts["5"]} | 6: ${st.counts["6"]} | ⭐ ${st.stars}`;
     document.getElementById("shards-cnt").innerText = st.shards;
@@ -2299,6 +2307,51 @@
     renderExtraShop();
     applyExtraShopProfile();
   }
+  const GACHASTAR_ACHIEVEMENTS = [
+    {id:"first_spin",name:"Первое открытие",desc:"Сделай первую прокрутку карточек",goal:1,reward:15,progress:()=>st.hist.length},
+    {id:"collector",name:"Коллекционер",desc:"Собери 6 разных персонажей",goal:6,reward:35,progress:()=>st.unl.length},
+    {id:"winner",name:"Первая победа",desc:"Победи в PvP хотя бы один раз",goal:1,reward:25,progress:()=>st.wins},
+    {id:"pet_friend",name:"Друг питомца",desc:"Набери 20 очков дружбы",goal:20,reward:25,progress:()=>st.astraBond},
+    {id:"regular",name:"Постоянство",desc:"Получи награду за вход 3 дня подряд",goal:3,reward:30,progress:()=>st.loginStreak},
+    {id:"decorator",name:"Дизайнер",desc:"Собери 3 предмета декора",goal:3,reward:20,progress:()=>st.decors.length},
+    {id:"style",name:"Стильный профиль",desc:"Открой 2 элемента оформления",goal:2,reward:25,progress:()=>st.ownedFrames.length+st.ownedProfileBgs.length},
+    {id:"star_holder",name:"Запас звёзд",desc:"Накопи 500 звёзд на балансе",goal:500,reward:20,progress:()=>st.stars}
+  ];
+  function renderAchievements() {
+    const box=document.getElementById("badges-list");if(!box)return;
+    const claims=Array.isArray(st.achievementClaims)?st.achievementClaims:[];
+    box.innerHTML=GACHASTAR_ACHIEVEMENTS.map(a=>{
+      const value=Math.max(0,Number(a.progress())||0),done=value>=a.goal,claimed=claims.includes(a.id);
+      const progress=Math.min(value,a.goal);
+      return '<div class="achievement-item '+(done?'':'locked')+'"><b>'+(done?'★ ':'')+a.name+'</b><span class="achievement-meta">'+a.desc+'</span><span class="achievement-meta">Прогресс: '+progress+' / '+a.goal+'</span><span class="achievement-reward">Награда: +'+a.reward+' ⭐</span><button class="btn btn-s" '+(!done||claimed?'disabled':'onclick="claimAchievement(\''+a.id+'\')"')+'>'+(claimed?'Получено':done?'Забрать':'В процессе')+'</button></div>';
+    }).join("");
+  }
+  function claimAchievement(id) {
+    const a=GACHASTAR_ACHIEVEMENTS.find(x=>x.id===id);
+    if(!a)return;
+    st.achievementClaims=Array.isArray(st.achievementClaims)?st.achievementClaims:[];
+    if(st.achievementClaims.includes(id)||Number(a.progress())<a.goal)return;
+    st.achievementClaims.push(id);st.stars+=a.reward;addXP(10);save();
+    alert('Достижение «'+a.name+'» получено! +'+a.reward+' ⭐');
+  }
+  function renderMysteryGift() {
+    const btn=document.getElementById("mystery-gift-btn"),note=document.getElementById("mystery-gift-note");
+    if(!btn||!note)return;
+    const claimed=st.mysteryGiftDate===new Date().toDateString();
+    btn.disabled=claimed;
+    btn.innerText=claimed?"Сюрприз уже открыт":"Открыть коробочку";
+    note.innerText=claimed?"Возвращайся завтра за новым сюрпризом!":"Внутри случайная награда — открой и узнай!";
+  }
+  function claimMysteryGift() {
+    const today=new Date().toDateString();
+    if(st.mysteryGiftDate===today)return;
+    const prizes=[5,10,10,15,15,20,25,30,35];
+    const reward=prizes[Math.floor(Math.random()*prizes.length)];
+    const bonusXP=reward>=25?10:5;
+    st.mysteryGiftDate=today;st.stars+=reward;addXP(bonusXP);save();
+    alert('В тайной коробочке оказалось +'+reward+' ⭐ и +'+bonusXP+' XP!');
+  }
+
   function claimMail(id) {
     const m=st.mail.find(x=>x.id===id); if(!m||m.claimed)return;
     m.claimed=true; st.stars+=Number(m.reward)||0; addXP(10); save();
