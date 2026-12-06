@@ -2037,6 +2037,7 @@
     else if(st.petSleepUntil>now){walker.classList.add("paused","sleeping");showPetMessage(name+" сладко спит на кроватке…",false,true);}
     else if(st.petFatigue<=20){walker.classList.add("paused","tired");showPetMessage(name+" очень устала и хочет отдохнуть…",false,true);}
     else if(st.petHunger<=20){walker.classList.add("paused","angry");showPetMessage("Где моя еда!ᕙ( ᗒᗣᗕ )ᕗ",true,true);}
+    else if(state.ignoreUntil>now){walker.classList.add("paused","angry");showPetMessage(name+" обижена и пока не хочет общаться…",true,true);}
     else if((Number(st.astraTrust)||0)<=15){walker.classList.add("paused","angry");showPetMessage(name+" пока обижена и осторожничает…",true,true);}
     else {const b=document.getElementById("pet-say");if(b){b.textContent="";b.classList.remove("angry");}}
   }
