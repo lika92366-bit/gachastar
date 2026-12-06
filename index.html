@@ -1201,8 +1201,48 @@ body{padding:64px 12px 82px!important}
 @media(max-width:360px){#t-fish .aqua{height:245px}#t-fish .aqua-decor-grid{gap:6px}#t-fish .aqua-decor-item{padding:7px!important}}
 
 
-/* DAILY QUESTS — soft burgundy iOS cards */
-#t-quest.quest-screen{padding-bottom:18px}
+/* DAILY QUESTS — centered, isolated layout; no floating aqua decoration */
+#t-quest.quest-screen{
+  display:block!important;
+  position:relative!important;
+  isolation:isolate!important;
+  z-index:1!important;
+  float:none!important;
+  inset:auto!important;
+  transform:none!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:64px 16px 100px 16px!important;
+  margin:0 auto!important;
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+  background:#000!important;
+}
+#t-quest.quest-screen::before,
+#t-quest.quest-screen::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+#t-quest.quest-screen>.aqua,
+#t-quest.quest-screen>.aqua-light-glow,
+#t-quest.quest-screen>.aqua-air,
+#t-quest.quest-screen>[style*="turquoise"],
+#t-quest.quest-screen>[style*="cyan"],
+#t-quest.quest-screen>[style*="#5ad"],
+#t-quest.quest-screen>[style*="#64d"]{
+  display:none!important;
+}
+#t-quest.quest-screen>*{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
 #t-quest .quest-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 1px 5px}
 #t-quest .quest-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#d98da8;margin-bottom:3px}
 #t-quest .quest-heading{font-size:21px;line-height:1.12;font-weight:950;letter-spacing:-.55px;color:#fff0f5}
@@ -1224,11 +1264,11 @@ body{padding:64px 12px 82px!important}
 #t-quest .quest-bonus-btn.ready{color:#39200b;background:linear-gradient(135deg,#fff0a8,#ffbd55 55%,#f18a35);border-color:#ffe4a0;box-shadow:0 0 17px rgba(255,185,76,.38),inset 0 1px rgba(255,255,255,.7)}
 #t-quest .quest-bonus-note{font-size:10px;color:#bba5ae;margin-top:9px}
 #t-quest .quest-list{display:grid;gap:9px}
-#t-quest .quest-item{display:flex;align-items:center;gap:11px;padding:12px;min-width:0}
+#t-quest .quest-item{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden}
 #t-quest .quest-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 13px rgba(0,0,0,.24)}
 #t-quest .quest-icon:after{content:"";position:absolute;top:-18px;left:-9px;width:65px;height:30px;transform:rotate(-25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
 #t-quest .quest-icon span{font-size:23px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-#t-quest .quest-icon.fish{background:linear-gradient(145deg,#4b91a1,#234c62)}
+#t-quest .quest-icon.fish{background:linear-gradient(145deg,#8c405b,#482333)}
 #t-quest .quest-icon.gacha{background:linear-gradient(145deg,#9865b9,#4a326d)}
 #t-quest .quest-icon.pvp{background:linear-gradient(145deg,#bd637b,#642d49)}
 #t-quest .quest-info{flex:1;min-width:0}
@@ -1236,16 +1276,22 @@ body{padding:64px 12px 82px!important}
 #t-quest .quest-progress-caption{font-size:9px;color:#c5aeb8;margin:5px 0 5px}
 #t-quest .quest-progress-track{height:5px}
 #t-quest .quest-progress-track i{display:block;height:100%;border-radius:99px;transition:width .25s ease}
-#t-quest .quest-progress-track i.fish{background:linear-gradient(90deg,#55c9d4,#8be5df)}
+#t-quest .quest-progress-track i.fish{background:linear-gradient(90deg,#b73560,#f08aa8)}
 #t-quest .quest-progress-track i.gacha{background:linear-gradient(90deg,#9d72ed,#d7a2ff)}
 #t-quest .quest-progress-track i.pvp{background:linear-gradient(90deg,#d94e7c,#ff9cb5)}
 #t-quest .quest-hint{font-size:9px;color:#8f7e87;margin-top:5px;white-space:normal}
-#t-quest .quest-action{flex:0 0 auto;display:flex;justify-content:flex-end;max-width:90px}
+#t-quest .quest-action{min-width:0;display:flex;justify-content:flex-end;max-width:90px}
 #t-quest .quest-claim-btn{padding:9px 12px;border:0;border-radius:12px;color:#fff;background:linear-gradient(145deg,#ff7aa1,#d62d67);font-size:10px;font-weight:900;box-shadow:0 5px 13px rgba(211,45,103,.28),inset 0 1px rgba(255,255,255,.35)}
 #t-quest .quest-status{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 9px;border-radius:11px;font-size:9px;font-weight:900;white-space:nowrap}
 #t-quest .quest-status.claimed{color:#b9e8d1;background:rgba(65,145,111,.13);border:1px solid rgba(119,208,166,.14)}
 #t-quest .quest-status.pending{color:#d8b8c5;background:rgba(255,255,255,.055);border:1px solid rgba(255,190,210,.09)}
-@media(max-width:390px){#t-quest .quest-heading{font-size:18px}#t-quest .quest-reset-badge{font-size:9px;padding:7px 8px}#t-quest .quest-item{gap:8px;padding:10px}#t-quest .quest-icon{width:42px;height:42px;flex-basis:42px}#t-quest .quest-action{max-width:82px}}
+@media(max-width:390px){
+  #t-quest .quest-heading{font-size:18px}
+  #t-quest .quest-reset-badge{font-size:9px;padding:7px 8px}
+  #t-quest .quest-item{grid-template-columns:42px minmax(0,1fr) auto;gap:8px;padding:10px}
+  #t-quest .quest-icon{width:42px;height:42px;flex-basis:42px}
+  #t-quest .quest-action{max-width:82px}
+}
 
 /* Mini-games: compact dark-red iOS layout */
 #t-minigames .card{background:linear-gradient(145deg,rgba(49,20,29,.88),rgba(22,14,20,.94));border:1px solid rgba(255,154,177,.13);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 24px rgba(0,0,0,.16)}
