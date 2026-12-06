@@ -1123,29 +1123,12 @@
     alert("️ Админский сюрприз! +25 ⭐");
   }
 
-  let musicContext = null;
-  let musicTimer = null;
-  let musicStep = 0;
+  const bgMusic = new Audio("gachastar-theme.mp3");
+  bgMusic.loop = true;
+  bgMusic.preload = "auto";
+  bgMusic.volume = 0.22;
   let musicOn = false;
   let musicStarting = false;
-  const musicNotes = [392, 440, 523.25, 440, 349.23, 392, 440, 523.25, 587.33, 523.25, 440, 392];
-
-  function playMusicNote() {
-    if (!musicContext || !musicOn) return;
-    const now = musicContext.currentTime;
-    const osc = musicContext.createOscillator();
-    const gain = musicContext.createGain();
-    osc.type = "triangle";
-    osc.frequency.value = musicNotes[musicStep % musicNotes.length];
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.035);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
-    osc.connect(gain);
-    gain.connect(musicContext.destination);
-    osc.start(now);
-    osc.stop(now + 0.31);
-    musicStep++;
-  }
 
   function updateMusicButton() {
     const btn = document.getElementById("music-toggle");
@@ -1158,20 +1141,14 @@
 
   async function startMusic(saveChoice = false) {
     if (musicOn || musicStarting) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
     musicStarting = true;
     try {
-      musicContext = new AudioCtx();
-      if (musicContext.state === "suspended") await musicContext.resume();
+      bgMusic.volume = 0.22;
+      await bgMusic.play();
       musicOn = true;
-      musicStep = 0;
-      playMusicNote();
-      musicTimer = setInterval(playMusicNote, 340);
       if (saveChoice) localStorage.setItem("gs_music_" + UID, "on");
     } catch(e) {
       musicOn = false;
-      if (musicContext) { try { await musicContext.close(); } catch(err) {} musicContext = null; }
     } finally {
       musicStarting = false;
       updateMusicButton();
@@ -1180,8 +1157,7 @@
 
   async function stopMusic(saveChoice = false) {
     musicOn = false;
-    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-    if (musicContext) { try { await musicContext.close(); } catch(e) {} musicContext = null; }
+    bgMusic.pause();
     if (saveChoice) localStorage.setItem("gs_music_" + UID, "off");
     updateMusicButton();
   }
