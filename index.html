@@ -1826,6 +1826,20 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
 #t-prof .pet-actions{display:flex!important;visibility:visible!important;opacity:1!important;min-height:42px!important;flex-wrap:wrap!important;gap:8px!important;margin-top:8px!important}
 #t-prof .pet-actions button{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;flex:1 1 30%!important;min-height:40px!important}
 
+
+  /* Profile identity and pet UI safeguards */
+  .header h1{color:#fff0f6!important;text-shadow:0 0 14px rgba(235,151,190,.22)!important}
+  #t-prof .title,#t-prof #p-tit,#t-prof #p-lvl,#t-prof #p-xp,#t-prof #p-wl,#t-prof #p-shield,#t-prof #col-cnt{color:#f2dce7!important}
+  #t-prof #stars,#t-prof .row b:has(#stars){color:#f4cf83!important}
+  #t-prof #p-tit{color:#eab8d0!important}
+  #t-prof #p-wl,#t-prof #p-shield{color:#f0dce7!important}
+  #t-prof .pet-switch-wrap,#t-prof .pet-switcher{display:flex!important;visibility:visible!important;opacity:1!important}
+  #t-prof .pet-switch-btn{display:flex!important;visibility:visible!important}
+  #t-prof .pet-actions{display:flex!important;flex-wrap:wrap!important;visibility:visible!important;opacity:1!important}
+  #t-prof .pet-actions button{display:block!important;visibility:visible!important;pointer-events:auto!important}
+  #t-prof #pet-sprite-image{display:block!important;visibility:visible!important;background:transparent!important;object-fit:contain!important}
+  #t-prof .pet-sprite{background-image:none!important;background-color:transparent!important}
+  #t-prof #grid{display:grid!important;visibility:visible!important}
 </style>
 </head>
 <body>
@@ -2614,14 +2628,16 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     </button>
   </nav>
 <script>
-  const DB = "https://gachastar-2ffe2-default-rtdb.firebaseio.com"; 
-  const tg = window.Telegram?.WebApp; 
-  if (tg) tg.expand();
-  const u = tg?.initDataUnsafe?.user || { id: 10000 + Math.floor(Math.random()*90000), first_name: "Гость" };
+  const DB = "https://gachastar-2ffe2-default-rtdb.firebaseio.com";
+  const tg = window.Telegram?.WebApp || null;
+  try { if (tg) { tg.ready(); tg.expand(); } } catch (e) { console.warn("[GachaStar] Telegram WebApp init:", e); }
+  const telegramUser = tg?.initDataUnsafe?.user || null;
+  const u = telegramUser || { id: 10000 + Math.floor(Math.random()*90000), first_name: "Гость" };
   const UID = String(u.id);
-  const TELEGRAM_NAME = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Пользователь";
-  const TELEGRAM_USERNAME = u.username ? "@" + u.username : "ник не указан";
+  const TELEGRAM_NAME = [u.first_name, u.last_name].filter(Boolean).join(" ").trim() || (telegramUser ? "Игрок" : "Гость");
+  const TELEGRAM_USERNAME = u.username ? "@" + u.username : (telegramUser ? "ID: " + u.id : "Гость");
   const TELEGRAM_AVATAR = u.photo_url || "";
+  const DEFAULT_PROFILE_AVATAR = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#6b2947"/><circle cx="80" cy="61" r="29" fill="#ffeaf2"/><path d="M27 145c4-31 25-48 53-48s49 17 53 48" fill="#ffeaf2"/><path d="m80 19 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd98b"/></svg>');
   const DEFAULT_NAME = TELEGRAM_NAME;
 
   const HEROES = [
@@ -3029,9 +3045,10 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
   }, { once: true });
 
   function draw() {
-    document.getElementById("hi").innerText = "Привет, " + TELEGRAM_NAME + "!";
-    document.getElementById("p-name").innerText = TELEGRAM_NAME;
-    document.getElementById("p-username").innerText = TELEGRAM_USERNAME;
+    const greeting=document.getElementById("hi"), profileNameEl=document.getElementById("p-name"), profileUsernameEl=document.getElementById("p-username");
+    if(greeting)greeting.innerText = "Привет, " + TELEGRAM_NAME + "!";
+    if(profileNameEl)profileNameEl.innerText = TELEGRAM_NAME;
+    if(profileUsernameEl)profileUsernameEl.innerText = TELEGRAM_USERNAME;
     const adminTools = document.getElementById("admin-tools");
     if (adminTools) {
       const isAdmin = ["@snickersj1", "@vitsii10", "@phantilios"].includes(TELEGRAM_USERNAME.toLowerCase());
@@ -3072,10 +3089,10 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     document.getElementById("xp-fill").style.width = curXp + "%";
 
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
-    document.getElementById("p-ava-img").src = TELEGRAM_AVATAR || f.img;
+    const profileAvatar=document.getElementById("p-ava-img");
+    if(profileAvatar){profileAvatar.onerror=function(){this.onerror=null;this.src=DEFAULT_PROFILE_AVATAR;};profileAvatar.src=TELEGRAM_AVATAR || DEFAULT_PROFILE_AVATAR;}
     const staffUser = ["@snickersj1", "@vitsii10", "@phantilios"].includes(TELEGRAM_USERNAME.toLowerCase());
-    document.getElementById("p-ava-img").style.border = staffUser && st.adminFrame ? "3px solid #f5c451" : "";
-    document.getElementById("p-ava-img").style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";
+    if(profileAvatar){profileAvatar.style.border = staffUser && st.adminFrame ? "3px solid #f5c451" : "";profileAvatar.style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";}
     document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit;
     document.getElementById("p-fgt").innerText = "️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
     applyProfileCosmetics();
@@ -4465,7 +4482,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const frameWrap=document.getElementById("customize-preview-frame");
     const frame=PROFILE_FRAMES.find(x=>x.id===st.selectedFrame)||PROFILE_FRAMES[0];
     const bg=PROFILE_BACKGROUNDS.find(x=>x.id===st.selectedProfileBg)||PROFILE_BACKGROUNDS[0];
-    if(avatar&&source)avatar.src=source.src;
+    if(avatar)avatar.src=TELEGRAM_AVATAR || DEFAULT_PROFILE_AVATAR;
     if(name)name.textContent=profileName?profileName.textContent:TELEGRAM_NAME;
     if(username)username.textContent=profileUsername?profileUsername.textContent:TELEGRAM_USERNAME;
     if(frameWrap)frameWrap.style.border=frame.css;
@@ -4768,6 +4785,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const asset=pet.id==="ast"?astraPoses[poseKey]:pet.img;
     const nextSrc="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(asset);
     const fallback="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(pet.img||"Астра.jpg");
+    image.style.display="block";image.style.visibility="visible";image.style.background="transparent";image.style.objectFit="contain";
 
     image.onerror=function(){
       if(this.dataset.fallbackTried!=="1" && this.src!==fallback){
@@ -4794,6 +4812,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const box=document.getElementById("pet-switcher");
     if(!box)return;
     const available=HEROES.slice();
+    box.style.display="flex";box.style.visibility="visible";box.setAttribute("aria-label","Выбор питомца");
     if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
 
     box.innerHTML=available.map(h=>{
