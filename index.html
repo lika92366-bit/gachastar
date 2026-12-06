@@ -846,11 +846,49 @@
   #t-more .more-icon-large { width:43px !important;height:43px !important;min-width:43px !important;flex-basis:43px !important; }
   #t-more .more-main-grid .more-tile { height:108px !important;min-height:108px !important;padding:9px !important; }
 }
+
+/* iOS-style profile refresh */
+.music-float{left:12px!important;right:auto!important;top:10px!important;width:38px!important;height:38px!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.13)!important;background:rgba(20,17,24,.82)!important;box-shadow:0 6px 20px rgba(0,0,0,.28)!important;font-size:17px!important;backdrop-filter:blur(16px)!important}
+.profile-star-badge{position:fixed;top:10px;right:12px;z-index:99998;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:14px;color:#ffe6a3;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;background:rgba(35,27,30,.82);border:1px solid rgba(255,220,170,.2);box-shadow:0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+#t-prof .card{background:rgba(20,17,23,.82)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:24px!important;box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035)!important;padding:16px!important}
+#t-prof .title{color:#f4dce6!important;letter-spacing:.35px}
+#t-prof .prof{gap:13px;min-width:0}
+#t-prof .prof>div:last-child{flex:1 1 0;min-width:0!important;overflow:hidden}
+#t-prof #p-name{display:block;min-width:0;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-prof #p-username{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-prof .ava-wrap img{border-color:rgba(255,105,155,.78)!important;box-shadow:0 0 18px rgba(235,50,115,.16)}
+#t-prof .hunger-box,#t-prof .pet-hunger,#t-prof .astra-chat,#t-prof .astra-chat-log{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:17px!important}
+#t-prof .row{border-bottom-color:rgba(255,255,255,.075)!important}
+#t-prof .profile-fighter-badge{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin-top:5px;padding:6px 10px;border-radius:999px;color:#ffe4f0!important;font-size:11px!important;font-weight:800;background:linear-gradient(110deg,rgba(230,52,119,.25),rgba(139,76,185,.2));border:1px solid rgba(255,111,170,.34);box-shadow:0 0 16px rgba(224,45,119,.12);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#t-prof .profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;align-items:stretch}
+#t-prof .profile-bonus-wrap{position:relative;padding-top:9px;min-width:0}
+#t-prof .profile-streak{position:absolute;z-index:1;top:0;left:11px;padding:3px 8px;border-radius:999px;color:#fff1d7;font-size:9px;line-height:1.2;font-weight:800;background:rgba(48,26,34,.96);border:1px solid rgba(255,177,116,.26);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#t-prof .profile-bonus-btn,#t-prof .profile-invite-btn{width:100%;min-height:48px;border-radius:16px;padding:12px 9px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:800;color:#fff;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+#t-prof .profile-bonus-btn{background:linear-gradient(115deg,#ff3c78 0%,#d51c68 52%,#922b88 100%);border-color:rgba(255,159,195,.34);box-shadow:0 8px 20px rgba(220,28,102,.25),inset 0 1px 0 rgba(255,255,255,.22);text-shadow:0 1px 2px rgba(70,0,30,.25)}
+#t-prof .profile-invite-btn{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.13);color:#f6eaf0;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+#t-prof .profile-invite-btn span{font-size:18px;color:#ff9ac1;line-height:1}
+#t-prof .profile-bonus-btn:active,#t-prof .profile-invite-btn:active{transform:scale(.97)}
+#t-prof .grid{gap:9px;margin-top:10px}
+#t-prof .hero{position:relative;min-width:0;padding:8px 5px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:17px!important;overflow:hidden}
+#t-prof .hero.is-fight{border:1px solid rgba(255,105,164,.8)!important;background:linear-gradient(155deg,rgba(226,43,117,.2),rgba(255,255,255,.055))!important;box-shadow:0 0 18px rgba(235,42,122,.22),inset 0 0 0 1px rgba(255,135,180,.12)!important}
+#t-prof .hero.is-fight:after{content:"✦";position:absolute;top:5px;right:6px;color:#ffd2e4;font-size:12px;text-shadow:0 0 9px #ff5b9c}
+#t-prof .h-ico{border-radius:13px}
+#t-prof .pet-switcher{gap:9px;padding:4px 2px 9px}
+#t-prof .pet-switch-btn{position:relative;flex:0 0 82px;min-height:100px;gap:5px;padding:8px 5px 7px;border-radius:18px;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09)!important;color:#f5edf2!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#t-prof .pet-switch-btn img{width:48px;height:53px;object-fit:contain}
+#t-prof .pet-switch-btn.active{border:1px solid rgba(255,91,157,.9)!important;background:linear-gradient(155deg,rgba(211,34,105,.24),rgba(255,255,255,.055))!important;box-shadow:0 0 20px rgba(232,37,119,.28),inset 0 0 0 1px rgba(255,145,190,.13)!important;transform:translateY(-2px)}
+#t-prof .pet-switch-btn.active:after{content:"✓ Выбран";display:block;padding:3px 7px;border-radius:999px;color:#ffe2ef;font-size:9px;font-weight:800;white-space:nowrap;background:rgba(224,43,119,.3);border:1px solid rgba(255,132,180,.28)}
+#t-prof .pet-scene{border-radius:20px;border:1px solid rgba(255,255,255,.12)}
+#t-prof .pet-photo-card{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important}
+#t-prof .pet-actions .btn{border-radius:14px;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+@media(max-width:360px){#t-prof .profile-actions{gap:7px}#t-prof .profile-bonus-btn,#t-prof .profile-invite-btn{font-size:11px;padding-left:5px;padding-right:5px}#t-prof .pet-switch-btn{flex-basis:76px}}
+
 </style>
 </head>
 <body>
   <div class="entry-sparkles" id="entry-sparkles" aria-hidden="true"></div>
-  <button id="music-toggle" class="music-float" onclick="toggleMusic()" aria-label="Включить или выключить музыку" title="Музыка"></button>
+  <button id="music-toggle" class="music-float" onclick="toggleMusic()" aria-label="Включить или выключить музыку" title="Музыка">🎵</button>
+  <div id="profile-star-badge" class="profile-star-badge" aria-label="Баланс звёзд">⭐ <span id="profile-star-count">410</span></div>
   <div class="header"><h1> GachaStar </h1><p id="hi">Привет!</p></div>
   <div id="t-prof" class="tab active">
     <div class="card" id="profile-main-card">
@@ -865,7 +903,7 @@
           </div>
           <div id="p-username" style="color:var(--muted);font-size:12px;margin:2px 0;">ник не указан</div>
           <div style="color:var(--gold);font-size:12px;margin:2px 0;" id="p-tit">Повелитель Гачи </div>
-          <div style="color:var(--pink);font-size:12px;" id="p-fgt">️ Боец: Луни (260)</div>
+          <div id="p-fgt" class="profile-fighter-badge">⚔️ Боец: Луни (260)</div>
         </div>
       </div>
 
@@ -881,9 +919,9 @@
       <div class="row"><span>Побед / Поражений:</span><b id="p-wl" style="color:#38bdf8">0 / 0</b></div>
       <div class="row"><span>Щит PvP (защита ставки):</span><b id="p-shield" style="color:var(--muted)">Нет</b></div>
 
-      <div style="display:flex;gap:8px;margin-top:10px;">
-        <button class="btn btn-s" style="flex:1;background:linear-gradient(90deg,#f59e0b,#d97706);" onclick="claimDaily()"> Бонус +40 ⭐</button>
-        <button class="btn btn-s" style="flex:1;background:var(--card2);" onclick="copyRef()"> Пригласить друга</button>
+      <div class="profile-actions">
+        <div class="profile-bonus-wrap"><span class="profile-streak">🔥 Серия дней</span><button class="profile-bonus-btn" onclick="claimDaily()">Бонус +40 ⭐</button></div>
+        <button class="profile-invite-btn" onclick="copyRef()"><span aria-hidden="true">♧</span> Пригласить друга</button>
       </div>
 
       <div style="margin-top:12px;font-size:12px;color:var(--gold)"> Коллекция (<span id="col-cnt">4</span>/10) — выбери бойца:</div>
@@ -1777,7 +1815,7 @@
   function updateMusicButton() {
     const btn = document.getElementById("music-toggle");
     if (btn) {
-      btn.innerText = musicOn ? "" : "";
+      btn.innerText = "🎵";
       btn.title = musicOn ? "Выключить мелодию" : "Включить мелодию";
       btn.setAttribute("aria-label", btn.title);
     }
@@ -1840,7 +1878,10 @@
       if (frameBtn) frameBtn.innerText = st.adminFrame ? " Выключить особый титул и рамку" : " Включить особый титул и рамку";
     }
     document.getElementById("p-tit").innerText = st.tit;
-    document.getElementById("stars").innerText = st.stars;
+    const formattedStars = new Intl.NumberFormat("ru-RU").format(Number(st.stars) || 0);
+    document.getElementById("stars").innerText = formattedStars;
+    const starBadge = document.getElementById("profile-star-count");
+    if (starBadge) starBadge.innerText = formattedStars;
     document.getElementById("p-wl").innerText = `${st.wins} / ${st.losses}`;
     document.getElementById("p-shield").innerText = st.shield ? "Активен ️" : "Нет";
     document.getElementById("p-shield").style.color = st.shield ? "#10b981" : "var(--muted)";
