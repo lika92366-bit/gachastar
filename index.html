@@ -121,7 +121,7 @@
     .pet-speech:empty { display:none; }
     .pet-speech.angry { color:#a11b3e; background:#fff0f3; }
     .pet-food { position:absolute; z-index:5; left:50%; top:2px; font-size:23px; opacity:0; transform:translate(-50%,0); pointer-events:none; }
-    .pet-scene.feeding .pet-food { animation:astraCatch .85s ease-in forwards; }
+    .pet-scene.feeding .pet-food { animation:astraCatch 1.2s ease-in forwards; }
     @keyframes astraCatch { 0% { opacity:1; top:0; } 75% { opacity:1; top:48px; } 100% { opacity:0; top:58px; } }
     .pet-walker.paused { animation-play-state:paused; }
     .pet-walker.eating, .pet-walker.happy { left:calc(50% - 70px); animation:none; }
@@ -1500,10 +1500,10 @@
       scene.classList.remove("feeding");
       walker.classList.remove("eating");
       walker.classList.add("happy");
-      showPetMessage("Ням! Спасибо за вкусняшку! ");
+      showPetMessage("Ням! Спасибо за вкусняшку! :3");
       updatePetHungerUI(); updatePetFatigueUI();
       petMotionTimer = setTimeout(resetAstraWalk, 1500);
-    }, 850);
+    }, 1200);
   }
   setInterval(updatePetHunger, 30000);
   let ASTRA_CHAT_KEY = "gachastar_pet_chat_" + UID + "_" + (st.companionId||"ast");
