@@ -1814,6 +1814,18 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
 #t-prof .pet-hunger-head b{color:#ffe7f0!important}
 #t-prof #astra-trust-status{color:#d9c5d0!important}
 
+
+/* Restore the complete pet selector, sprite and action row without replacing profile content */
+#t-prof .pet-switch-wrap{display:flex!important;visibility:visible!important;opacity:1!important}
+#t-prof #pet-switcher{display:flex!important;visibility:visible!important;opacity:1!important;min-height:88px!important;align-items:stretch!important}
+#t-prof #pet-switcher .pet-switch-btn{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#t-prof #pet-scene{display:block!important;visibility:visible!important}
+#t-prof #pet-walker{display:block!important;visibility:visible!important;opacity:1!important}
+#t-prof #pet-sprite{position:relative!important;background:none!important;background-image:none!important;overflow:visible!important}
+#t-prof #pet-sprite-image{display:block!important;visibility:visible!important;opacity:1!important;max-width:none;object-fit:contain!important;object-position:center bottom!important}
+#t-prof .pet-actions{display:flex!important;visibility:visible!important;opacity:1!important;min-height:42px!important;flex-wrap:wrap!important;gap:8px!important;margin-top:8px!important}
+#t-prof .pet-actions button{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;flex:1 1 30%!important;min-height:40px!important}
+
 </style>
 </head>
 <body>
@@ -4725,36 +4737,53 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     return st.petPersonalStates[id];
   }
   function updateCompanionSpriteVisual(){
-    const pet=getCurrentPet(),walker=document.getElementById("pet-walker"),image=document.getElementById("pet-sprite-image"),mark=document.getElementById("pet-pose-mark"),label=document.getElementById("pet-evolution-label");
+    const pet=getCurrentPet();
+    const walker=document.getElementById("pet-walker");
+    const image=document.getElementById("pet-sprite-image");
+    const mark=document.getElementById("pet-pose-mark");
+    const label=document.getElementById("pet-evolution-label");
     if(!walker||!image)return;
+
     walker.dataset.petId=pet.id;
     const has=c=>walker.classList.contains(c);
-    let pose="Обычная форма",markText="",imagePath=pet.img;
+    let pose="Обычная форма",markText="";
     if(has("sleeping")){pose="Спит";markText="💤";}
     else if(has("eating")){pose="Ест";markText="🍰";}
     else if(has("angry")||has("overfed")){pose="Злится";markText="💢";}
     else if(has("tired")){pose="Устала";markText="💤";}
-    else if(has("hugging")){pose="Радуется";markText="💗";}
-    else if(has("happy")){pose="Радуется";markText="♡";}
+    else if(has("hugging")||has("happy")){pose="Радуется";markText="💗";}
     else if(has("playing")){pose="Играет";markText="✨";}
-    if(pet.id==="ast"){
-      const astraPoses={
-        normal:"ChibiChu_Studio_transparent_20261205_080000217_1.png",
-        paused:"ChibiChu_Studio_transparent_20261205_080102558_2.png",
-        tired:"ChibiChu_Studio_transparent_20261205_102557164_1.png",
-        sleeping:"ChibiChu_Studio_transparent_20261205_102641782_3.png",
-        angry:"ChibiChu_Studio_transparent_20261205_102855994_4.png",
-        eating:"ChibiChu_Studio_transparent_20261205_175120786_4.png",
-        happy:"ChibiChu_Studio_transparent_20261205_081249974_4.png",
-        playing:"ChibiChu_Studio_transparent_20261205_081232523_3.png"
-      };
-      const key=has("sleeping")?"sleeping":has("eating")?"eating":has("angry")||has("overfed")?"angry":has("tired")?"tired":has("happy")||has("hugging")?"happy":has("playing")?"playing":has("paused")?"paused":"normal";
-      imagePath="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+astraPoses[key];
-    }else{
-      imagePath="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(pet.img);
+
+    const astraPoses={
+      normal:"ChibiChu_Studio_transparent_20261205_080000217_1.png",
+      paused:"ChibiChu_Studio_transparent_20261205_080102558_2.png",
+      tired:"ChibiChu_Studio_transparent_20261205_102557164_1.png",
+      sleeping:"ChibiChu_Studio_transparent_20261205_102641782_3.png",
+      angry:"ChibiChu_Studio_transparent_20261205_102855994_4.png",
+      eating:"ChibiChu_Studio_transparent_20261205_175120786_4.png",
+      happy:"ChibiChu_Studio_transparent_20261205_081249974_4.png",
+      playing:"ChibiChu_Studio_transparent_20261205_081232523_3.png"
+    };
+    const poseKey=has("sleeping")?"sleeping":has("eating")?"eating":has("angry")||has("overfed")?"angry":has("tired")?"tired":has("happy")||has("hugging")?"happy":has("playing")?"playing":has("paused")?"paused":"normal";
+    const asset=pet.id==="ast"?astraPoses[poseKey]:pet.img;
+    const nextSrc="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(asset);
+    const fallback="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(pet.img||"Астра.jpg");
+
+    image.onerror=function(){
+      if(this.dataset.fallbackTried!=="1" && this.src!==fallback){
+        this.dataset.fallbackTried="1";
+        this.src=fallback;
+      }else{
+        this.onerror=null;
+        this.style.display="none";
+        console.error("[GachaStar] Не удалось загрузить спрайт питомца:",pet.id,asset);
+      }
+    };
+    if(image.getAttribute("src")!==nextSrc){
+      image.dataset.fallbackTried="";
+      image.style.display="";
+      image.src=nextSrc;
     }
-    const nextSrc=pet.id==="ast"?imagePath:imagePath;
-    if(image.getAttribute("src")!==nextSrc)image.src=nextSrc;
     image.alt=pet.n+" — "+pose.toLowerCase();
     if(mark)mark.textContent=pet.id==="ast"?"":markText;
     if(label)label.textContent=pet.n+" • "+pose;
@@ -4762,23 +4791,32 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     if(scene)scene.classList.toggle("bedtime",has("sleeping"));
   }
   function renderPetSwitcher(){
-    const box=document.getElementById("pet-switcher");if(!box)return;
-    const petIds=["ast","niks","luni","kiki","mik","noa","kail","tian","endry","yui"];
-    const available=petIds.map(id=>HEROES.find(h=>h.id===id)).filter(Boolean);
+    const box=document.getElementById("pet-switcher");
+    if(!box)return;
+    const available=HEROES.slice();
     if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
-    box.innerHTML=available.map(h=>'<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+(h.id==="ast"?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png":h.img)+'" alt="'+h.n+'"><span>'+h.n+'</span></button>').join("");
-    const pet=getCurrentPet(),title=document.getElementById("pet-card-title");
+
+    box.innerHTML=available.map(h=>{
+      const primary=h.id==="ast"
+        ?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"
+        :"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(h.img);
+      const fallback="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(h.img||"Астра.jpg");
+      return '<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" aria-pressed="'+(st.companionId===h.id)+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+primary+'" data-fallback="'+fallback+'" alt="'+h.n+'" onerror="if(this.dataset.fallbackTried!==\'1\'){this.dataset.fallbackTried=\'1\';this.src=this.dataset.fallback}else{this.style.visibility=\'hidden\'}"><span>'+h.n+'</span></button>';
+    }).join("");
+
+    const pet=getCurrentPet();
+    const title=document.getElementById("pet-card-title");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
-    const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
+    const hungerTitle=document.getElementById("pet-hunger-title");
+    const fatigueTitle=document.getElementById("pet-fatigue-title");
+    const fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
     if(hungerTitle)hungerTitle.innerText="️ Голод "+pet.n;
     if(fatigueTitle)fatigueTitle.innerText=" Усталость "+pet.n;
     if(fatiguePanelTitle)fatiguePanelTitle.innerText="Насколько "+pet.n+" устал(а)";
-    updateCompanionSpriteVisual();updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();
-  }
-  const petWalkerForVisual=document.getElementById("pet-walker");
-  if(petWalkerForVisual&&typeof MutationObserver!=="undefined"){
-    const petVisualObserver=new MutationObserver(()=>updateCompanionSpriteVisual());
-    petVisualObserver.observe(petWalkerForVisual,{attributes:true,attributeFilter:["class"]});
+    updateCompanionSpriteVisual();
+    updateAstraTrustUI();
+    updatePetHungerUI();
+    updatePetFatigueUI();
   }
   function unlockCompanion(id){const h=HEROES.find(x=>x.id===id);if(!h||st.companionOwned.includes(id))return;const cost=Math.max(40,Math.floor(h.p*.35));if(st.stars<cost)return alert("Не хватает звёзд!");st.stars-=cost;st.companionOwned.push(id);st.companionId=id;save();addAstraDiary(h.n+" присоединился к твоим спутникам.");}
   function selectCompanion(id){
@@ -5241,6 +5279,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const parentTab = ({pvp:"activity",ship:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",staff:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
+    if (id === "prof") { renderPetSwitcher(); updateCompanionSpriteVisual(); updatePetHunger(); }
     if (id === "pvp") { switchPvpMode("chests"); loadPvp(); loadChat(); }
     if (id === "ship") { activeShipRoomId=""; loadShipRooms(); }
     if (id === "top") loadTop();
