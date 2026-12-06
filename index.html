@@ -1200,6 +1200,52 @@ body{padding:64px 12px 82px!important}
 @media(max-height:760px){#t-fish .aqua{height:258px}#t-fish .aqua-main-card,#t-fish .aqua-decor-card{padding:11px!important}#t-fish .aqua-decor-item{padding:7px!important}#t-fish .aqua-feed-btn{min-height:41px}}
 @media(max-width:360px){#t-fish .aqua{height:245px}#t-fish .aqua-decor-grid{gap:6px}#t-fish .aqua-decor-item{padding:7px!important}}
 
+
+/* DAILY QUESTS — soft burgundy iOS cards */
+#t-quest.quest-screen{padding-bottom:18px}
+#t-quest .quest-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 1px 5px}
+#t-quest .quest-eyebrow{font-size:9px;font-weight:900;letter-spacing:1.6px;color:#d98da8;margin-bottom:3px}
+#t-quest .quest-heading{font-size:21px;line-height:1.12;font-weight:950;letter-spacing:-.55px;color:#fff0f5}
+#t-quest .quest-reset-badge{flex-shrink:0;padding:8px 10px;border-radius:13px;background:rgba(107,43,67,.25);border:1px solid rgba(255,176,202,.13);color:#f3c3d3;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px rgba(255,255,255,.04)}
+#t-quest .quest-intro{margin:8px 2px 13px;color:#a9949e;font-size:11px}
+#t-quest .quest-day-card,#t-quest .quest-item{background:linear-gradient(145deg,rgba(65,29,45,.76),rgba(28,19,27,.88));border:1px solid rgba(255,190,210,.12);border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.045)}
+#t-quest .quest-day-card{padding:15px;margin-bottom:12px}
+#t-quest .quest-day-top{display:flex;align-items:center;justify-content:space-between}
+#t-quest .quest-day-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#e3a1b8}
+#t-quest .quest-day-title{font-size:17px;font-weight:900;color:#fff0f5;margin-top:3px}
+#t-quest .quest-day-medal{width:39px;height:39px;display:grid;place-items:center;border-radius:14px;font-size:21px;background:linear-gradient(145deg,#704653,#392532);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 13px #130b11}
+#t-quest .quest-day-track,#t-quest .quest-progress-track{overflow:hidden;background:rgba(9,7,12,.65);border:1px solid rgba(255,255,255,.055);border-radius:99px}
+#t-quest .quest-day-track{height:9px;margin:14px 0 12px}
+#t-quest .quest-day-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#d94b79,#ffb75d);box-shadow:0 0 12px rgba(255,130,161,.48);transition:width .3s ease}
+#t-quest .quest-day-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e9d8df;font-size:11px}
+#t-quest .quest-day-bottom b{color:#ffd27b}
+#t-quest .quest-bonus-btn{border:1px solid rgba(255,218,139,.2);border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.055);color:#857984;font-size:10px;font-weight:900;white-space:nowrap}
+#t-quest .quest-bonus-btn:disabled{opacity:.58}
+#t-quest .quest-bonus-btn.ready{color:#39200b;background:linear-gradient(135deg,#fff0a8,#ffbd55 55%,#f18a35);border-color:#ffe4a0;box-shadow:0 0 17px rgba(255,185,76,.38),inset 0 1px rgba(255,255,255,.7)}
+#t-quest .quest-bonus-note{font-size:10px;color:#bba5ae;margin-top:9px}
+#t-quest .quest-list{display:grid;gap:9px}
+#t-quest .quest-item{display:flex;align-items:center;gap:11px;padding:12px;min-width:0}
+#t-quest .quest-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 13px rgba(0,0,0,.24)}
+#t-quest .quest-icon:after{content:"";position:absolute;top:-18px;left:-9px;width:65px;height:30px;transform:rotate(-25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
+#t-quest .quest-icon span{font-size:23px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#t-quest .quest-icon.fish{background:linear-gradient(145deg,#4b91a1,#234c62)}
+#t-quest .quest-icon.gacha{background:linear-gradient(145deg,#9865b9,#4a326d)}
+#t-quest .quest-icon.pvp{background:linear-gradient(145deg,#bd637b,#642d49)}
+#t-quest .quest-info{flex:1;min-width:0}
+#t-quest .quest-info>b{display:block;color:#fff0f5;font-size:12px;line-height:1.25}
+#t-quest .quest-progress-caption{font-size:9px;color:#c5aeb8;margin:5px 0 5px}
+#t-quest .quest-progress-track{height:5px}
+#t-quest .quest-progress-track i{display:block;height:100%;border-radius:99px;transition:width .25s ease}
+#t-quest .quest-progress-track i.fish{background:linear-gradient(90deg,#55c9d4,#8be5df)}
+#t-quest .quest-progress-track i.gacha{background:linear-gradient(90deg,#9d72ed,#d7a2ff)}
+#t-quest .quest-progress-track i.pvp{background:linear-gradient(90deg,#d94e7c,#ff9cb5)}
+#t-quest .quest-hint{font-size:9px;color:#8f7e87;margin-top:5px;white-space:normal}
+#t-quest .quest-action{flex:0 0 auto;display:flex;justify-content:flex-end;max-width:90px}
+#t-quest .quest-claim-btn{padding:9px 12px;border:0;border-radius:12px;color:#fff;background:linear-gradient(145deg,#ff7aa1,#d62d67);font-size:10px;font-weight:900;box-shadow:0 5px 13px rgba(211,45,103,.28),inset 0 1px rgba(255,255,255,.35)}
+#t-quest .quest-status{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 9px;border-radius:11px;font-size:9px;font-weight:900;white-space:nowrap}
+#t-quest .quest-status.claimed{color:#b9e8d1;background:rgba(65,145,111,.13);border:1px solid rgba(119,208,166,.14)}
+#t-quest .quest-status.pending{color:#d8b8c5;background:rgba(255,255,255,.055);border:1px solid rgba(255,190,210,.09)}
+@media(max-width:390px){#t-quest .quest-heading{font-size:18px}#t-quest .quest-reset-badge{font-size:9px;padding:7px 8px}#t-quest .quest-item{gap:8px;padding:10px}#t-quest .quest-icon{width:42px;height:42px;flex-basis:42px}#t-quest .quest-action{max-width:82px}}
 </style>
 </head>
 <body>
@@ -1551,13 +1597,20 @@ body{padding:64px 12px 82px!important}
     </div>
   </div>
 
-  <div id="t-quest" class="tab">
+  <div id="t-quest" class="tab quest-screen">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
-    <div class="card">
-      <div class="title"> ЕЖЕДНЕВНЫЕ КВЕСТЫ</div>
-      <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Выполняй задания и забирай бонусные звёзды!</p>
-      <div id="quest-list"></div>
+    <div class="quest-heading-row">
+      <div><div class="quest-eyebrow">ТВОИ НАГРАДЫ</div><div class="quest-heading">Ежедневные квесты</div></div>
+      <div class="quest-reset-badge" id="quest-reset-timer">⏳ До обновления: --:--:--</div>
     </div>
+    <p class="quest-intro">Выполняй задания каждый день и собирай звёзды!</p>
+    <section class="quest-day-card">
+      <div class="quest-day-top"><div><div class="quest-day-label">БОНУС ДНЯ</div><div class="quest-day-title" id="quest-day-progress">Прогресс дня (0 / 3)</div></div><div class="quest-day-medal">🏆</div></div>
+      <div class="quest-day-track"><i id="quest-day-fill"></i></div>
+      <div class="quest-day-bottom"><span>🎁 Бонус за все квесты: <b>+50 ⭐</b></span><button id="quest-bonus-btn" class="quest-bonus-btn" type="button" onclick="claimDailyQuestBonus()" disabled>Забрать бонус</button></div>
+      <div class="quest-bonus-note" id="quest-bonus-note">Выполни все 3 задания, чтобы открыть бонус</div>
+    </section>
+    <div id="quest-list" class="quest-list"></div>
   </div>
 
 
@@ -2791,6 +2844,8 @@ body{padding:64px 12px 82px!important}
     }
   }
   setInterval(updateSpinUI, 1000);
+  updateQuestResetTimer();
+  setInterval(updateQuestResetTimer, 1000);
 
   function spin() {
     updateSpinUI(); if (st.spinsLeft <= 0) return;
@@ -3179,21 +3234,62 @@ body{padding:64px 12px 82px!important}
 
   function drawQuests() {
     const qs = [
-      { id: "q1", t: " Покорми рыбок 3 раза", cur: st.qFeed, max: 3, rew: 10 },
-      { id: "q2", t: " Сделай 3 крутки карточек", cur: st.qSpin, max: 3, rew: 15 },
-      { id: "q3", t: " Сыграй 1 PvP-битву", cur: st.qPvp, max: 1, rew: 20 }
+      { id:"q1", t:"Покорми рыбок 3 раза", cur:st.qFeed, max:3, rew:10, ico:"🐠", color:"fish", target:"fish", hint:"Зайди в аквариум и покорми рыбок" },
+      { id:"q2", t:"Сделай 3 крутки карточек", cur:st.qSpin, max:3, rew:15, ico:"💎", color:"gacha", target:"gacha", hint:"Открой Гачу и сделай крутки" },
+      { id:"q3", t:"Сыграй 1 PvP-битву", cur:st.qPvp, max:1, rew:20, ico:"⚔️", color:"pvp", target:"pvp", hint:"Перейди на арену PvP" }
     ];
+    const completed = qs.filter(q => q.cur >= q.max).length;
+    const bonusClaimed = Boolean(st.qDone.qBonus);
+    const progressTitle = document.getElementById("quest-day-progress");
+    const progressFill = document.getElementById("quest-day-fill");
+    const bonusBtn = document.getElementById("quest-bonus-btn");
+    const bonusNote = document.getElementById("quest-bonus-note");
+    if (progressTitle) progressTitle.textContent = `Прогресс дня (${completed} / 3)`;
+    if (progressFill) progressFill.style.width = (completed / 3 * 100) + "%";
+    if (bonusBtn) {
+      bonusBtn.disabled = completed < 3 || bonusClaimed;
+      bonusBtn.classList.toggle("ready", completed === 3 && !bonusClaimed);
+      bonusBtn.textContent = bonusClaimed ? "✓ Бонус получен" : "Забрать бонус";
+    }
+    if (bonusNote) bonusNote.textContent = bonusClaimed ? "Дневной бонус уже забран — возвращайся завтра!" : completed === 3 ? "Все задания выполнены! Забери свою супер-награду ✨" : `Осталось выполнить: ${3-completed} ${3-completed===1?"квест":"квеста"}`;
     document.getElementById("quest-list").innerHTML = qs.map(q => {
-      const done = st.qDone[q.id], ok = q.cur >= q.max;
-      return `<div class="item">
-        <div><b>${q.t}</b><br><span style="font-size:11px;color:var(--gold)">Прогресс: ${Math.min(q.cur,q.max)}/${q.max} • Награда: +${q.rew} ⭐</span></div>
-        ${done ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Получено </span>` :
-          `<button class="btn btn-s" ${ok?'':'disabled'} onclick="claimQ('${q.id}',${q.rew})">${ok?'Забрать':'В процессе'}</button>`}
-      </div>`;
+      const done = Boolean(st.qDone[q.id]), ok = q.cur >= q.max, progress = Math.min(q.cur,q.max);
+      const status = done ? '<span class="quest-status claimed">✓ Получено</span>' :
+        ok ? `<button class="quest-claim-btn" type="button" onclick="claimQ('${q.id}',${q.rew})">Забрать</button>` :
+        `<button class="quest-status pending" type="button" onclick="go('${q.target}')">В процессе <span>›</span></button>`;
+      return `<article class="quest-item">
+        <div class="quest-icon ${q.color}"><span>${q.ico}</span></div>
+        <div class="quest-info"><b>${q.t}</b><div class="quest-progress-caption">${progress}/${q.max} · Награда +${q.rew} ⭐</div><div class="quest-progress-track"><i class="${q.color}" style="width:${progress/q.max*100}%"></i></div><div class="quest-hint">${q.hint}</div></div>
+        <div class="quest-action">${status}</div>
+      </article>`;
     }).join("");
   }
 
-  function claimQ(id, rew) { st.qDone[id] = true; st.stars += rew; addXP(20); save(); drawQuests(); alert(` Квест выполнен! Получено +${rew} ⭐`); }
+  function claimQ(id, rew) {
+    if (st.qDone[id]) return;
+    const progress = {q1:st.qFeed,q2:st.qSpin,q3:st.qPvp};
+    const limits = {q1:3,q2:3,q3:1};
+    if (!(id in progress) || progress[id] < limits[id]) return;
+    st.qDone[id] = true; st.stars += rew; addXP(20); save(); drawQuests(); alert(`Квест выполнен! Получено +${rew} ⭐`);
+  }
+
+  function claimDailyQuestBonus() {
+    if (st.qDone.qBonus || [st.qFeed>=3,st.qSpin>=3,st.qPvp>=1].some(v=>!v)) return;
+    st.qDone.qBonus = true; st.stars += 50; addXP(30); save(); drawQuests();
+    alert("🎁 Все ежедневные квесты выполнены! Получено +50 ⭐");
+  }
+
+  function updateQuestResetTimer() {
+    const el = document.getElementById("quest-reset-timer");
+    if (!el) return;
+    const now = new Date(), next = new Date(now);
+    next.setHours(24,0,0,0);
+    const seconds = Math.max(0,Math.floor((next-now)/1000));
+    const hh = String(Math.floor(seconds/3600)).padStart(2,"0");
+    const mm = String(Math.floor(seconds%3600/60)).padStart(2,"0");
+    const ss = String(seconds%60).padStart(2,"0");
+    el.textContent = `⏳ До обновления: ${hh}:${mm}:${ss}`;
+  }
 
   function buy(t, pr) {
     if (t === "food") pr = foodCost();
