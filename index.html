@@ -1289,6 +1289,43 @@ body{padding:64px 12px 82px!important}
 #t-fish .fish b{font-size:9px!important;padding:1px 5px!important;margin-bottom:2px!important}
 #t-fish .fish-say{font-size:9px!important}
 
+
+/* Mini-games + player clubs: unified dark burgundy iOS cards */
+#t-minigames>.card,#t-clubs>.card{background:linear-gradient(145deg,rgba(43,22,32,.92),rgba(21,15,22,.96))!important;border:1px solid rgba(255,185,205,.105)!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.035)!important}
+#t-minigames>.card:first-of-type{padding:14px!important}
+#t-minigames>.card:first-of-type .title{margin-bottom:7px!important}
+#t-minigames>.card:first-of-type>p{margin:0 0 11px!important}
+#t-minigames .mini-play-card,#t-minigames .mini-results-card{border-color:rgba(255,185,205,.105)!important}
+#t-minigames .mini-game-tab{border-color:rgba(255,185,205,.11)!important}
+#t-minigames .mini-choice,#t-minigames .mini-quiz-choice{border-color:rgba(255,185,205,.10)!important}
+#t-clubs .club-my-card{padding:15px!important}
+#t-clubs .club-own-head{display:flex;align-items:center;gap:11px;margin:2px 0 13px}
+#t-clubs .club-shield{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#ffd58c,#b86a45 48%,#67233f);color:#fff3d4;font-size:25px;text-shadow:0 2px 4px #54243a;box-shadow:inset 0 2px 0 #ffffff66,0 6px 16px #9d3c5a44}
+#t-clubs .club-own-name{font-size:17px;font-weight:900;color:#fff0f5;overflow-wrap:anywhere}
+#t-clubs .club-code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border:1px solid rgba(255,190,210,.10);border-radius:15px;background:rgba(255,255,255,.045);color:#e9d8df;font-size:11px}
+#t-clubs .club-code-row b{color:#ffd2df;letter-spacing:1px}
+#t-clubs .club-copy-btn{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(255,190,210,.13);border-radius:11px;background:rgba(174,49,86,.2);color:#ffe8ef;font-size:10px;font-weight:800}
+#t-clubs .club-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#t-clubs .club-stat-pill{padding:11px 9px;border:1px solid rgba(255,190,210,.09);border-radius:14px;background:rgba(255,255,255,.045);color:#e9d8df;font-size:10px;text-align:center}
+#t-clubs .club-stat-pill b{display:block;color:#ffd2df;font-size:16px;margin-top:4px}
+#t-clubs .club-task-btn{width:100%;min-height:46px;border-radius:15px!important;background:linear-gradient(135deg,#ff568b,#c72b62 55%,#8c214b)!important;border:1px solid rgba(255,190,210,.24)!important;color:white!important;font-weight:900!important;box-shadow:0 7px 17px rgba(190,32,83,.25),inset 0 1px 0 #ffffff55!important}
+#t-clubs .club-entry-toggle{width:100%;margin:0 0 10px;padding:12px;border:1px solid rgba(255,185,205,.11);border-radius:15px;background:rgba(255,255,255,.045);color:#f3dce5;font-size:12px;font-weight:800}
+#t-clubs .club-entry-card{padding:14px!important}
+#t-clubs .club-entry-card[hidden],#t-clubs .club-entry-toggle[hidden]{display:none!important}
+#t-clubs .club-entry-intro{font-size:11px;color:#bba6af;margin:0 0 11px;text-align:left}
+#t-clubs .club-input{width:100%;min-width:0;height:43px;padding:0 12px!important;border-radius:13px!important;background:rgba(48,22,32,.86)!important;border:1px solid rgba(255,175,199,.12)!important;color:#fff!important}
+#t-clubs .club-create-btn{width:100%;margin-top:8px;min-height:42px;border-radius:13px!important;background:linear-gradient(135deg,#a93661,#68213f)!important}
+#t-clubs .club-join-row{display:flex;gap:8px;margin-top:9px}
+#t-clubs .club-join-row .btn{flex:0 0 auto;border-radius:13px!important}
+#t-clubs .club-status{font-size:10px;color:#cdb6c0;text-align:center;margin:8px 0 0}
+#t-clubs .club-list-card{padding:14px!important}
+#t-clubs .club-open-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 10px;margin:0 0 8px;border:1px solid rgba(255,185,205,.09);border-radius:16px;background:rgba(255,255,255,.04)}
+#t-clubs .club-open-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+#t-clubs .club-open-copy b{font-size:12px;color:#f8e9ee;overflow-wrap:anywhere}
+#t-clubs .club-open-copy small{font-size:9px;color:#b8a4ad}
+#t-clubs .club-own-badge{flex:0 0 auto;padding:7px 9px;border-radius:11px;background:rgba(83,177,143,.12);border:1px solid rgba(116,218,180,.15);color:#a7e4c9;font-size:10px;font-weight:850}
+#t-clubs .club-empty-state{padding:12px;border-radius:14px;background:rgba(255,255,255,.035);color:#bcaab2;font-size:11px;line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -1920,19 +1957,20 @@ body{padding:64px 12px 82px!important}
 
   <div id="t-clubs" class="tab">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
-    <div class="card">
+    <div class="card club-my-card" id="club-my-card"><div class="title">МОЙ КЛУБ</div><div id="my-club"></div></div>
+    <button class="club-entry-toggle" id="club-entry-toggle" type="button" onclick="toggleClubEntry()" hidden>＋ Создать или найти другой клуб</button>
+    <div class="card club-entry-card" id="club-entry-card">
       <div class="title">КЛУБЫ ИГРОКОВ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Объединяйся с другими игроками, выполняй задания и набирай очки клуба.</p>
-      <input id="club-name" class="bond-select" maxlength="24" placeholder="Название нового клуба" style="width:100%;margin-bottom:8px">
-      <button class="btn" style="width:100%" onclick="createPlayerClub()">Создать клуб</button>
-      <div style="display:flex;gap:7px;margin-top:12px">
-        <input id="club-code" class="bond-select" maxlength="8" placeholder="Код клуба" style="min-width:0;flex:1">
+      <p class="club-entry-intro">Объединяйся с другими игроками, выполняй задания и набирай очки клуба.</p>
+      <input id="club-name" class="bond-select club-input" maxlength="24" placeholder="Название нового клуба">
+      <button class="btn club-create-btn" onclick="createPlayerClub()">Создать клуб</button>
+      <div class="club-join-row">
+        <input id="club-code" class="bond-select club-input" maxlength="8" placeholder="Код клуба">
         <button class="btn btn-s" onclick="joinPlayerClub()">Вступить</button>
       </div>
-      <p id="club-status" style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px"></p>
+      <p id="club-status" class="club-status"></p>
     </div>
-    <div class="card"><div class="title">МОЙ КЛУБ</div><div id="my-club"></div></div>
-    <div class="card"><div class="title">ОТКРЫТЫЕ КЛУБЫ</div><div id="club-list"></div></div>
+    <div class="card club-list-card"><div class="title">ОТКРЫТЫЕ КЛУБЫ</div><div id="club-list"></div></div>
   </div>
 
   <div id="t-shop" class="tab">
@@ -4218,10 +4256,30 @@ body{padding:64px 12px 82px!important}
     try{
       const data=await(await fetch(DB+"/clubs.json")).json()||{};
       const clubs=Object.entries(data).map(([id,c])=>({id,...c}));
-      const own=clubs.find(c=>(c.members||{} )[UID]);
-      mine.innerHTML=own?("<b>"+escapeClubText(own.name)+"</b><p style='font-size:11px;color:var(--muted);margin:6px 0'>Код приглашения: <b>"+own.code+"</b> · Участников: "+Object.keys(own.members||{}).length+" · Очки: "+(own.points||0)+"</p><button class='btn btn-s' onclick='clubDailyTask("+JSON.stringify(own.id)+")'>Выполнить задание клуба</button>"):"<p style='color:var(--muted);font-size:12px'>Ты пока не состоишь в клубе.</p>";
-      list.innerHTML=clubs.length?clubs.slice(0,20).map(c=>"<div class='item'><div><b>"+escapeClubText(c.name)+"</b><br><small style='color:var(--muted)'>Участников: "+Object.keys(c.members||{}).length+" · Очки: "+(c.points||0)+"</small></div><button class='btn btn-s' onclick='joinPlayerClub("+JSON.stringify(c.code)+")'>Вступить</button></div>").join(""):"<p style='font-size:12px;color:var(--muted)'>Пока клубов нет. Создай первый!</p>";
+      const own=clubs.find(c=>(c.members||{})[UID]);
+      const entry=document.getElementById("club-entry-card"),toggle=document.getElementById("club-entry-toggle");
+      if(own){
+        if(entry)entry.hidden=true;
+        if(toggle)toggle.hidden=false;
+        mine.innerHTML="<div class='club-own-head'><div class='club-shield'>♛</div><div class='club-own-name'>"+escapeClubText(own.name)+"</div></div><div class='club-code-row'><span>📋 Код: <b>"+escapeClubText(own.code)+"</b></span><button type='button' class='club-copy-btn' onclick='copyClubCode("+JSON.stringify(String(own.code||""))+")' aria-label='Скопировать код'>Копировать</button></div><div class='club-stats'><div class='club-stat-pill'>👥 Участников: <b>"+Object.keys(own.members||{}).length+"</b></div><div class='club-stat-pill'>🏆 Очки: <b>"+(own.points||0)+"</b></div></div><button class='btn club-task-btn' onclick='clubDailyTask("+JSON.stringify(own.id)+")'>Выполнить задание клуба</button>";
+      }else{
+        if(entry)entry.hidden=false;
+        if(toggle)toggle.hidden=true;
+        mine.innerHTML="<div class='club-empty-state'>Ты пока не состоишь в клубе. Создай свой или вступи в существующий!</div>";
+      }
+      list.innerHTML=clubs.length?clubs.slice(0,20).map(c=>"<div class='club-open-item'><div class='club-open-copy'><b>"+escapeClubText(c.name)+"</b><small>👥 "+Object.keys(c.members||{}).length+" · 🏆 "+(c.points||0)+" очков</small></div>"+(own&&c.id===own.id?"<span class='club-own-badge'>✓ Ваш клуб</span>":"<button class='btn btn-s' onclick='joinPlayerClub("+JSON.stringify(c.code)+")'>Вступить</button>")+"</div>").join(""):"<p class='club-empty-state'>Пока клубов нет. Создай первый!</p>";
     }catch(e){list.textContent="Не удалось загрузить клубы. Попробуй позже.";}
+  }
+  function toggleClubEntry(){
+    const panel=document.getElementById("club-entry-card"),toggle=document.getElementById("club-entry-toggle");if(!panel)return;
+    panel.hidden=!panel.hidden;if(toggle)toggle.textContent=panel.hidden?"＋ Создать или найти другой клуб":"－ Свернуть создание клуба";
+  }
+  async function copyClubCode(code){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(code);
+      else{const temp=document.createElement("textarea");temp.value=code;document.body.appendChild(temp);temp.select();document.execCommand("copy");temp.remove();}
+      const status=document.getElementById("club-status");if(status)status.textContent="Код "+code+" скопирован!";
+    }catch(e){alert("Не удалось скопировать код: "+code);}
   }
   function escapeClubText(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   async function createPlayerClub(){
@@ -4326,7 +4384,7 @@ body{padding:64px 12px 82px!important}
     if (id === "fish") initAqua();
     if (id === "world") { renderWorld(); loadCommunityUpdates(); }
     if (id === "characters") renderCharacterHub();
-    if (id === "minigames") renderMiniStats();
+    if (id === "minigames") { renderMiniStats(); startMiniGame("hero"); }
     if (id === "clubs") loadPlayerClubs();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
