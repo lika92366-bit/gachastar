@@ -85,7 +85,11 @@
     .hub-btn span { font-size:25px; }
     .hub-btn b { font-size:13px; }
     .hub-btn small { font-size:10px; color:var(--muted); text-align:center; }
-    .tab { display: none; } .tab.active { display: block; }
+    /* Вкладки — независимые экраны: неактивное содержимое скрыто без исключений. */
+    .tab, .tab:not(.active) { display: none !important; }
+    .tab.active { display: block !important; }
+    .tab[hidden] { display: none !important; }
+
 
     .pet-scene { position:relative; height:390px; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.22); margin-bottom:9px;
       background:linear-gradient(180deg,#f4dfc9 0 69%,#b97852 69% 72%,#87533e 100%); }
@@ -3831,9 +3835,13 @@ body{padding:64px 12px 82px!important}
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
-    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(x => {
+      const isTarget = x === target;
+      x.classList.toggle("active", isTarget);
+      x.hidden = !isTarget;
+      x.setAttribute("aria-hidden", String(!isTarget));
+    });
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
-    target.classList.add("active");
     const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",staff:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
@@ -3849,6 +3857,13 @@ body{padding:64px 12px 82px!important}
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
   }
+
+  // При загрузке оставляем открытой только вкладку, отмеченную active в HTML.
+  document.querySelectorAll(".tab").forEach(x => {
+    const isActive = x.classList.contains("active");
+    x.hidden = !isActive;
+    x.setAttribute("aria-hidden", String(!isActive));
+  });
 
   loadCommunityUpdates();
   setInterval(loadCommunityUpdates, 60000);
