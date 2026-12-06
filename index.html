@@ -4814,15 +4814,24 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const box=document.getElementById("pet-switcher");
     if(!box)return;
     const available=HEROES.slice();
-    box.style.display="flex";box.style.visibility="visible";box.setAttribute("aria-label","Выбор питомца");
+    box.style.display="flex";box.style.visibility="visible";box.style.opacity="1";box.setAttribute("aria-label","Выбор питомца");
     if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
+    if(!box.dataset.petSelectorBound){
+      box.addEventListener("click",function(event){
+        const button=event.target.closest(".pet-switch-btn[data-pet-id]");
+        if(!button||!box.contains(button))return;
+        event.preventDefault();
+        selectCompanion(button.dataset.petId);
+      });
+      box.dataset.petSelectorBound="1";
+    }
 
     box.innerHTML=available.map(h=>{
       const primary=h.id==="ast"
         ?"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"
         :"https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(h.img);
       const fallback="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(h.img||"Астра.jpg");
-      return '<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" aria-pressed="'+(st.companionId===h.id)+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+primary+'" data-fallback="'+fallback+'" alt="'+h.n+'" onerror="if(this.dataset.fallbackTried!==\'1\'){this.dataset.fallbackTried=\'1\';this.src=this.dataset.fallback}else{this.style.visibility=\'hidden\'}"><span>'+h.n+'</span></button>';
+      return '<button type="button" class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" data-pet-id="'+h.id+'" aria-pressed="'+(st.companionId===h.id)+'"><img src="'+primary+'" data-fallback="'+fallback+'" alt="'+h.n+'" onerror="if(this.dataset.fallbackTried!==\'1\'){this.dataset.fallbackTried=\'1\';this.src=this.dataset.fallback}else{this.style.visibility=\'hidden\'}"><span>'+h.n+'</span></button>';
     }).join("");
 
     const pet=getCurrentPet();
