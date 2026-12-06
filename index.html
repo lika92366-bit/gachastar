@@ -1053,6 +1053,59 @@ body{padding:64px 12px 82px!important}
 #t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).playing .pet-sprite-image{transform:translateY(-7px) scale(1.07) rotate(-3deg)}
 #t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).angry .pet-sprite-image,#t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).overfed .pet-sprite-image{transform:rotate(-2deg) scale(1.025);filter:saturate(1.35) contrast(1.08) drop-shadow(0 0 8px #f0445580)}
 @media(max-width:360px){#t-prof .pet-switcher{gap:4px!important}#t-prof .pet-switch-btn{padding:6px 1px!important}#t-prof .pet-switch-btn img{width:33px!important;height:39px!important}#t-prof .pet-switch-btn span{font-size:8px!important}}
+
+/* WORLD TAB — modern dark burgundy iOS cards */
+#t-world.world-tab{padding-top:56px!important}
+#t-world .world-card{background:linear-gradient(145deg,rgba(42,13,25,.94),rgba(17,10,17,.96))!important;border:1px solid rgba(255,190,205,.13)!important;border-radius:24px!important;padding:16px!important;margin:0 0 13px!important;box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+#t-world .world-card-heading{display:flex;align-items:center;gap:11px;margin:0 0 12px}
+#t-world .world-heading-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,rgba(180,45,78,.32),rgba(72,20,39,.48));border:1px solid rgba(255,190,205,.16);font-size:21px;box-shadow:inset 0 1px 0 #ffffff18}
+#t-world .world-eyebrow{display:block;color:#e8a4b5;font-size:9px;font-weight:850;letter-spacing:1.35px;margin-bottom:3px}
+#t-world .world-heading-title{color:#fff1f4;font-size:17px;font-weight:850;letter-spacing:-.35px}
+#t-world .world-live-dot{width:7px;height:7px;border-radius:50%;background:#ff6686;box-shadow:0 0 12px #ff6686;margin-left:auto}
+#t-world .world-announcement{font-size:12px;line-height:1.5;color:#d7c4cb;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:12px}
+#t-world .world-secret-event{margin-top:10px;padding:12px;border:1px solid rgba(245,190,115,.2);border-radius:16px;background:linear-gradient(130deg,rgba(111,47,51,.24),rgba(255,255,255,.025))}
+#t-world .world-secret-title{font-weight:800;color:#ffd18a}
+#t-world .world-secret-event p{font-size:12px;line-height:1.4;margin:6px 0 0;color:#f0dfe3}
+#t-world .world-secret-meta{font-size:10px;color:#bdaab1;margin-top:7px}
+#t-world .world-intro{font-size:11px;line-height:1.5;color:#bcaab1;margin:0 0 12px}
+#t-world .world-event{background:linear-gradient(135deg,rgba(112,29,53,.42),rgba(44,17,31,.7))!important;border:1px solid rgba(255,175,190,.16)!important;border-radius:19px!important;padding:14px!important;margin:0!important}
+#t-world .world-event-title{font-size:13px;font-weight:850;color:#ffd28a}
+#t-world .world-event-copy{font-size:12px;line-height:1.45;color:#f0dfe4;margin:7px 0 12px}
+#t-world .world-glossy-btn{width:100%;margin:8px 0 0!important;padding:12px 16px!important;border-radius:15px!important;color:#fff!important;font-size:13px!important;font-weight:850!important;letter-spacing:.1px;background:linear-gradient(180deg,#ff8da5 0%,#e74469 45%,#a91e48 100%)!important;border:1px solid rgba(255,225,231,.42)!important;box-shadow:0 7px 18px rgba(202,37,77,.28),inset 0 1px 0 rgba(255,255,255,.42)!important;text-shadow:0 1px 2px #7d1532}
+#t-world .world-glossy-btn:disabled{opacity:.55!important;filter:saturate(.55)}
+#t-world .world-scene{min-height:156px!important;height:156px!important;border-radius:19px!important;border:1px solid rgba(255,190,205,.17)!important;box-shadow:0 9px 22px rgba(0,0,0,.28)!important;margin:0 0 10px!important;overflow:hidden}
+#t-world .world-room-hint{font-size:10px;color:#bcaab1;margin:0 0 9px}
+#t-world .world-furniture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#t-world .world-furniture-item{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:10px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075)}
+#t-world .world-furniture-copy{display:flex;align-items:center;gap:7px;min-width:0}
+#t-world .world-furniture-icon{font-size:20px;flex:0 0 23px}
+#t-world .world-furniture-copy b{display:block;color:#f8e9ed;font-size:10px;line-height:1.25}
+#t-world .world-furniture-copy small{display:block;color:#a9949d;font-size:9px;margin-top:3px}
+#t-world .world-owned{font-size:9px;font-weight:800;color:#f2c2cf;background:rgba(200,67,103,.14);border:1px solid rgba(255,150,177,.17);padding:6px 7px;border-radius:10px;text-align:center}
+#t-world .world-buy-btn{width:100%;padding:7px 8px!important;margin:0!important;border-radius:11px!important;font-size:10px!important;color:#ffe8ee!important;background:linear-gradient(180deg,#9b3452,#5b1d34)!important;border:1px solid rgba(255,180,200,.18)!important}
+#t-world .world-quest-list{display:grid;gap:8px}
+#t-world .world-quest{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;padding:11px!important;border-radius:16px!important;background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+#t-world .world-quest-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:12px;background:rgba(178,53,82,.2);font-size:17px}
+#t-world .world-quest-content{flex:1;min-width:0}
+#t-world .world-quest-content b{display:block;font-size:11px;color:#f8e9ed;line-height:1.25}
+#t-world .world-quest-meta{font-size:9px;color:#bcaab1;margin-top:4px}
+#t-world .world-progress{height:5px;margin-top:6px;background:rgba(255,255,255,.09);border-radius:9px;overflow:hidden}
+#t-world .world-progress i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#a72e52,#ff8da5);box-shadow:0 0 9px #ed5275aa}
+#t-world .world-claim-btn{flex:0 0 auto;width:auto!important;max-width:92px;padding:8px 10px!important;margin:0!important;border-radius:11px!important;font-size:10px!important;color:#fff!important;background:linear-gradient(180deg,#f47b96,#b92d55)!important;border:1px solid #ffffff35!important}
+#t-world .world-claim-btn:disabled{background:rgba(255,255,255,.07)!important;color:#9e8991!important;border:1px solid rgba(255,255,255,.06)!important;opacity:1!important}
+#t-world .world-claimed{flex:0 0 auto;color:#f5c2cf;font-size:9px;font-weight:850;background:rgba(195,68,103,.15);border:1px solid rgba(255,150,177,.18);padding:7px 8px;border-radius:10px;white-space:nowrap}
+#t-world .world-find{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important;margin:14px 0 8px!important}
+#t-world .world-find button{position:relative;isolation:isolate;min-width:0;height:88px;padding:0!important;border-radius:18px!important;border:1px solid rgba(255,211,142,.48)!important;color:#ffe7a9!important;font-size:26px!important;font-weight:900;background:linear-gradient(145deg,#8e2944 0%,#57172f 52%,#321324 100%)!important;box-shadow:0 9px 17px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,236,190,.3),inset 0 -7px 12px rgba(0,0,0,.25)!important;overflow:hidden;text-shadow:0 0 12px #ffd77a}
+#t-world .world-find button:before{content:"";position:absolute;z-index:-1;left:8px;right:8px;top:8px;bottom:8px;border:1px solid rgba(255,214,139,.32);border-radius:12px;background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(255,221,157,.045) 8px 10px)}
+#t-world .world-find button:after{content:"✧  ✦  ✧";position:absolute;left:0;right:0;bottom:8px;font-size:10px;letter-spacing:3px;color:#ffd98e;text-shadow:none}
+#t-world .world-find button:disabled{opacity:.78;filter:saturate(.75)}
+#t-world .world-find-status{font-size:11px;color:#efc4d0;text-align:center;margin:8px 0 0}
+#t-world .world-letter-card{background:linear-gradient(145deg,rgba(72,22,39,.94),rgba(28,13,22,.98))!important;border-color:rgba(224,171,105,.2)!important}
+#t-world .world-note{position:relative;background:linear-gradient(135deg,#4c2637,#2d1727 72%,#241522)!important;color:#f5dfc5!important;border:1px solid rgba(224,180,117,.3)!important;border-radius:18px!important;padding:17px 14px 15px 48px!important;font-size:12px!important;line-height:1.55!important;margin:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 18px rgba(0,0,0,.2)!important;min-height:72px}
+#t-world .world-note:before{content:"✉️";position:absolute;left:14px;top:16px;font-size:23px;filter:drop-shadow(0 2px 4px #0008)}
+#t-world .world-note-btn{margin-top:11px!important}
+@media(max-width:360px){#t-world .world-card{padding:13px!important}#t-world .world-furniture-grid{gap:6px}#t-world .world-furniture-item{padding:8px}#t-world .world-find{gap:8px!important}}
+
 </style>
 </head>
 <body>
@@ -1396,49 +1449,49 @@ body{padding:64px 12px 82px!important}
   </div>
 
 
-  <div id="t-world" class="tab">
-    <div class="card" id="community-updates">
-      <div class="title"> НОВОСТИ КОМАНДЫ</div>
-      <div id="community-announcement" style="font-size:12px;color:var(--muted);text-align:center;">Пока нет новых объявлений.</div>
-      <div id="community-secret-event" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--gold);border-radius:12px;background:var(--card2);">
-        <div style="font-weight:bold;color:var(--gold);" id="community-event-title"></div>
-        <p id="community-event-text" style="font-size:12px;margin:6px 0 0;"></p>
-        <div style="font-size:10px;color:var(--muted);margin-top:6px;">Секретное событие действует 24 часа.</div>
+  <div id="t-world" class="tab world-tab">
+    <div class="card world-card world-news-card" id="community-updates">
+      <div class="world-card-heading"><span class="world-heading-icon">📡</span><div><span class="world-eyebrow">НОВОСТИ</span><div class="world-heading-title">Новости команды</div></div><span class="world-live-dot"></span></div>
+      <div id="community-announcement" class="world-announcement">Пока нет новых объявлений.</div>
+      <div id="community-secret-event" class="world-secret-event" style="display:none">
+        <div class="world-secret-title" id="community-event-title"></div>
+        <p id="community-event-text"></p>
+        <div class="world-secret-meta">Секретное событие действует 24 часа.</div>
       </div>
     </div>
-    <div class="card">
-      <div class="title"> МИР GACHASTAR</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;">Здесь каждый день что-нибудь происходит, Исследуй, собирай и открывай секреты!</p>
+    <div class="card world-card world-main-card">
+      <div class="world-card-heading"><span class="world-heading-icon">🌌</span><div><span class="world-eyebrow">СОБЫТИЕ</span><div class="world-heading-title">Мир GachaStar</div></div></div>
+      <p class="world-intro">Здесь каждый день что-нибудь происходит. Исследуй, собирай и открывай секреты!</p>
       <div class="world-event">
-        <div style="font-size:13px;color:var(--gold);font-weight:bold;" id="world-event-title"> Событие дня</div>
-        <p id="world-event-text" style="font-size:12px;margin:7px 0;line-height:1.4;"></p>
-        <button class="btn btn-s" id="world-event-btn" onclick="claimWorldEvent()">Забрать награду</button>
+        <div class="world-event-title" id="world-event-title">Событие дня</div>
+        <p id="world-event-text" class="world-event-copy"></p>
+        <button class="btn world-glossy-btn" id="world-event-btn" onclick="claimWorldEvent()">Забрать награду</button>
       </div>
     </div>
-    <div class="card">
-      <div class="title"> ТВОЙ УГОЛОК</div>
-      <div class="world-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">GACHASTAR HOME</div><div class="room-furniture" id="world-room-items"><div class="room-piece room-plant"> </div></div><div class="world-floor"></div></div>
-      <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Покупай предметы за звёзды — они останутся у тебя.</p>
-      <div id="world-room-shop"></div>
+    <div class="card world-card world-room-card">
+      <div class="world-card-heading"><span class="world-heading-icon">🏡</span><div><span class="world-eyebrow">ТВОЁ ПРОСТРАНСТВО</span><div class="world-heading-title">Твой уголок</div></div></div>
+      <div class="world-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">GACHASTAR HOME</div><div class="room-furniture" id="world-room-items"><div class="room-piece room-plant"></div></div><div class="world-floor"></div></div>
+      <p class="world-room-hint">Покупай предметы за звёзды — они останутся у тебя.</p>
+      <div id="world-room-shop" class="world-furniture-grid"></div>
     </div>
-    <div class="card">
-      <div class="title"> ЗАДАНИЯ МИРА</div>
-      <div id="world-quests"></div>
+    <div class="card world-card">
+      <div class="world-card-heading"><span class="world-heading-icon">🎯</span><div><span class="world-eyebrow">ТВОИ ЦЕЛИ</span><div class="world-heading-title">Задания мира</div></div></div>
+      <div id="world-quests" class="world-quest-list"></div>
     </div>
-    <div class="card">
-      <div class="title"> ПОИСК СЕКРЕТНОЙ ЗВЕЗДЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;">Каждый день одна из трёх коробочек прячет звезду, Попробуй найти её!</p>
+    <div class="card world-card">
+      <div class="world-card-heading"><span class="world-heading-icon">✨</span><div><span class="world-eyebrow">ЕЖЕДНЕВНЫЙ СЕКРЕТ</span><div class="world-heading-title">Поиск секретной звезды</div></div></div>
+      <p class="world-intro">Каждый день одна из трёх шкатулок прячет звезду. Попробуй найти её!</p>
       <div class="world-find">
-        <button onclick="pickWorldBox(0)" id="world-box-0"></button>
-        <button onclick="pickWorldBox(1)" id="world-box-1"></button>
-        <button onclick="pickWorldBox(2)" id="world-box-2"></button>
+        <button onclick="pickWorldBox(0)" id="world-box-0" aria-label="Открыть первую шкатулку">✦</button>
+        <button onclick="pickWorldBox(1)" id="world-box-1" aria-label="Открыть вторую шкатулку">✦</button>
+        <button onclick="pickWorldBox(2)" id="world-box-2" aria-label="Открыть третью шкатулку">✦</button>
       </div>
-      <p id="world-find-status" style="font-size:11px;color:var(--gold);text-align:center;">Попытка обновится завтра.</p>
+      <p id="world-find-status" class="world-find-status">Попытка обновится завтра.</p>
     </div>
-    <div class="card">
-      <div class="title"> ТАЙНАЯ ЗАПИСКА</div>
+    <div class="card world-card world-letter-card">
+      <div class="world-card-heading"><span class="world-heading-icon">💌</span><div><span class="world-eyebrow">ПОСЛАНИЕ ДЛЯ ТЕБЯ</span><div class="world-heading-title">Тайная записка</div></div></div>
       <div class="world-note" id="world-note">Кажется, кто-то оставил тебе записку...</div>
-      <button class="btn btn-s" style="width:100%" onclick="revealWorldNote()">Прочитать записку</button>
+      <button class="btn world-glossy-btn world-note-btn" onclick="revealWorldNote()">Прочитать записку</button>
     </div>
   </div>
 
@@ -3051,22 +3104,23 @@ body{padding:64px 12px 82px!important}
     const eb=document.getElementById("world-event-btn");
     eb.disabled=st.worldEventClaimed; eb.innerText=st.worldEventClaimed?"Награда получена ":"Забрать +"+ev.r+" ⭐";
     document.getElementById("world-room-items").innerHTML=st.worldRoomItems.map(id=>{const cls={sofa:"room-sofa",lamp:"room-lamp-piece",books:"room-books",plush:"room-plush",plant:"room-plant",moon:"room-moon"}[id];return cls?'<div class="room-piece '+cls+'" title="'+(WORLD_ROOM_SHOP.find(a=>a.id===id)?.name||"")+'"></div>':""}).join("")+'<div class="room-floor-rug"></div>';
+    const furnitureIcons={sofa:"🛋️",lamp:"💡",books:"📚",plush:"🧸",plant:"🪴",moon:"🌙"};
     document.getElementById("world-room-shop").innerHTML=WORLD_ROOM_SHOP.map(x=>{
       const owned=st.worldRoomItems.includes(x.id);
-      return '<div class="item"><div><b>'+x.ico+' '+x.name+'</b><br><span style="font-size:11px;color:var(--muted)">'+(owned?"Уже в твоей комнате":"Украшение для комнаты")+'</span></div>'+(owned?'<b style="color:#10b981">Есть </b>':'<button class="btn btn-s" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
+      return '<div class="world-furniture-item"><div class="world-furniture-copy"><span class="world-furniture-icon">'+(furnitureIcons[x.id]||"✦")+'</span><div><b>'+x.name+'</b><small>'+(owned?"Украшает комнату":"Декор для уголка")+'</small></div></div>'+(owned?'<span class="world-owned">✓ В комнате</span>':'<button class="btn world-buy-btn" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
     }).join("");
     const qs=[
-      {id:"pet",t:" Погладь Астру",cur:st.worldPetActions,max:1,rew:15},
-      {id:"fish",t:" Покорми рыбок",cur:st.qFeed,max:1,rew:20},
-      {id:"spin",t:" Сделай крутку",cur:st.qSpin,max:1,rew:20},
-      {id:"room",t:" Купи предмет в комнату",cur:st.worldRoomItems.length,max:1,rew:25}
+      {id:"pet",t:"Погладь Астру",ico:"🐾",cur:st.worldPetActions,max:1,rew:15},
+      {id:"fish",t:"Покорми рыбок",ico:"🐠",cur:st.qFeed,max:1,rew:20},
+      {id:"spin",t:"Сделай крутку",ico:"🎰",cur:st.qSpin,max:1,rew:20},
+      {id:"room",t:"Купи предмет в комнату",ico:"🪴",cur:st.worldRoomItems.length,max:1,rew:25}
     ];
     document.getElementById("world-quests").innerHTML=qs.map(q=>{
-      const done=Boolean(st.qDone["world_"+q.id]),ok=q.cur>=q.max;
-      return '<div class="world-quest"><div><b>'+q.t+'</b><br><span style="color:var(--muted)">Прогресс: '+Math.min(q.cur,q.max)+'/'+q.max+' • +'+q.rew+' ⭐</span></div>'+(done?'<b style="color:#10b981">Получено </b>':'<button class="btn btn-s" '+(ok?'':'disabled')+' onclick="claimWorldQuest(\''+q.id+'\','+q.rew+')">'+(ok?'Забрать':'В процессе')+'</button>')+'</div>';
+      const done=Boolean(st.qDone["world_"+q.id]),ok=q.cur>=q.max,progress=Math.min(q.cur,q.max);
+      return '<div class="world-quest"><span class="world-quest-icon">'+q.ico+'</span><div class="world-quest-content"><b>'+q.t+'</b><div class="world-quest-meta">Прогресс '+progress+'/'+q.max+' · +'+q.rew+' ⭐</div><div class="world-progress"><i style="width:'+(progress/q.max*100)+'%"></i></div></div>'+(done?'<span class="world-claimed">✓ Получено</span>':'<button class="btn world-claim-btn" '+(ok?'':'disabled')+' onclick="claimWorldQuest(\''+q.id+'\','+q.rew+')">'+(ok?'Забрать':'В процессе')+'</button>')+'</div>';
     }).join("");
     const boxDone=st.worldBoxDate===new Date().toDateString();
-    for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":""):""):"";}
+    for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":""):""):"✦";}
     document.getElementById("world-find-status").innerText=boxDone?"Ты уже искал(а) звезду сегодня, Возвращайся завтра!":"Выбери одну коробочку!";
   }
   function claimWorldEvent(){
