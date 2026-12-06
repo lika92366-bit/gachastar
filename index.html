@@ -148,6 +148,19 @@
     .world-note{background:#fff5d6;color:#49345b;border-radius:12px;padding:12px;font-size:13px;line-height:1.45;margin:8px 0}
     .world-find{display:flex;gap:8px;justify-content:center;margin:10px 0}
     .world-find button{font-size:30px;background:var(--card2);border:1px solid #8e70b8;border-radius:12px;padding:10px 17px}
+    .character-hub-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:10px}
+    .character-hub-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .character-hub-card{background:var(--card2);border:1px solid var(--muted);border-radius:12px;padding:8px;text-align:center;min-width:0;color:#fff}
+    .character-hub-card.selected{border:2px solid var(--gold);box-shadow:0 0 10px rgba(255,0,0,.2)}
+    .character-hub-card img{width:72px;height:82px;object-fit:contain;display:block;margin:0 auto 5px}
+    .character-hub-card b{display:block;font-size:12px}
+    .character-hub-card small{font-size:10px;color:var(--muted)}
+    .character-focus-head{display:flex;align-items:center;gap:12px;margin:6px 0 12px}
+    .character-focus-head img{width:104px;height:124px;object-fit:contain;flex:0 0 auto}
+    .character-focus-head p{font-size:11px;line-height:1.45;color:var(--muted);margin:5px 0}
+    .character-hub-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+    .character-hub-actions .btn{min-height:42px}
+    .character-hub-diary-item{background:var(--card2);border-radius:10px;padding:9px;margin:7px 0;font-size:11px;line-height:1.4}
     .feature-card{background:var(--card);border-radius:18px;padding:14px;margin:12px 0;border:1px solid rgba(255,255,255,.07)}
     .feature-title{color:var(--gold);font-weight:bold;text-align:center;font-size:15px;margin-bottom:9px}
     .mail-row{background:var(--card2);border-radius:12px;padding:10px;margin:7px 0;font-size:12px}
@@ -365,102 +378,22 @@
       </div>
    </div>
   </div>
-  <div id="t-astra" class="tab">
-    <div class="card">
-      <div class="title"> МОИ ПИТОМЦЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Заботься о ней, укрепляй доверие и открывай новые формы.</p>
-    </div>
-
-
-    <div class="feature-card">
-      <div class="feature-title"> ДРУЖБА С ПИТОМЦЕМ</div>
-      <div style="display:flex;justify-content:space-between;font-size:12px"><b id="bond-level">Уровень 1</b><span id="bond-points" style="color:var(--muted)">0 / 10</span></div>
-      <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
-      <p id="bond-message" style="font-size:11px;color:var(--muted);text-align:center">Поглаживай Астру, корми её и общайся — ваша дружба будет крепнуть!</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ГАРДЕРОБ ПИТОМЦА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Выбирай стиль и аксессуар, Все покупки сохраняются.</p>
-      <div id="astra-wardrobe" class="astra-extra-grid"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> КОМНАТА ПИТОМЦА</div>
-      <div class="astra-room-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">ASTRA’S ROOM</div><div id="astra-room-items" class="room-furniture"><div class="room-piece room-bed"></div><div class="room-piece room-plant"></div></div><div class="world-floor"></div></div>
-      <div id="astra-room-shop" class="astra-extra-grid"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ИГРОВАЯ КОМНАТА ПИТОМЦА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Выбери игру — откроется отдельное игровое поле, За каждую игру награда раз в день.</p>
-      <div class="astra-extra-grid">
-        <div class="astra-extra-item"><b> Лови звёзды</b><p>Поймай 5 звёзд на поле!</p><button class="btn btn-s" onclick="openAstraGame('catch')">Начать игру</button></div>
-        <div class="astra-extra-item"><b> Настроение питомца</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
-        <div class="astra-extra-item" style="grid-column:1/-1"><b> Проверка памяти</b><p>Запомни символ и найди его после скрытия.</p><button class="btn btn-s" onclick="openAstraGame('memory')">Начать игру</button></div>
-      </div>
-      <div id="astra-game-screen" class="astra-game-screen" hidden>
-        <div class="astra-game-top"><b id="astra-game-title">Игра</b><button class="btn btn-s" onclick="closeAstraGame()">Закрыть </button></div>
-        <p id="astra-game-instructions" class="astra-game-instructions"></p>
-        <div id="astra-game-stage" class="astra-game-stage"></div>
-        <div id="astra-game-result" class="mini-game-result"></div>
-      </div>
-    </div>
-    <div class="feature-card" id="astra-new-world">
-      <div class="feature-title"> НОВЫЕ ПРИКЛЮЧЕНИЯ</div>
-      <div class="feature-title" style="font-size:13px;margin-top:12px"> ДРУГИЕ ПИТОМЦЫ</div>
-      <p class="feature-hint">Открывай знакомых героев и выбирай спутника для приключений.</p>
-      <div id="companion-collection" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ИСТОРИЯ GACHASTAR</div>
-      <div id="astra-story" class="story-panel"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ГОСТЕВЫЕ КОМНАТЫ ПЕРСОНАЖЕЙ</div>
-      <p class="feature-hint">Пока доступны комнаты-персонажи для знакомства, не реальные профили игроков.</p>
-      <div id="room-visits" class="astra-extra-grid"></div>
-      <div id="guest-note" class="world-note">Оставь Астре доброе послание в гостевой книге.</div>
-      <div class="bet-row"><input id="guest-note-input" class="inp" maxlength="90" placeholder="Написать записку..."><button class="btn btn-s" onclick="leaveGuestNote()">Оставить</button></div>
-      <div id="guest-note-list"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> КОЛЛЕКЦИЯ КАРТОЧЕК</div>
-      <div id="astra-cards" class="badge-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> КУХНЯ ПИТОМЦА</div>
-      <p class="feature-hint">Готовь угощения из рецептов и восстанавливай голод питомца.</p>
-      <div id="astra-kitchen" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">️ ПОГОДА И ВРЕМЯ</div>
-      <div id="astra-weather" class="world-note"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ДРУЗЬЯ ПИТОМЦА</div>
-      <p class="feature-hint">Локальный список имён для заметок, Он пока не отправляет приглашения другим игрокам.</p>
-      <div class="bet-row"><input id="friend-name-input" class="inp" maxlength="32" placeholder="Имя или @username"><button class="btn btn-s" onclick="addLocalFriend()">Добавить</button></div>
-      <div id="astra-friends" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> СНЫ ПИТОМЦА</div>
-      <div id="astra-dream" class="world-note">После отдыха питомец может рассказать сон.</div>
-      <button class="btn btn-s" style="width:100%" onclick="generateAstraDream()">Вспомнить сон</button>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ХАРАКТЕР ПИТОМЦА</div>
-      <div id="astra-traits" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> СОБЫТИЕ СЕЗОНА</div>
-      <div id="astra-season-event" class="world-note"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ДЕНЬ РОЖДЕНИЯ СПУТНИКА</div>
-      <div id="pet-birthday-info" class="world-note">Скоро праздник!</div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ЛЮБИМЫЕ ПОДАРКИ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">У каждого питомца есть любимая вкусняшка, Попробуй угадать!</p>
-      <div class="astra-extra-grid">
-        <button class="btn btn-s" onclick="givePetGift('')"> Клубничка</button>
-        <button class="btn btn-s" onclick="givePetGift('')"> Печенье</button>
-        <button class="btn btn-s" onclick="givePetGift('')"> Цветочек</button>
-        <button class="btn btn-s" onclick="givePetGift('⭐')">⭐ Звёздочка</button>
-      </div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ФОТОАЛЬБОМ ПИТОМЦЕВ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Сохраняй портреты питомца в его текущем образе.</p>
-      <button class="btn btn-s" style="width:100%;margin-bottom:8px" onclick="savePetPhoto()"> Сохранить портрет</button>
-      <div id="pet-photo-album" class="astra-extra-grid"></div>
-    </div>
-    <div class="feature-card">
-      <div class="feature-title"> ДНЕВНИК ПИТОМЦА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты с выбранным питомцем.</p>
-      <div id="astra-diary"></div>
-    </div>
+  <div id="t-characters" class="tab">
+    <div class="card"><div class="title">ВСЕ ПЕРСОНАЖИ GACHASTAR</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Знакомься с каждым героем, проводи время вместе, открывай истории и развивай дружбу. Все персонажи доступны на равных.</p>
+      <div class="character-hub-stats" id="character-hub-stats"></div></div>
+    <div class="feature-card"><div class="feature-title">ВЫБЕРИ ПЕРСОНАЖА</div><div id="character-hub-roster" class="character-hub-roster"></div></div>
+    <div class="feature-card"><div class="feature-title">ТВОЙ ПЕРСОНАЖ</div><div id="character-focus-profile"></div>
+      <div class="character-hub-actions">
+        <button class="btn btn-s" onclick="characterDailyAction('talk')">Поговорить</button>
+        <button class="btn btn-s" onclick="characterDailyAction('train')">Потренироваться</button>
+        <button class="btn btn-s" onclick="characterDailyAction('walk')">Погулять</button>
+        <button class="btn btn-s" onclick="characterDailyAction('create')">Создать что-то вместе</button>
+      </div><div id="character-focus-result" class="world-note">Выбери занятие — у каждого героя будет своя реакция.</div></div>
+    <div class="feature-card"><div class="feature-title">ИСТОРИЯ ДНЯ</div><div id="character-daily-story" class="world-note"></div></div>
+    <div class="feature-card"><div class="feature-title">ОБЩИЙ ДНЕВНИК ВСТРЕЧ</div><p class="feature-hint">Здесь хранятся ваши последние совместные моменты со всеми героями.</p><div id="character-hub-diary"></div></div>
   </div>
+
   <div id="t-gacha" class="tab">
     <div class="card gacha-card">
       <div class="rarity-badge" id="g-rar">5 ЛЕГЕНДАРНЫЙ</div>
@@ -704,7 +637,7 @@
         <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
         <button class="hub-btn" onclick="go('mailbox')"><span>✉️</span><b>Почтовый ящик</b><small>Письма и подарки</small></button>
         <button class="hub-btn" onclick="go('customize')"><span>🎨</span><b>Оформление профиля</b><small>Рамки и фоны</small></button>
-        <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец и её комнаты</small></button>
+        <button class="hub-btn" onclick="go('characters')"><span>✦</span><b>Персонажи</b><small>Истории, занятия и дружба со всеми</small></button>
         <button class="hub-btn" onclick="go('studio')"><span>📸</span><b>Фотостудия</b><small>Создавай кадры с героями</small></button>
         <button class="hub-btn" onclick="go('bonds')"><span>♡</span><b>Связи персонажей</b><small>Дружба и совместные моменты</small></button>
       </div>
@@ -2797,13 +2730,72 @@
   }
 
 
+  const CHARACTER_PROFILES = {
+    luni:{tag:"Любит загадки, новые места и спокойные вечера.",style:"Наблюдательный и любознательный герой"},
+    kiki:{tag:"Обожает весёлые идеи, игры и маленькие сюрпризы.",style:"Энергичный и творческий герой"},
+    mik:{tag:"Предпочитает продуманные планы и честные разговоры.",style:"Спокойный и рассудительный герой"},
+    noa:{tag:"Любит уют, интересные истории и внимание к деталям.",style:"Внимательный и мечтательный герой"},
+    kail:{tag:"Выбирает сложные испытания и не боится приключений.",style:"Смелый и решительный герой"},
+    niks:{tag:"Ценит свободу, необычные идеи и самостоятельность.",style:"Независимый и загадочный герой"},
+    ast:{tag:"Любит заботу, игры и совместные приключения.",style:"Живая и любознательная спутница"},
+    tian:{tag:"Любит командные задания и моменты, проведённые вместе.",style:"Дружный дуэт, который действует сообща"},
+    endry:{tag:"Интересуется открытиями, соревнованиями и новыми задачами.",style:"Целеустремлённый и активный герой"},
+    yui:{tag:"Любит творчество, красивые мелочи и добрые разговоры.",style:"Мягкий и творческий герой"}
+  };
+  const CHARACTER_ACTIONS = {
+    talk:{label:"Поговорили",lines:["Вы обсудили планы и узнали друг о друге кое-что новое.","Разговор получился тёплым — герой поделился своей мыслью.","Вы придумали тему для следующей встречи."]},
+    train:{label:"Потренировались",lines:["Вы устроили небольшую тренировку и поддерживали друг друга.","Вы попробовали новое упражнение и стали увереннее.","Тренировка закончилась дружеским соревнованием."]},
+    walk:{label:"Погуляли",lines:["Вы исследовали новое место и нашли интересную мелочь.","Прогулка подарила вам несколько весёлых воспоминаний.","Вы выбрали красивое место и немного отдохнули."]},
+    create:{label:"Создали вместе",lines:["Вы придумали совместный проект и выбрали ему название.","Вы сделали набросок общей идеи для будущего события.","Вы собрали маленькую коллекцию памятных вещей."]}
+  };
+  function renderCharacterHub(){
+    const roster=document.getElementById("character-hub-roster");
+    if(!roster)return;
+    const focus=HEROES.find(h=>h.id===st.characterFocus)||HEROES[0];
+    st.characterFocus=focus.id;
+    const bonds=st.heroBonds||{};
+    const total=HEROES.reduce((n,h)=>n+(Number(bonds[h.id])||0),0);
+    const stats=document.getElementById("character-hub-stats");
+    if(stats)stats.innerHTML="<span>Персонажей: "+HEROES.length+"</span><span>Дружба всего: "+total+"</span><span>Выбран: "+focus.n+"</span>";
+    roster.innerHTML=HEROES.map(h=>{
+      const profile=CHARACTER_PROFILES[h.id],selected=h.id===focus.id;
+      return '<button class="character-hub-card '+(selected?'selected':'')+'" onclick="focusCharacter(&quot;'+h.id+'&quot;)"><img src="'+h.img+'" alt="'+h.n+'" onerror="this.style.display=&quot;none&quot;"><b>'+h.n+'</b><small>'+profile.style+'</small><small>Дружба: '+(Number(bonds[h.id])||0)+'/100</small></button>';
+    }).join("");
+    const profile=document.getElementById("character-focus-profile");
+    const level=Math.floor((Number(bonds[focus.id])||0)/20)+1,desc=CHARACTER_PROFILES[focus.id];
+    if(profile)profile.innerHTML='<div class="character-focus-head"><img src="'+focus.img+'" alt="'+focus.n+'" onerror="this.style.display=&quot;none&quot;"><div><b style="font-size:17px">'+focus.n+'</b><p>'+desc.style+'</p><p>'+desc.tag+'</p><p>Уровень дружбы: '+level+' · '+(Number(bonds[focus.id])||0)+'/100</p></div></div><div class="hunger-bar"><div class="hunger-fill" style="width:'+(Number(bonds[focus.id])||0)+'%"></div></div>';
+    const day=document.getElementById("character-daily-story");
+    if(day){const idx=Math.floor(Date.now()/86400000)%HEROES.length,daily=HEROES[idx],d=CHARACTER_PROFILES[daily.id];day.innerHTML='<b>Герой дня: '+daily.n+'</b><p>'+d.tag+'</p><p>Сегодня можно уделить время любому персонажу — выбери его выше и проведи совместное занятие. Завтра история дня сменится.</p>';}
+    const diary=document.getElementById("character-hub-diary");
+    if(diary){const entries=Array.isArray(st.heroDiary)?st.heroDiary.slice(-12).reverse():[];diary.innerHTML=entries.length?entries.map(x=>'<div class="character-hub-diary-item"><b>'+x.name+'</b> · '+x.action+'<br><span style="color:var(--muted)">'+x.text+' · '+x.date+'</span></div>').join(""):'<p class="feature-hint">Пока здесь пусто. Проведи первое занятие с любым персонажем!</p>';}
+  }
+  function focusCharacter(id){if(!HEROES.some(h=>h.id===id))return;st.characterFocus=id;renderCharacterHub();}
+  function characterDailyAction(kind){
+    const hero=HEROES.find(h=>h.id===st.characterFocus)||HEROES[0],action=CHARACTER_ACTIONS[kind];
+    if(!action)return;
+    st.heroActivityDaily=st.heroActivityDaily||{};
+    const today=new Date().toDateString(),key=today+"_"+hero.id+"_"+kind;
+    if(st.heroActivityDaily[key]){alert("Сегодня вы уже занимались этим с "+hero.n+". Попробуй другое занятие или вернись завтра!");return;}
+    st.heroActivityDaily[key]=true;
+    st.heroBonds=st.heroBonds||{};
+    st.heroBonds[hero.id]=Math.min(100,(Number(st.heroBonds[hero.id])||0)+5);
+    const line=action.lines[(HEROES.findIndex(h=>h.id===hero.id)+Object.keys(st.heroActivityDaily).length)%action.lines.length];
+    const message=hero.n+": "+line;
+    st.heroDiary=Array.isArray(st.heroDiary)?st.heroDiary:[];
+    st.heroDiary.push({name:hero.n,action:action.label,text:line,date:new Date().toLocaleDateString("ru-RU")});
+    st.heroDiary=st.heroDiary.slice(-40);
+    addXP(5);save();renderCharacterHub();
+    const result=document.getElementById("character-focus-result");
+    if(result)result.textContent=message+" Дружба +5, опыт +5.";
+  }
+
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",characters:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
@@ -2812,7 +2804,7 @@
     if (id === "quest") drawQuests();
     if (id === "fish") initAqua();
     if (id === "world") { renderWorld(); loadCommunityUpdates(); }
-    if (id === "astra") renderAstraExtras();
+    if (id === "characters") renderCharacterHub();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
   }
