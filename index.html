@@ -108,22 +108,22 @@
     .pet-walker.happy .pet-sprite { animation:none; background-position:100% center; }
     .pet-walker.playing { animation:petPlay .35s ease-in-out infinite alternate; }
     .pet-walker.playing .pet-sprite { animation:none; background-position:100% center; }
-    .pet-walker.playing::after { content:"✨"; position:absolute; right:0; top:0; font-size:25px; }
+    .pet-walker.playing::after { content:""; position:absolute; right:0; top:0; font-size:25px; }
     @keyframes petPlay { from { transform:translateY(0) rotate(-4deg); } to { transform:translateY(-9px) rotate(4deg); } }
     .pet-photo-card { background:#090909;border:1px solid #b91c1c;border-radius:12px;padding:8px;text-align:center; }
     .pet-photo-card img { width:100%;height:100px;object-fit:contain;display:block;margin:auto; }
     .pet-photo-card small { color:var(--muted);font-size:10px; }
     .pet-walker.hugging { left:calc(50% - 70px); animation:astraHug  .55s ease-in-out infinite alternate; }
     .pet-walker.hugging .pet-sprite { animation:none; background-position:100% center; }
-    .pet-walker.hugging::after { content:"💕"; position:absolute; right:-2px; top:2px; font-size:30px; animation:astraHugHeart .7s ease-in-out infinite alternate; }
+    .pet-walker.hugging::after { content:""; position:absolute; right:-2px; top:2px; font-size:30px; animation:astraHugHeart .7s ease-in-out infinite alternate; }
     @keyframes astraHug { from { transform:translateY(0) scale(1); } to { transform:translateY(-5px) scale(1.04); } }
     @keyframes astraHugHeart { from { transform:scale(.8) rotate(-8deg); } to { transform:scale(1.15) rotate(8deg); } }
     .pet-walker.overfed .pet-sprite { animation:none; background-position:33.333% center; filter:saturate(1.25) contrast(1.08); }
-    .pet-walker.overfed::after { content:"💢"; position:absolute; right:3px; top:10px; font-size:28px; }
+    .pet-walker.overfed::after { content:""; position:absolute; right:3px; top:10px; font-size:28px; }
     .pet-walker.tired .pet-sprite { animation:none; background-position:0% center; filter:brightness(.88) saturate(.8); }
     .pet-walker.sleeping .pet-sprite { animation:none; background-position:0% center; filter:brightness(.72) saturate(.65); }
-    .pet-walker.sleeping::after { content:"💤"; position:absolute; right:8px; top:8px; font-size:25px; }
-    .pet-walker.tired::after { content:"🥱"; position:absolute; right:0; top:14px; font-size:22px; }
+    .pet-walker.sleeping::after { content:""; position:absolute; right:8px; top:8px; font-size:25px; }
+    .pet-walker.tired::after { content:""; position:absolute; right:0; top:14px; font-size:22px; }
     .pet-actions { display:flex; flex-wrap:wrap; gap:8px; }
     .pet-actions .btn { flex:1 1 30%; min-width:0; }
 
@@ -240,11 +240,11 @@
 </head>
 <body>
   <div class="entry-sparkles" id="entry-sparkles" aria-hidden="true"></div>
-  <button id="music-toggle" class="music-float" onclick="toggleMusic()" aria-label="Включить или выключить музыку" title="Музыка">🎵</button>
-  <div class="header"><h1>✨ GachaStar ✨</h1><p id="hi">Привет!</p></div>
+  <button id="music-toggle" class="music-float" onclick="toggleMusic()" aria-label="Включить или выключить музыку" title="Музыка"></button>
+  <div class="header"><h1> GachaStar </h1><p id="hi">Привет!</p></div>
   <div id="t-prof" class="tab active">
     <div class="card" id="profile-main-card">
-      <div class="title">👤 ТВОЙ ПРОФИЛЬ</div>
+      <div class="title"> ТВОЙ ПРОФИЛЬ</div>
       <div class="prof">
         <div class="ava-wrap">
           <img id="p-ava-img" src="Луни.jpg" onerror="this.src='Астра.jpg'" alt="Аватар Telegram">
@@ -254,8 +254,8 @@
             <span id="p-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Пользователь</span>
           </div>
           <div id="p-username" style="color:var(--muted);font-size:12px;margin:2px 0;">ник не указан</div>
-          <div style="color:var(--gold);font-size:12px;margin:2px 0;" id="p-tit">Повелитель Гачи 👑</div>
-          <div style="color:var(--pink);font-size:12px;" id="p-fgt">⚔️ Боец: Луни (260)</div>
+          <div style="color:var(--gold);font-size:12px;margin:2px 0;" id="p-tit">Повелитель Гачи </div>
+          <div style="color:var(--pink);font-size:12px;" id="p-fgt">️ Боец: Луни (260)</div>
         </div>
       </div>
 
@@ -272,217 +272,217 @@
       <div class="row"><span>Щит PvP (защита ставки):</span><b id="p-shield" style="color:var(--muted)">Нет</b></div>
 
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <button class="btn btn-s" style="flex:1;background:linear-gradient(90deg,#f59e0b,#d97706);" onclick="claimDaily()">🎁 Бонус +40 ⭐</button>
-        <button class="btn btn-s" style="flex:1;background:var(--card2);" onclick="copyRef()">🔗 Пригласить друга</button>
+        <button class="btn btn-s" style="flex:1;background:linear-gradient(90deg,#f59e0b,#d97706);" onclick="claimDaily()"> Бонус +40 ⭐</button>
+        <button class="btn btn-s" style="flex:1;background:var(--card2);" onclick="copyRef()"> Пригласить друга</button>
       </div>
 
-      <div style="margin-top:12px;font-size:12px;color:var(--gold)">🎴 Коллекция (<span id="col-cnt">4</span>/10) — выбери бойца:</div>
+      <div style="margin-top:12px;font-size:12px;color:var(--gold)"> Коллекция (<span id="col-cnt">4</span>/10) — выбери бойца:</div>
       <div class="grid" id="grid"></div>
     </div>
 
 
     <div class="card">
-      <div class="title" id="pet-card-title">🐾 ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
+      <div class="title" id="pet-card-title"> ПИТОМЕЦ-ТАЛИСМАН — АСТРА</div>
       <div class="pet-switch-wrap"><span>Выбрать питомца:</span><div id="pet-switcher" class="pet-switcher"></div></div>
 
       <div class="pet-scene" id="pet-scene">
-        <div class="pet-speech" id="pet-say"></div><span class="room-lamp">🪟</span><span class="room-plant">🪴</span><span class="room-rug"></span>
+        <div class="pet-speech" id="pet-say"></div><span class="room-lamp"></span><span class="room-plant"></span><span class="room-rug"></span>
         <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Питомец"></div></div>
         <span class="pet-accessory-display" id="pet-accessory-display"></span>
         <span class="pet-evolution-label" id="pet-evolution-label">Питомец • обычная форма</span>
-        <div class="pet-food" id="pet-food">🍤</div>
+        <div class="pet-food" id="pet-food"></div>
       </div>
       <div class="pet-hunger">
-        <div class="pet-hunger-head"><b id="pet-hunger-title">🍽️ Голод питомца</b><span id="pet-hunger-text">100%</span></div>
+        <div class="pet-hunger-head"><b id="pet-hunger-title">️ Голод питомца</b><span id="pet-hunger-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-hunger-fill"></div></div>
       </div>
-      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()"><span id="pet-fatigue-title">😴 Усталость питомца</span></button>
+      <button class="btn btn-s" style="width:100%;margin:0 0 8px;background:#526b8f" onclick="toggleAstraFatigue()"><span id="pet-fatigue-title"> Усталость питомца</span></button>
       <div class="pet-hunger" id="pet-fatigue-panel" hidden>
         <div class="pet-hunger-head"><b id="pet-fatigue-panel-title">Насколько питомец устал</b><span id="pet-fatigue-text">100%</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="pet-fatigue-fill"></div></div>
         <div style="font-size:10px;color:var(--muted);margin-top:5px">Чем меньше процент, тем сильнее Астра хочет спать.</div>
       </div>
       <div class="pet-hunger" style="margin-top:8px">
-        <div class="pet-hunger-head"><b id="pet-trust-title">🤝 Доверие питомца</b><span id="astra-trust-text">50 / 100</span></div>
+        <div class="pet-hunger-head"><b id="pet-trust-title"> Доверие питомца</b><span id="astra-trust-text">50 / 100</span></div>
         <div class="pet-hunger-track"><div class="pet-hunger-fill" id="astra-trust-fill" style="background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);width:50%"></div></div>
         <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Питомец пока присматривается к тебе.</div>
       </div>
       <div class="pet-actions">
-        <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()">💖 Погладить</button>
-        <button class="btn btn-s" style="background:#b84b86" onclick="hugAstra()">🫂 Обнять</button>
-        <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()">🍤 Покормить</button>
-        <button class="btn btn-s" style="background:#9f334f" onclick="hitAstra()">👊 Ударить</button>
-        <button class="btn btn-s" style="background:#397c72" onclick="playWithPet()">🎾 Играть</button>
-        <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()">💤 Дремать рядом</button>
+        <button class="btn btn-s" style="background:var(--pink)" onclick="petMascot()"> Погладить</button>
+        <button class="btn btn-s" style="background:#b84b86" onclick="hugAstra()"> Обнять</button>
+        <button class="btn btn-s" style="background:var(--purple)" onclick="feedAstra()"> Покормить</button>
+        <button class="btn btn-s" style="background:#9f334f" onclick="hitAstra()"> Ударить</button>
+        <button class="btn btn-s" style="background:#397c72" onclick="playWithPet()"> Играть</button>
+        <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()"> Дремать рядом</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
       <div class="astra-chat">
-        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;">💬 Поговорить с питомцем</b>
-        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! ✨</div></div>
+        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;"> Поговорить с питомцем</b>
+        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! </div></div>
         <div class="astra-chat-row">
           <input id="astra-chat-input" maxlength="500" placeholder="Напиши питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
-          <button onclick="sendAstraMessage()">➤</button>
+          <button onclick="sendAstraMessage()"></button>
         </div>
-        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение 💗</div>
+        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение </div>
       </div>
    </div>
   </div>
   <div id="t-astra" class="tab">
     <div class="card">
-      <div class="title">🐾 МОЯ АСТРА</div>
+      <div class="title"> МОЯ АСТРА</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Заботься о ней, укрепляй доверие и открывай новые формы.</p>
     </div>
 
 
     <div class="feature-card">
-      <div class="feature-title">💗 ДРУЖБА С АСТРОЙ</div>
+      <div class="feature-title"> ДРУЖБА С АСТРОЙ</div>
       <div style="display:flex;justify-content:space-between;font-size:12px"><b id="bond-level">Уровень 1</b><span id="bond-points" style="color:var(--muted)">0 / 10</span></div>
       <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
       <p id="bond-message" style="font-size:11px;color:var(--muted);text-align:center">Поглаживай Астру, корми её и общайся — ваша дружба будет крепнуть!</p>
     </div>
     <div class="feature-card">
-      <div class="feature-title">👗 ГАРДЕРОБ АСТРЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Выбирай стиль и аксессуар. Все покупки сохраняются.</p>
+      <div class="feature-title"> ГАРДЕРОБ АСТРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Выбирай стиль и аксессуар, Все покупки сохраняются.</p>
       <div id="astra-wardrobe" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🏡 КОМНАТА АСТРЫ</div>
+      <div class="feature-title"> КОМНАТА АСТРЫ</div>
       <div class="astra-room-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">ASTRA’S ROOM</div><div id="astra-room-items" class="room-furniture"><div class="room-piece room-bed"></div><div class="room-piece room-plant"></div></div><div class="world-floor"></div></div>
       <div id="astra-room-shop" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🎮 ИГРОВАЯ КОМНАТА АСТРЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Выбери игру — откроется отдельное игровое поле. За каждую игру награда раз в день.</p>
+      <div class="feature-title"> ИГРОВАЯ КОМНАТА АСТРЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Выбери игру — откроется отдельное игровое поле, За каждую игру награда раз в день.</p>
       <div class="astra-extra-grid">
-        <div class="astra-extra-item"><b>🌟 Лови звёзды</b><p>Поймай 5 звёзд на поле!</p><button class="btn btn-s" onclick="openAstraGame('catch')">Начать игру</button></div>
-        <div class="astra-extra-item"><b>🔮 Настроение Астры</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
-        <div class="astra-extra-item" style="grid-column:1/-1"><b>🧠 Проверка памяти</b><p>Запомни символ и найди его после скрытия.</p><button class="btn btn-s" onclick="openAstraGame('memory')">Начать игру</button></div>
+        <div class="astra-extra-item"><b> Лови звёзды</b><p>Поймай 5 звёзд на поле!</p><button class="btn btn-s" onclick="openAstraGame('catch')">Начать игру</button></div>
+        <div class="astra-extra-item"><b> Настроение Астры</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
+        <div class="astra-extra-item" style="grid-column:1/-1"><b> Проверка памяти</b><p>Запомни символ и найди его после скрытия.</p><button class="btn btn-s" onclick="openAstraGame('memory')">Начать игру</button></div>
       </div>
       <div id="astra-game-screen" class="astra-game-screen" hidden>
-        <div class="astra-game-top"><b id="astra-game-title">Игра</b><button class="btn btn-s" onclick="closeAstraGame()">Закрыть ✕</button></div>
+        <div class="astra-game-top"><b id="astra-game-title">Игра</b><button class="btn btn-s" onclick="closeAstraGame()">Закрыть </button></div>
         <p id="astra-game-instructions" class="astra-game-instructions"></p>
         <div id="astra-game-stage" class="astra-game-stage"></div>
         <div id="astra-game-result" class="mini-game-result"></div>
       </div>
     </div>
     <div class="feature-card" id="astra-new-world">
-      <div class="feature-title">🌈 НОВЫЕ ПРИКЛЮЧЕНИЯ</div>
-      <div class="feature-title" style="font-size:13px;margin-top:12px">🐾 ДРУГИЕ ПИТОМЦЫ</div>
+      <div class="feature-title"> НОВЫЕ ПРИКЛЮЧЕНИЯ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:12px"> ДРУГИЕ ПИТОМЦЫ</div>
       <p class="feature-hint">Открывай знакомых героев и выбирай спутника для приключений.</p>
       <div id="companion-collection" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">📚 ИСТОРИЯ GACHASTAR</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ИСТОРИЯ GACHASTAR</div>
       <div id="astra-story" class="story-panel"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🏡 ГОСТЕВЫЕ КОМНАТЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ГОСТЕВЫЕ КОМНАТЫ</div>
       <p class="feature-hint">Пока доступны комнаты-персонажи для знакомства, не реальные профили игроков.</p>
       <div id="room-visits" class="astra-extra-grid"></div>
       <div id="guest-note" class="world-note">Оставь Астре доброе послание в гостевой книге.</div>
       <div class="bet-row"><input id="guest-note-input" class="inp" maxlength="90" placeholder="Написать записку..."><button class="btn btn-s" onclick="leaveGuestNote()">Оставить</button></div>
       <div id="guest-note-list"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🎴 КОЛЛЕКЦИЯ КАРТОЧЕК</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> КОЛЛЕКЦИЯ КАРТОЧЕК</div>
       <div id="astra-cards" class="badge-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🍓 КУХНЯ АСТРЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> КУХНЯ АСТРЫ</div>
       <p class="feature-hint">Готовь угощения из рецептов и восстанавливай голод Астры.</p>
       <div id="astra-kitchen" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🌦️ ПОГОДА И ВРЕМЯ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px">️ ПОГОДА И ВРЕМЯ</div>
       <div id="astra-weather" class="world-note"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">👥 ДРУЗЬЯ</div>
-      <p class="feature-hint">Локальный список имён для заметок. Он пока не отправляет приглашения другим игрокам.</p>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ДРУЗЬЯ</div>
+      <p class="feature-hint">Локальный список имён для заметок, Он пока не отправляет приглашения другим игрокам.</p>
       <div class="bet-row"><input id="friend-name-input" class="inp" maxlength="32" placeholder="Имя или @username"><button class="btn btn-s" onclick="addLocalFriend()">Добавить</button></div>
       <div id="astra-friends" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">💤 СНЫ АСТРЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> СНЫ АСТРЫ</div>
       <div id="astra-dream" class="world-note">После отдыха Астра может рассказать сон.</div>
       <button class="btn btn-s" style="width:100%" onclick="generateAstraDream()">Вспомнить сон</button>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🎭 ХАРАКТЕР АСТРЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ХАРАКТЕР АСТРЫ</div>
       <div id="astra-traits" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px">🎉 СОБЫТИЕ СЕЗОНА</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> СОБЫТИЕ СЕЗОНА</div>
       <div id="astra-season-event" class="world-note"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🎂 ДЕНЬ РОЖДЕНИЯ ПИТОМЦА</div>
+      <div class="feature-title"> ДЕНЬ РОЖДЕНИЯ ПИТОМЦА</div>
       <div id="pet-birthday-info" class="world-note">Скоро праздник!</div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🎁 ЛЮБИМЫЕ ПОДАРКИ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">У каждого питомца есть любимая вкусняшка. Попробуй угадать!</p>
+      <div class="feature-title"> ЛЮБИМЫЕ ПОДАРКИ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">У каждого питомца есть любимая вкусняшка, Попробуй угадать!</p>
       <div class="astra-extra-grid">
-        <button class="btn btn-s" onclick="givePetGift('🍓')">🍓 Клубничка</button>
-        <button class="btn btn-s" onclick="givePetGift('🍪')">🍪 Печенье</button>
-        <button class="btn btn-s" onclick="givePetGift('🌸')">🌸 Цветочек</button>
+        <button class="btn btn-s" onclick="givePetGift('')"> Клубничка</button>
+        <button class="btn btn-s" onclick="givePetGift('')"> Печенье</button>
+        <button class="btn btn-s" onclick="givePetGift('')"> Цветочек</button>
         <button class="btn btn-s" onclick="givePetGift('⭐')">⭐ Звёздочка</button>
       </div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">📸 ФОТОАЛЬБОМ ПИТОМЦЕВ</div>
+      <div class="feature-title"> ФОТОАЛЬБОМ ПИТОМЦЕВ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Сохраняй портреты питомца в его текущем образе.</p>
-      <button class="btn btn-s" style="width:100%;margin-bottom:8px" onclick="savePetPhoto()">📸 Сохранить портрет</button>
+      <button class="btn btn-s" style="width:100%;margin-bottom:8px" onclick="savePetPhoto()"> Сохранить портрет</button>
       <div id="pet-photo-album" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">📖 ДНЕВНИК АСТРЫ</div>
+      <div class="feature-title"> ДНЕВНИК АСТРЫ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты.</p>
       <div id="astra-diary"></div>
     </div>
   </div>
   <div id="t-gacha" class="tab">
     <div class="card gacha-card">
-      <div class="rarity-badge" id="g-rar">5★ ЛЕГЕНДАРНЫЙ</div>
+      <div class="rarity-badge" id="g-rar">5 ЛЕГЕНДАРНЫЙ</div>
       <div class="gacha-img-box"><img id="g-img" src="Луни.jpg" onerror="this.src='Астра.jpg'" alt="Герой"></div>
       <h2 id="g-name" style="font-size:20px;margin-bottom:4px;">Луни</h2>
-      <p id="g-desc" style="color:var(--gold);font-size:12px;min-height:16px;">🌟 Доступно 3 бесплатные карточки!</p>
-      <button class="btn" id="spin-btn" onclick="spin()">🎰 Испытать удачу (3/3)</button>
+      <p id="g-desc" style="color:var(--gold);font-size:12px;min-height:16px;"> Доступно 3 бесплатные карточки!</p>
+      <button class="btn" id="spin-btn" onclick="spin()"> Испытать удачу (3/3)</button>
       <p id="spin-timer" style="color:var(--muted);font-size:11px;margin-top:6px;">Обновляется каждые 2 часа</p>
     </div>
-    <div class="stats-bar" id="g-stats">1★: 0 | 3★: 1 | 5★: 2 | 6★: 0 | ⭐ 410</div>
+    <div class="stats-bar" id="g-stats">1: 0 | 3: 1 | 5: 2 | 6: 0 | ⭐ 410</div>
 
     <div class="card">
-      <div class="title">⚒️ АЛТАРЬ СЛИЯНИЯ ПОВТОРОК</div>
-      <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px;">За каждый повтор даётся +1 осколок. Объедини 3 осколка в редкую награду!</p>
-      <div style="text-align:center;font-size:13px;margin-bottom:8px;">✨ Твои осколки: <b id="shards-cnt" style="color:var(--gold)">0</b> / 3</div>
-      <button class="btn" id="craft-btn" style="background:linear-gradient(90deg,#f59e0b,#d97706)" onclick="craftHero()">⚒️ Объединить 3 осколка (+120 ⭐ / герой)</button>
+      <div class="title">️ АЛТАРЬ СЛИЯНИЯ ПОВТОРОК</div>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px;">За каждый повтор даётся +1 осколок, Объедини 3 осколка в редкую награду!</p>
+      <div style="text-align:center;font-size:13px;margin-bottom:8px;"> Твои осколки: <b id="shards-cnt" style="color:var(--gold)">0</b> / 3</div>
+      <button class="btn" id="craft-btn" style="background:linear-gradient(90deg,#f59e0b,#d97706)" onclick="craftHero()">️ Объединить 3 осколка (+120 ⭐ / герой)</button>
     </div>
 
     <div class="card">
-      <div class="title">📜 ИСТОРИЯ ВЫПАДЕНИЙ</div>
+      <div class="title"> ИСТОРИЯ ВЫПАДЕНИЙ</div>
       <div id="gacha-hist" style="font-size:12px;color:var(--muted);text-align:center;">Пока пусто — сделай крутку!</div>
     </div>
   </div>
 
   <div id="t-pvp" class="tab">
     <div class="card" style="border:1.5px solid var(--pink)">
-      <div class="title">💘 ШИПОМЁТ — СЛУЧАЙНАЯ ПАРА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Найди случайного игрока, узнай вашу совместимость и заходи в общую комнату — можно общаться и угарать 😭</p>
-      <button class="btn" id="ship-find-btn" style="width:100%" onclick="findRandomShip()">🎲 Найти мне пару</button>
-      <button class="btn btn-s" id="ship-optout-btn" style="width:100%;margin-top:7px" onclick="toggleShipOptOut()">🚫 Не добавлять меня в шипы: выкл.</button>
-      <div id="ship-room-list" style="margin-top:10px"><p style="font-size:11px;color:var(--muted);text-align:center">Твои шип-комнаты появятся здесь 💗</p></div>
+      <div class="title"> ШИПОМЁТ — СЛУЧАЙНАЯ ПАРА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Найди случайного игрока, узнай вашу совместимость и заходи в общую комнату — можно общаться и угарать </p>
+      <button class="btn" id="ship-find-btn" style="width:100%" onclick="findRandomShip()"> Найти мне пару</button>
+      <button class="btn btn-s" id="ship-optout-btn" style="width:100%;margin-top:7px" onclick="toggleShipOptOut()"> Не добавлять меня в шипы: выкл.</button>
+      <div id="ship-room-list" style="margin-top:10px"><p style="font-size:11px;color:var(--muted);text-align:center">Твои шип-комнаты появятся здесь </p></div>
       <div id="ship-room-view" style="display:none;margin-top:12px">
         <div class="item" style="display:block">
-          <div id="ship-room-title" style="font-weight:bold;text-align:center;color:var(--pink)">💞 Ваша пара</div>
+          <div id="ship-room-title" style="font-weight:bold;text-align:center;color:var(--pink)"> Ваша пара</div>
           <div id="ship-room-avatars"></div>
           <div id="ship-room-score" style="font-size:18px;font-weight:bold;text-align:center;color:var(--gold);margin:8px 0"></div>
           <div id="ship-room-joke" style="font-size:11px;text-align:center;color:var(--muted)"></div>
         </div>
         <div class="chat-box" id="ship-chat-box" style="min-height:150px;max-height:240px">Загрузка переписки...</div>
         <div class="bet-row" style="margin-bottom:5px">
-          <input type="text" id="ship-chat-inp" class="inp" maxlength="180" placeholder="Напиши что-нибудь смешное 😭">
-          <button class="btn btn-s" onclick="sendShipMessage()">➤</button>
+          <input type="text" id="ship-chat-inp" class="inp" maxlength="180" placeholder="Напиши что-нибудь смешное ">
+          <button class="btn btn-s" onclick="sendShipMessage()"></button>
         </div>
-        <p style="font-size:10px;color:var(--muted);text-align:center">Не отправляй личные данные. Общайся уважительно 💗</p>
+        <p style="font-size:10px;color:var(--muted);text-align:center">Не отправляй личные данные, Общайся уважительно </p>
         <button class="btn btn-s" style="width:100%" onclick="closeShipRoom()">← К моим шипам</button>
       </div>
     </div>
     <div class="card">
-      <div class="title">💣 СУНДУКИ С ЛОВУШКОЙ (PVP)</div>
+      <div class="title"> СУНДУКИ С ЛОВУШКОЙ (PVP)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Спрячь бомбу в один из 3 сундуков или разминируй чужой!</p>
       <div class="bet-row">
         <input type="number" id="bet" class="inp" value="30" min="10" placeholder="Ставка ⭐ (мин. 10)">
-        <button class="btn btn-s" style="background:var(--pink)" onclick="startHideBomb()">💣 Спрятать бомбу</button>
+        <button class="btn btn-s" style="background:var(--pink)" onclick="startHideBomb()"> Спрятать бомбу</button>
       </div>
       <div id="chest-arena" style="display:none;background:var(--card2);padding:14px;border-radius:16px;margin-bottom:12px;text-align:center;border:1.5px solid var(--gold);">
         <div id="chest-title" style="font-weight:bold;font-size:13px;color:var(--gold);margin-bottom:10px;">Выбери сундук:</div>
         <div style="display:flex;justify-content:center;gap:12px;">
-          <button onclick="pickChest(0)" id="ch-0" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;">📦</button>
-          <button onclick="pickChest(1)" id="ch-1" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;">📦</button>
-          <button onclick="pickChest(2)" id="ch-2" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;">📦</button>
+          <button onclick="pickChest(0)" id="ch-0" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;"></button>
+          <button onclick="pickChest(1)" id="ch-1" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;"></button>
+          <button onclick="pickChest(2)" id="ch-2" style="font-size:36px;background:var(--card);border:2px solid rgba(255,255,255,0.15);border-radius:14px;padding:12px 16px;cursor:pointer;"></button>
         </div>
         <button onclick="cancelChest()" style="background:none;border:none;color:var(--muted);font-size:11px;margin-top:10px;cursor:pointer;">Отмена</button>
       </div>
@@ -490,7 +490,7 @@
     </div>
 
     <div class="card">
-      <div class="title">🎰 АВТОМАТ УДАЧИ (СЛОТ 777)</div>
+      <div class="title"> АВТОМАТ УДАЧИ (СЛОТ 777)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);">3 одинаковых героя = Джекпот ×5! (Ставка 20 ⭐)</p>
       <div class="slot-box">
         <div class="slot-reel"><img id="sl-0" src="Луни.jpg"></div>
@@ -498,25 +498,25 @@
         <div class="slot-reel"><img id="sl-2" src="Кэйл.jpg"></div>
       </div>
       <p id="slot-res" style="text-align:center;font-size:12px;color:var(--gold);min-height:16px;"></p>
-      <button class="btn" id="slot-btn" onclick="playSlot()">🎰 Крутить слот (20 ⭐)</button>
+      <button class="btn" id="slot-btn" onclick="playSlot()"> Крутить слот (20 ⭐)</button>
     </div>
 
     <div class="card">
-      <div class="title">💬 ЖИВОЙ ЧАТ АРЕНЫ</div>
+      <div class="title"> ЖИВОЙ ЧАТ АРЕНЫ</div>
       <div class="chat-box" id="chat-box">Загрузка сообщений...</div>
       <div class="bet-row" style="margin-bottom:0;">
         <input type="text" id="chat-inp" class="inp" maxlength="70" placeholder="Написать игрокам...">
-        <button class="btn btn-s" onclick="sendChat()">➤</button>
+        <button class="btn btn-s" onclick="sendChat()"></button>
       </div>
     </div>
   </div>
   <div id="t-fish" class="tab">
     <div class="card">
-      <div class="title">🐠 АКВАРИУМ ГЕРОЕВ</div>
+      <div class="title"> АКВАРИУМ ГЕРОЕВ</div>
       <div class="hunger-box">
         <div style="display:flex;justify-content:space-between;font-size:11px;">
-          <span>🍤 Сытость рыбок: <b id="hunger-txt">100%</b></span>
-          <span style="color:var(--gold)" id="fish-champ">🏆 Чемпион: Микаэль</span>
+          <span> Сытость рыбок: <b id="hunger-txt">100%</b></span>
+          <span style="color:var(--gold)" id="fish-champ"> Чемпион: Микаэль</span>
         </div>
         <div class="hunger-bar"><div class="hunger-fill" id="hunger-fill" style="width:100%"></div></div>
       </div>
@@ -527,11 +527,11 @@
         <div id="aqua-list"></div>
         <div class="sand"></div>
       </div>
-      <button class="btn" id="feed-btn" onclick="dropFood()">🍤 Покормить рыбок (+<span id="food-rew">5</span> ⭐)</button>
+      <button class="btn" id="feed-btn" onclick="dropFood()"> Покормить рыбок (+<span id="food-rew">5</span> ⭐)</button>
     </div>
 
     <div class="card">
-      <div class="title">🏡 ОБУСТРОЙСТВО АКВАРИУМА</div>
+      <div class="title"> ОБУСТРОЙСТВО АКВАРИУМА</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px;">Купи декор — он появится на дне и замедлит голод рыбок!</p>
       <div id="decor-shop"></div>
     </div>
@@ -539,47 +539,47 @@
 
   <div id="t-top" class="tab">
     <div class="card">
-      <div class="title">🏆 ТОП РЕАЛЬНЫХ ИГРОКОВ</div>
+      <div class="title"> ТОП РЕАЛЬНЫХ ИГРОКОВ</div>
       <div id="top-list"></div>
     </div>
     <div class="card" style="text-align:center;">
-      <div class="title">👑 ПУТЬ К 1-МУ МЕСТУ</div>
+      <div class="title"> ПУТЬ К 1-МУ МЕСТУ</div>
       <p id="top-gap" style="font-size:12px;color:var(--gold);">Загрузка статистики лидера...</p>
     </div>
   </div>
 
   <div id="t-staff" class="tab">
     <div class="card">
-      <div class="title">👑 АДМИНЫ И СОЗДАТЕЛИ</div>
+      <div class="title"> АДМИНЫ И СОЗДАТЕЛИ</div>
       <div class="item" style="align-items:center;">
         <div style="display:flex;align-items:center;">
-          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);">👑</div>
+          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);"></div>
           <div><div style="font-weight:bold;font-size:13px;">Создатель GachaStar</div><div style="font-size:11px;color:var(--gold);">@snickersJ1</div></div>
         </div>
         <b style="color:var(--gold);">Создатель</b>
       </div> 
       <div class="item" style="align-items:center;">
         <div style="display:flex;align-items:center;">
-          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);">🛡️</div>
+          <div class="top-ava" style="display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--card2);">️</div>
           <div><div style="font-weight:bold;font-size:13px;">Администратор</div><div style="font-size:11px;color:var(--gold);">@vitsii10</div></div>
         </div>
         <b style="color:var(--gold);">Админ</b>
       </div>
       <div id="admin-tools" style="display:none;margin-top:12px;padding:12px;border:1px solid var(--gold);border-radius:13px;background:var(--card2);">
-        <div style="font-weight:bold;text-align:center;color:var(--gold);">🛡️ СЕКРЕТНЫЙ АДМИНСКИЙ УГОЛОК</div>
+        <div style="font-weight:bold;text-align:center;color:var(--gold);">️ СЕКРЕТНЫЙ АДМИНСКИЙ УГОЛОК</div>
         <p style="font-size:11px;text-align:center;color:var(--muted);margin:7px 0;">Ежедневный сюрприз только для администратора.</p>
-        <button class="btn" id="admin-gift-btn" onclick="claimAdminGift()">🎁 Забрать ежедневный сюрприз</button>
+        <button class="btn" id="admin-gift-btn" onclick="claimAdminGift()"> Забрать ежедневный сюрприз</button>
         <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:12px;">
-          <div style="font-weight:bold;text-align:center;color:var(--gold);margin-bottom:8px;">✨ ОСОБЫЕ ПРИВИЛЕГИИ КОМАНДЫ</div>
-          <button class="btn btn-s" id="admin-invisible-btn" onclick="toggleAdminInvisible()">🕵️ Включить невидимку</button>
-          <button class="btn btn-s" id="admin-frame-btn" onclick="toggleAdminFrame()">👑 Включить особый титул и рамку</button>
-          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;">📢 Объявление всем игрокам</div>
+          <div style="font-weight:bold;text-align:center;color:var(--gold);margin-bottom:8px;"> ОСОБЫЕ ПРИВИЛЕГИИ КОМАНДЫ</div>
+          <button class="btn btn-s" id="admin-invisible-btn" onclick="toggleAdminInvisible()">️ Включить невидимку</button>
+          <button class="btn btn-s" id="admin-frame-btn" onclick="toggleAdminFrame()"> Включить особый титул и рамку</button>
+          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;"> Объявление всем игрокам</div>
           <textarea id="admin-announcement-input" maxlength="220" placeholder="Напиши новость для всех игроков..." style="width:100%;min-height:65px;box-sizing:border-box;"></textarea>
-          <button class="btn btn-s" onclick="publishAdminAnnouncement()">📣 Опубликовать объявление</button>
-          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;">🎭 Секретное событие</div>
+          <button class="btn btn-s" onclick="publishAdminAnnouncement()"> Опубликовать объявление</button>
+          <div style="font-size:11px;font-weight:bold;margin:12px 0 5px;"> Секретное событие</div>
           <input id="admin-event-title" maxlength="50" placeholder="Название события" style="width:100%;box-sizing:border-box;margin-bottom:6px;">
           <textarea id="admin-event-text" maxlength="220" placeholder="Описание события для игроков..." style="width:100%;min-height:60px;box-sizing:border-box;"></textarea>
-          <button class="btn btn-s" onclick="publishAdminEvent()">🌟 Запустить событие на 24 часа</button>
+          <button class="btn btn-s" onclick="publishAdminEvent()"> Запустить событие на 24 часа</button>
           <p style="font-size:10px;color:var(--muted);text-align:center;margin:8px 0 0;">Объявления и события увидят игроки при открытии вкладки «Мир».</p>
         </div>
         <p id="admin-gift-note" style="font-size:10px;text-align:center;color:var(--muted);margin:7px 0 0;">Награда: +25 ⭐</p>
@@ -590,7 +590,7 @@
 
   <div id="t-quest" class="tab">
     <div class="card">
-      <div class="title">🎯 ЕЖЕДНЕВНЫЕ КВЕСТЫ</div>
+      <div class="title"> ЕЖЕДНЕВНЫЕ КВЕСТЫ</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Выполняй задания и забирай бонусные звёзды!</p>
       <div id="quest-list"></div>
     </div>
@@ -599,7 +599,7 @@
 
   <div id="t-world" class="tab">
     <div class="card" id="community-updates">
-      <div class="title">📡 НОВОСТИ КОМАНДЫ</div>
+      <div class="title"> НОВОСТИ КОМАНДЫ</div>
       <div id="community-announcement" style="font-size:12px;color:var(--muted);text-align:center;">Пока нет новых объявлений.</div>
       <div id="community-secret-event" style="display:none;margin-top:10px;padding:10px;border:1px solid var(--gold);border-radius:12px;background:var(--card2);">
         <div style="font-weight:bold;color:var(--gold);" id="community-event-title"></div>
@@ -608,46 +608,46 @@
       </div>
     </div>
     <div class="card">
-      <div class="title">🌌 МИР GACHASTAR</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;">Здесь каждый день что-нибудь происходит. Исследуй, собирай и открывай секреты!</p>
+      <div class="title"> МИР GACHASTAR</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;">Здесь каждый день что-нибудь происходит, Исследуй, собирай и открывай секреты!</p>
       <div class="world-event">
-        <div style="font-size:13px;color:var(--gold);font-weight:bold;" id="world-event-title">✨ Событие дня</div>
+        <div style="font-size:13px;color:var(--gold);font-weight:bold;" id="world-event-title"> Событие дня</div>
         <p id="world-event-text" style="font-size:12px;margin:7px 0;line-height:1.4;"></p>
         <button class="btn btn-s" id="world-event-btn" onclick="claimWorldEvent()">Забрать награду</button>
       </div>
     </div>
     <div class="card">
-      <div class="title">🏡 ТВОЙ УГОЛОК</div>
+      <div class="title"> ТВОЙ УГОЛОК</div>
       <div class="world-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">GACHASTAR HOME</div><div class="room-furniture" id="world-room-items"><div class="room-piece room-plant"> </div></div><div class="world-floor"></div></div>
       <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Покупай предметы за звёзды — они останутся у тебя.</p>
       <div id="world-room-shop"></div>
     </div>
     <div class="card">
-      <div class="title">🎯 ЗАДАНИЯ МИРА</div>
+      <div class="title"> ЗАДАНИЯ МИРА</div>
       <div id="world-quests"></div>
     </div>
     <div class="card">
-      <div class="title">🔎 ПОИСК СЕКРЕТНОЙ ЗВЕЗДЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;">Каждый день одна из трёх коробочек прячет звезду. Попробуй найти её!</p>
+      <div class="title"> ПОИСК СЕКРЕТНОЙ ЗВЕЗДЫ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;">Каждый день одна из трёх коробочек прячет звезду, Попробуй найти её!</p>
       <div class="world-find">
-        <button onclick="pickWorldBox(0)" id="world-box-0">🎁</button>
-        <button onclick="pickWorldBox(1)" id="world-box-1">🎁</button>
-        <button onclick="pickWorldBox(2)" id="world-box-2">🎁</button>
+        <button onclick="pickWorldBox(0)" id="world-box-0"></button>
+        <button onclick="pickWorldBox(1)" id="world-box-1"></button>
+        <button onclick="pickWorldBox(2)" id="world-box-2"></button>
       </div>
       <p id="world-find-status" style="font-size:11px;color:var(--gold);text-align:center;">Попытка обновится завтра.</p>
     </div>
     <div class="card">
-      <div class="title">💌 ТАЙНАЯ ЗАПИСКА</div>
+      <div class="title"> ТАЙНАЯ ЗАПИСКА</div>
       <div class="world-note" id="world-note">Кажется, кто-то оставил тебе записку...</div>
       <button class="btn btn-s" style="width:100%" onclick="revealWorldNote()">Прочитать записку</button>
     </div>
     <div class="card">
-      <div class="title">💬 ПОБОЛТАТЬ С ПЕРСОНАЖЕМ</div>
+      <div class="title"> ПОБОЛТАТЬ С ПЕРСОНАЖЕМ</div>
       <select id="world-character" class="inp" style="width:100%;margin-bottom:6px;"></select>
       <div class="world-chat-log" id="world-chat-log"><div class="world-chat-line">Выбери героя и напиши ему что-нибудь!</div></div>
       <div class="bet-row" style="margin-bottom:0;">
         <input id="world-chat-input" class="inp" maxlength="180" placeholder="Написать персонажу..." onkeydown="if(event.key==='Enter')sendWorldChat()">
-        <button class="btn btn-s" onclick="sendWorldChat()">➤</button>
+        <button class="btn btn-s" onclick="sendWorldChat()"></button>
       </div>
       <p style="font-size:10px;color:var(--muted);margin-top:6px;">Сейчас это игровые заготовленные ответы, не настоящий ИИ.</p>
     </div>
@@ -655,74 +655,74 @@
 
   <div id="t-activity" class="tab">
     <div class="card">
-      <div class="title">🎮 ИГРЫ И АКТИВНОСТИ</div>
+      <div class="title"> ИГРЫ И АКТИВНОСТИ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Все игровые режимы собраны в одном месте.</p>
       <div class="hub-grid">
-        <button class="hub-btn" onclick="go('pvp')"><span>💣</span><b>PvP-битва</b><small>Сундуки и ловушки</small></button>
-        <button class="hub-btn" onclick="go('pvp')"><span>💘</span><b>Шипомёт</b><small>Случайная пара и общий чат 😭</small></button>
-        <button class="hub-btn" onclick="go('fish')"><span>🐠</span><b>Аквариум</b><small>Корми рыбок и собирай ⭐</small></button>
-        <button class="hub-btn" onclick="go('quest')"><span>🎯</span><b>Квесты</b><small>Ежедневные задания</small></button>
+        <button class="hub-btn" onclick="go('pvp')"><span></span><b>PvP-битва</b><small>Сундуки и ловушки</small></button>
+        <button class="hub-btn" onclick="go('pvp')"><span></span><b>Шипомёт</b><small>Случайная пара и общий чат </small></button>
+        <button class="hub-btn" onclick="go('fish')"><span></span><b>Аквариум</b><small>Корми рыбок и собирай ⭐</small></button>
+        <button class="hub-btn" onclick="go('quest')"><span></span><b>Квесты</b><small>Ежедневные задания</small></button>
       </div>
     </div>
   </div>
 
   <div id="t-more" class="tab">
     <div class="card">
-      <div class="title">☰ ДОПОЛНИТЕЛЬНО</div>
+      <div class="title"> ДОПОЛНИТЕЛЬНО</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Статистика и настройки проекта.</p>
       <div class="hub-grid">
-        <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
-        <button class="hub-btn" onclick="go('staff')"><span>👑</span><b>Админы и создатели</b><small>Команда GachaStar</small></button>
-        <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
+        <button class="hub-btn" onclick="go('top')"><span></span><b>Рейтинг</b><small>Лучшие игроки</small></button>
+        <button class="hub-btn" onclick="go('staff')"><span></span><b>Админы и создатели</b><small>Команда GachaStar</small></button>
+        <button class="hub-btn" onclick="go('shop')"><span>️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
       </div>
     </div>
 
     <div class="feature-card" id="gachastar-support">
-      <div class="feature-title">💜 ПОДДЕРЖАТЬ GACHASTAR ⭐</div>
+      <div class="feature-title"> ПОДДЕРЖАТЬ GACHASTAR ⭐</div>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin:0 0 12px">
         Хочешь поддержать проект? Можешь отправить подарок автору прямо через Telegram.
         Никаких платежей на сайте GachaStar — подарок оформляется средствами Telegram.
       </p>
-      <div style="text-align:center;font-size:30px;margin:8px 0">🎁 ⭐ 💜</div>
+      <div style="text-align:center;font-size:30px;margin:8px 0"> ⭐ </div>
       <a class="btn" href="https://t.me/vitsii10" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;width:100%">
-        🎁 Отправить подарок @vitsii10
+         Отправить подарок @vitsii10
       </a>
       <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:9px">
-        Telegram откроет профиль получателя. Доступность подарков и их стоимость определяет Telegram.
+        Telegram откроет профиль получателя, Доступность подарков и их стоимость определяет Telegram.
       </p>
     </div>
 
-        <div class="card"><div class="title">✨ НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
+        <div class="card"><div class="title"> НАГРАДЫ И ПРОФИЛЬ</div><p style="font-size:11px;color:var(--muted);text-align:center">Достижения, подарки, ежедневные награды и оформление.</p></div>
     <div class="card">
-      <div class="title">🏅 ДОСТИЖЕНИЯ</div>
+      <div class="title"> ДОСТИЖЕНИЯ</div>
       <div class="badge-grid" id="badges-list"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">📬 ПОЧТОВЫЙ ЯЩИК</div>
+      <div class="feature-title"> ПОЧТОВЫЙ ЯЩИК</div>
       <div id="mailbox-list"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🗓️ КАЛЕНДАРЬ ВХОДА</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду. На 7-й день — большой подарок!</p>
+      <div class="feature-title">️ КАЛЕНДАРЬ ВХОДА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Заходи каждый день и забирай награду, На 7-й день — большой подарок!</p>
       <div class="calendar-grid" id="login-calendar"></div>
       <div id="login-streak" style="text-align:center;color:var(--gold);font-size:12px;margin:6px 0">Серия: 0 дней</div>
       <button class="btn btn-s" id="login-claim-btn" style="width:100%" onclick="claimLoginReward()">Забрать награду</button>
     </div>
     <div class="feature-card">
-      <div class="feature-title">🎨 ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды. Выбранное оформление увидят в твоём профиле.</p>
+      <div class="feature-title"> ОФОРМЛЕНИЕ ПРОФИЛЯ</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px">Покупай рамки и фоны за звёзды, Выбранное оформление увидят в твоём профиле.</p>
       <div class="cosmetic-grid" id="cosmetic-shop"></div>
     </div>
     <div class="card" style="margin-top:16px">
-      <button class="hub-btn" style="width:100%;min-height:74px" onclick="go('astra')"><span>🐾</span><b>Астра</b></button>
+      <button class="hub-btn" style="width:100%;min-height:74px" onclick="go('astra')"><span></span><b>Астра</b></button>
     </div>
   </div>
 
   <div id="t-shop" class="tab">
     <div class="card">
-      <div class="title">🛍️ МАГАЗИН ЗВЁЗД</div>
+      <div class="title">️ МАГАЗИН ЗВЁЗД</div>
       <div class="item">
-        <div><b>🎨 Сменить тему фона</b><br><span style="font-size:11px;color:var(--muted)">Переключает цвета интерфейса</span></div>
+        <div><b> Сменить тему фона</b><br><span style="font-size:11px;color:var(--muted)">Переключает цвета интерфейса</span></div>
         <button class="btn btn-s" style="background:var(--purple)" onclick="changeTheme()">Сменить</button>
       </div>
       <div class="item">
@@ -730,43 +730,43 @@
         <button class="btn btn-s" onclick="buy('skip',450)">450 ⭐</button>
       </div>
       <div class="item">
-        <div><b>🍤 Улучшить корм (Ур. <span id="f-lvl">1</span>/5)</b><br><span style="font-size:11px;color:var(--muted)">+2 ⭐ к награде за кормление</span></div>
+        <div><b> Улучшить корм (Ур. <span id="f-lvl">1</span>/5)</b><br><span style="font-size:11px;color:var(--muted)">+2 ⭐ к награде за кормление</span></div>
         <button class="btn btn-s" id="f-upg-btn" onclick="buy('food',0)">100 ⭐</button>
       </div>
       <div class="item">
-        <div><b>⚡ Сила бойца +20</b><br><span style="font-size:11px;color:var(--muted)">Усиливает выбранного героя</span></div>
+        <div><b> Сила бойца +20</b><br><span style="font-size:11px;color:var(--muted)">Усиливает выбранного героя</span></div>
         <button class="btn btn-s" onclick="buy('pow',50)">50 ⭐</button>
       </div>
       <div class="item">
-        <div><b>🎁 Новый герой</b><br><span style="font-size:11px;color:var(--muted)">Открывает закрытого персонажа</span></div>
+        <div><b> Новый герой</b><br><span style="font-size:11px;color:var(--muted)">Открывает закрытого персонажа</span></div>
         <button class="btn btn-s" onclick="buy('new',120)">120 ⭐</button>
       </div>
       <div class="item">
-        <div><b>👑 Титул «Легенда Гачи»</b><br><span style="font-size:11px;color:var(--muted)">Уникальный статус в профиле</span></div>
+        <div><b> Титул «Легенда Гачи»</b><br><span style="font-size:11px;color:var(--muted)">Уникальный статус в профиле</span></div>
         <button class="btn btn-s" onclick="buy('tit',200)">200 ⭐</button>
       </div>
       <div class="item">
-        <div><b>🛡️ Щит от поражения в PvP</b><br><span style="font-size:11px;color:var(--muted)">Спасёт ставку при 1 проигрыше</span></div>
+        <div><b>️ Щит от поражения в PvP</b><br><span style="font-size:11px;color:var(--muted)">Спасёт ставку при 1 проигрыше</span></div>
         <button class="btn btn-s" onclick="buy('shield',90)">90 ⭐</button>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="title">✨ ОСОБЫЕ ПОКУПКИ</div>
-      <p style="font-size:11px;color:var(--muted)">Титулы, эффекты, значки, подарки питомцу и редкие наборы. Купленное можно выбирать повторно без оплаты.</p>
-      <div class="feature-title">👑 ТИТУЛЫ</div><div id="shop-titles" class="cosmetic-grid"></div>
-      <div class="feature-title">🌟 ЭФФЕКТЫ ПРОФИЛЯ</div><div id="shop-effects" class="cosmetic-grid"></div>
-      <div class="feature-title">🏷️ ЗНАЧКИ</div><div id="shop-badges" class="cosmetic-grid"></div>
-      <div class="feature-title">🎁 ПОДАРКИ АСТРЕ</div><div id="shop-pet-gifts" class="cosmetic-grid"></div>
-      <div class="feature-title">💎 РЕДКИЕ НАБОРЫ</div><div id="shop-bundles" class="cosmetic-grid"></div>
+      <div class="title"> ОСОБЫЕ ПОКУПКИ</div>
+      <p style="font-size:11px;color:var(--muted)">Титулы, эффекты, значки, подарки питомцу и редкие наборы, Купленное можно выбирать повторно без оплаты.</p>
+      <div class="feature-title"> ТИТУЛЫ</div><div id="shop-titles" class="cosmetic-grid"></div>
+      <div class="feature-title"> ЭФФЕКТЫ ПРОФИЛЯ</div><div id="shop-effects" class="cosmetic-grid"></div>
+      <div class="feature-title">️ ЗНАЧКИ</div><div id="shop-badges" class="cosmetic-grid"></div>
+      <div class="feature-title"> ПОДАРКИ АСТРЕ</div><div id="shop-pet-gifts" class="cosmetic-grid"></div>
+      <div class="feature-title"> РЕДКИЕ НАБОРЫ</div><div id="shop-bundles" class="cosmetic-grid"></div>
     </div>
   </div>
 
   <nav class="nav">
-    <button class="active" data-tab="prof" onclick="go('prof',this)"><span>👤</span>Профиль</button>
-    <button data-tab="gacha" onclick="go('gacha',this)"><span>🎰</span>Гача</button>
-    <button data-tab="world" onclick="go('world',this)"><span>🌌</span>Мир</button>
-    <button data-tab="activity" onclick="go('activity',this)"><span>🎮</span>Игры</button>
-    <button data-tab="more" onclick="go('more',this)"><span>☰</span>Ещё</button>
+    <button class="active" data-tab="prof" onclick="go('prof',this)"><span></span>Профиль</button>
+    <button data-tab="gacha" onclick="go('gacha',this)"><span></span>Гача</button>
+    <button data-tab="world" onclick="go('world',this)"><span></span>Мир</button>
+    <button data-tab="activity" onclick="go('activity',this)"><span></span>Игры</button>
+    <button data-tab="more" onclick="go('more',this)"><span></span>Ещё</button>
   </nav>
 <script>
   const DB = "https://gachastar-2ffe2-default-rtdb.firebaseio.com"; 
@@ -780,23 +780,23 @@
   const DEFAULT_NAME = TELEGRAM_NAME;
 
   const HEROES = [
-    { id: "luni", n: "Луни", img: "Луни.jpg", p: 260, rar: "5★ ЛЕГЕНДАРНЫЙ", reward: 150 },
-    { id: "kiki", n: "Кики", img: "Кики.jpg", p: 185, rar: "3★ РЕДКИЙ", reward: 40 },
-    { id: "mik", n: "Микаэль", img: "Микаэль.jpg", p: 210, rar: "3★ РЕДКИЙ", reward: 50 },
-    { id: "noa", n: "Ноа", img: "Ноа.jpg", p: 230, rar: "3★ РЕДКИЙ", reward: 50 },
-    { id: "kail", n: "Кэйл", img: "Кэйл.jpg", p: 290, rar: "5★ ЛЕГЕНДАРНЫЙ", reward: 120 },
-    { id: "niks", n: "Никс", img: "Никс.jpg", p: 240, rar: "5★ ЛЕГЕНДАРНЫЙ", reward: 100 },
-    { id: "ast", n: "Астра", img: "Астра.jpg", p: 310, rar: "6★ МИФИЧЕСКИЙ", reward: 200 },
-    { id: "tian", n: "Тянь и Деон", img: "Тянь и Деон.jpg", p: 330, rar: "6★ МИФИЧЕСКИЙ", reward: 220 },
-    { id: "endry", n: "Эндрю", img: "Эндрю.jpg", p: 250, rar: "5★ ЛЕГЕНДАРНЫЙ", reward: 110 },
-    { id: "yui", n: "Юи", img: "Юи.jpg", p: 220, rar: "3★ РЕДКИЙ", reward: 45 }
+    { id: "luni", n: "Луни", img: "Луни.jpg", p: 260, rar: "5 ЛЕГЕНДАРНЫЙ", reward: 150 },
+    { id: "kiki", n: "Кики", img: "Кики.jpg", p: 185, rar: "3 РЕДКИЙ", reward: 40 },
+    { id: "mik", n: "Микаэль", img: "Микаэль.jpg", p: 210, rar: "3 РЕДКИЙ", reward: 50 },
+    { id: "noa", n: "Ноа", img: "Ноа.jpg", p: 230, rar: "3 РЕДКИЙ", reward: 50 },
+    { id: "kail", n: "Кэйл", img: "Кэйл.jpg", p: 290, rar: "5 ЛЕГЕНДАРНЫЙ", reward: 120 },
+    { id: "niks", n: "Никс", img: "Никс.jpg", p: 240, rar: "5 ЛЕГЕНДАРНЫЙ", reward: 100 },
+    { id: "ast", n: "Астра", img: "Астра.jpg", p: 310, rar: "6 МИФИЧЕСКИЙ", reward: 200 },
+    { id: "tian", n: "Тянь и Деон", img: "Тянь и Деон.jpg", p: 330, rar: "6 МИФИЧЕСКИЙ", reward: 220 },
+    { id: "endry", n: "Эндрю", img: "Эндрю.jpg", p: 250, rar: "5 ЛЕГЕНДАРНЫЙ", reward: 110 },
+    { id: "yui", n: "Юи", img: "Юи.jpg", p: 220, rar: "3 РЕДКИЙ", reward: 45 }
   ];
 
   const DECORS = [
-    { id: "weed", n: "Водоросли", ico: "🌿", price: 60, left: "8%" },
-    { id: "coral", n: "Кораллы", ico: "🪸", price: 110, left: "32%" },
-    { id: "chest", n: "Сундук сокровищ", ico: "💰", price: 180, left: "58%" },
-    { id: "castle", n: "Подводный замок", ico: "🏰", price: 260, left: "80%" }
+    { id: "weed", n: "Водоросли", ico: "", price: 60, left: "8%" },
+    { id: "coral", n: "Кораллы", ico: "", price: 110, left: "32%" },
+    { id: "chest", n: "Сундук сокровищ", ico: "", price: 180, left: "58%" },
+    { id: "castle", n: "Подводный замок", ico: "", price: 260, left: "80%" }
   ];
 
   const THEMES = [
@@ -820,7 +820,7 @@
     shipOptOut: raw.shipOptOut === true,
     adminFrame: Boolean(raw.adminFrame),
     customAva: raw.customAva || "",
-    tit: raw.tit || "Повелитель Гачи 👑",
+    tit: raw.tit || "Повелитель Гачи ",
     wins: Number(raw.wins) || 0,
     losses: Number(raw.losses) || 0,
     shield: Boolean(raw.shield),
@@ -829,7 +829,7 @@
     refClaimed: Boolean(raw.refClaimed),
     shards: Number(raw.shards) || 0,
     hist: Array.isArray(raw.hist) ? raw.hist : [],
-    counts: raw.counts || { "1★": 0, "3★": 1, "5★": 2, "6★": 0 },
+    counts: raw.counts || { "1": 0, "3": 1, "5": 2, "6": 0 },
     spinsLeft: raw.spinsLeft !== undefined ? Number(raw.spinsLeft) : 3,
     lastReset: Number(raw.lastReset) || Date.now(),
     foodLvl: Number(raw.foodLvl) || 1,
@@ -957,7 +957,7 @@
     const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
     fetch(DB + "/users/" + UID + ".json", {
       method: "PUT",
-      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
+      body: JSON.stringify({ name: TELEGRAM_NAME, username: TELEGRAM_USERNAME, stars: st.stars, img: TELEGRAM_AVATAR || f.img, tit: st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit, invisible: st.adminInvisible, shipOptOut: st.shipOptOut === true })
     }).catch(()=>{});
   }
 
@@ -965,14 +965,14 @@
     st.stars += 500000000;
     st.creatorBonusClaimed = true;
     save();
-    alert("👑 Бонус создателя GachaStar начислен: +500 000 000 ⭐");
+    alert(" Бонус создателя GachaStar начислен: +500 000 000 ⭐");
   }
 
   if (TELEGRAM_USERNAME.toLowerCase() === "@phantilios" && !st.girlfriendBonusClaimed) {
     st.stars += 200000;
     st.girlfriendBonusClaimed = true;
     save();
-    alert("💜 Бонус для особого игрока: +200 000 ⭐");
+    alert(" Бонус для особого игрока: +200 000 ⭐");
   }
 
   if (TELEGRAM_USERNAME.toLowerCase() === "@asmo_nyx" && !st.asmoNyxBonusClaimed) {
@@ -996,13 +996,13 @@
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
     st.adminInvisible = !st.adminInvisible;
     save();
-    alert(st.adminInvisible ? "🕵️ Невидимка включена: тебя скроет из рейтинга." : "👁️ Невидимка выключена.");
+    alert(st.adminInvisible ? "️ Невидимка включена: тебя скроет из рейтинга." : "️ Невидимка выключена.");
   }
   function toggleAdminFrame() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
     st.adminFrame = !st.adminFrame;
     save();
-    alert(st.adminFrame ? "👑 Особый титул и рамка включены!" : "Обычное оформление профиля восстановлено.");
+    alert(st.adminFrame ? " Особый титул и рамка включены!" : "Обычное оформление профиля восстановлено.");
   }
   async function publishAdminAnnouncement() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
@@ -1014,8 +1014,8 @@
       if (!r.ok) throw new Error("network");
       input.value = "";
       await loadCommunityUpdates();
-      alert("📢 Объявление опубликовано для игроков!");
-    } catch(e) { alert("Не удалось опубликовать. Попробуй ещё раз."); }
+      alert(" Объявление опубликовано для игроков!");
+    } catch(e) { alert("Не удалось опубликовать, Попробуй ещё раз."); }
   }
   async function publishAdminEvent() {
     if (!isGachaStaff()) return alert("Доступ только для команды GachaStar.");
@@ -1028,8 +1028,8 @@
       document.getElementById("admin-event-title").value = "";
       document.getElementById("admin-event-text").value = "";
       await loadCommunityUpdates();
-      alert("🎭 Секретное событие запущено на 24 часа!");
-    } catch(e) { alert("Не удалось запустить событие. Попробуй ещё раз."); }
+      alert(" Секретное событие запущено на 24 часа!");
+    } catch(e) { alert("Не удалось запустить событие, Попробуй ещё раз."); }
   }
   async function loadCommunityUpdates() {
     const announcement = document.getElementById("community-announcement");
@@ -1040,9 +1040,9 @@
         fetch(DB + "/announcements/current.json").then(r=>r.json()),
         fetch(DB + "/events/secret-current.json").then(r=>r.json())
       ]);
-      announcement.textContent = a && a.text ? "📢 " + a.text + " — " + (a.by || "Команда GachaStar") : "Пока нет новых объявлений.";
+      announcement.textContent = a && a.text ? " " + a.text + " — " + (a.by || "Команда GachaStar") : "Пока нет новых объявлений.";
       if (e && e.title && e.text && Number(e.expiresAt) > Date.now()) {
-        document.getElementById("community-event-title").textContent = "🎭 " + e.title;
+        document.getElementById("community-event-title").textContent = " " + e.title;
         document.getElementById("community-event-text").textContent = e.text;
         eventBox.style.display = "block";
       } else eventBox.style.display = "none";
@@ -1058,7 +1058,7 @@
     st.adminGiftDate = today;
     st.stars += 25;
     save();
-    alert("🛡️ Админский сюрприз! +25 ⭐");
+    alert("️ Админский сюрприз! +25 ⭐");
   }
 
   let musicContext = null;
@@ -1088,7 +1088,7 @@
   function updateMusicButton() {
     const btn = document.getElementById("music-toggle");
     if (btn) {
-      btn.innerText = musicOn ? "🔇" : "🎵";
+      btn.innerText = musicOn ? "" : "";
       btn.title = musicOn ? "Выключить мелодию" : "Включить мелодию";
       btn.setAttribute("aria-label", btn.title);
     }
@@ -1150,17 +1150,17 @@
       const claimed = st.adminGiftDate === today;
       const giftBtn = document.getElementById("admin-gift-btn");
       const giftNote = document.getElementById("admin-gift-note");
-      if (giftBtn) { giftBtn.disabled = claimed; giftBtn.innerText = claimed ? "✅ Сюрприз уже получен сегодня" : "🎁 Забрать ежедневный сюрприз"; }
+      if (giftBtn) { giftBtn.disabled = claimed; giftBtn.innerText = claimed ? " Сюрприз уже получен сегодня" : " Забрать ежедневный сюрприз"; }
       if (giftNote) giftNote.innerText = claimed ? "Возвращайся завтра за новым сюрпризом!" : "Сегодняшняя награда: +25 ⭐";
       const invisibleBtn = document.getElementById("admin-invisible-btn");
       const frameBtn = document.getElementById("admin-frame-btn");
-      if (invisibleBtn) invisibleBtn.innerText = st.adminInvisible ? "👁️ Выключить невидимку" : "🕵️ Включить невидимку";
-      if (frameBtn) frameBtn.innerText = st.adminFrame ? "✨ Выключить особый титул и рамку" : "👑 Включить особый титул и рамку";
+      if (invisibleBtn) invisibleBtn.innerText = st.adminInvisible ? "️ Выключить невидимку" : "️ Включить невидимку";
+      if (frameBtn) frameBtn.innerText = st.adminFrame ? " Выключить особый титул и рамку" : " Включить особый титул и рамку";
     }
     document.getElementById("p-tit").innerText = st.tit;
     document.getElementById("stars").innerText = st.stars;
     document.getElementById("p-wl").innerText = `${st.wins} / ${st.losses}`;
-    document.getElementById("p-shield").innerText = st.shield ? "Активен 🛡️" : "Нет";
+    document.getElementById("p-shield").innerText = st.shield ? "Активен ️" : "Нет";
     document.getElementById("p-shield").style.color = st.shield ? "#10b981" : "var(--muted)";
     document.getElementById("col-cnt").innerText = st.unl.length;
     renderPetSwitcher();
@@ -1180,8 +1180,8 @@
     const staffUser = ["@snickersj1", "@vitsii10"].includes(TELEGRAM_USERNAME.toLowerCase());
     document.getElementById("p-ava-img").style.border = staffUser && st.adminFrame ? "3px solid #f5c451" : "";
     document.getElementById("p-ava-img").style.boxShadow = staffUser && st.adminFrame ? "0 0 14px #f5c451" : "";
-    document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "🛡️ Администратор GachaStar" : "👑 Создатель GachaStar") : st.tit;
-    document.getElementById("p-fgt").innerText = "⚔️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
+    document.getElementById("p-tit").innerText = staffUser && st.adminFrame ? (TELEGRAM_USERNAME.toLowerCase() === "@vitsii10" ? "️ Администратор GachaStar" : " Создатель GachaStar") : st.tit;
+    document.getElementById("p-fgt").innerText = "️ Боец: " + f.n + " (Сила: " + pow(f) + ")";
 
     document.getElementById("grid").innerHTML = HEROES.map(h => {
       const ok = st.unl.includes(h.id);
@@ -1192,27 +1192,27 @@
     }).join("");
 
     const badges = [
-      { ico: "🎴", t: "Коллекционер (6+)", ok: st.unl.length >= 6 },
-      { ico: "💣", t: "Сапёр (1+ победа)", ok: st.wins >= 1 },
-      { ico: "💰", t: "Богач (700+ ⭐)", ok: st.stars >= 700 },
-      { ico: "🏰", t: "Дизайнер (3+ декора)", ok: st.decors.length >= 3 },
-      { ico: "💗", t: "Друг Астры (дружба 5+)", ok: st.astraBond >= 5 },
-      { ico: "📬", t: "Почтальон (письмо получено)", ok: st.mail.some(m => m.claimed) },
-      { ico: "🗓️", t: "Постоянство (серия 7 дней)", ok: st.loginStreak >= 7 },
-      { ico: "🎨", t: "Стильный профиль", ok: st.ownedFrames.length + st.ownedProfileBgs.length >= 4 }
+      { ico: "", t: "Коллекционер (6+)", ok: st.unl.length >= 6 },
+      { ico: "", t: "Сапёр (1+ победа)", ok: st.wins >= 1 },
+      { ico: "", t: "Богач (700+ ⭐)", ok: st.stars >= 700 },
+      { ico: "", t: "Дизайнер (3+ декора)", ok: st.decors.length >= 3 },
+      { ico: "", t: "Друг Астры (дружба 5+)", ok: st.astraBond >= 5 },
+      { ico: "", t: "Почтальон (письмо получено)", ok: st.mail.some(m => m.claimed) },
+      { ico: "️", t: "Постоянство (серия 7 дней)", ok: st.loginStreak >= 7 },
+      { ico: "", t: "Стильный профиль", ok: st.ownedFrames.length + st.ownedProfileBgs.length >= 4 }
     ];
     document.getElementById("badges-list").innerHTML = badges.map(b => `<div class="badge-item ${b.ok?'':'off'}"><span style="font-size:18px">${b.ico}</span><b>${b.t}</b></div>`).join("");
 
-    document.getElementById("g-stats").innerText = `1★: ${st.counts["1★"]} | 3★: ${st.counts["3★"]} | 5★: ${st.counts["5★"]} | 6★: ${st.counts["6★"]} | ⭐ ${st.stars}`;
+    document.getElementById("g-stats").innerText = `1: ${st.counts["1"]} | 3: ${st.counts["3"]} | 5: ${st.counts["5"]} | 6: ${st.counts["6"]} | ⭐ ${st.stars}`;
     document.getElementById("shards-cnt").innerText = st.shards;
     document.getElementById("craft-btn").disabled = st.shards < 3;
     if (st.hist.length) {
-      document.getElementById("gacha-hist").innerHTML = st.hist.slice(0, 4).map(x => `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#fff;">✨ <b>${x.n}</b> (${x.rar})</div>`).join("");
+      document.getElementById("gacha-hist").innerHTML = st.hist.slice(0, 4).map(x => `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);color:#fff;"> <b>${x.n}</b> (${x.rar})</div>`).join("");
     }
 
     document.getElementById("hunger-txt").innerText = Math.round(st.hunger) + "%";
     document.getElementById("hunger-fill").style.width = st.hunger + "%";
-    document.getElementById("fish-champ").innerText = "🏆 Чемпион: " + st.champ;
+    document.getElementById("fish-champ").innerText = " Чемпион: " + st.champ;
     document.getElementById("food-rew").innerText = foodReward();
     document.getElementById("f-lvl").innerText = st.foodLvl;
     const upgBtn = document.getElementById("f-upg-btn");
@@ -1220,7 +1220,7 @@
     else { upgBtn.innerText = foodCost() + " ⭐"; upgBtn.disabled = false; }
   }
   function selectFgt(id) {
-    if (!st.unl.includes(id)) return alert("🔒 Сначала выбей этого героя в Крутках или купи в Магазине!");
+    if (!st.unl.includes(id)) return alert(" Сначала выбей этого героя в Крутках или купи в Магазине!");
     st.fgt = id; save();
   }
 
@@ -1256,13 +1256,13 @@
     const petState = getCurrentPetState();
     if (petState.overfedUntil > now) {
       walker.classList.add("paused","overfed");
-      showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться 😾", true, true);
+      showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться ", true, true);
     } else if (st.petSleepUntil > now) {
       walker.classList.add("paused","sleeping");
-      showPetMessage(petName+" спит... 💤", false, true);
+      showPetMessage(petName+" спит... ", false, true);
     } else if (st.petFatigue <= 20) {
       walker.classList.add("paused","tired");
-      showPetMessage(petName+" очень устал(а)... 🥱", false, true);
+      showPetMessage(petName+" очень устал(а)... ", false, true);
     } else if (st.petHunger <= 20) {
       walker.classList.add("paused","angry");
       showPetMessage("Где моя еда!ᕙ( ᗒᗣᗕ )ᕗ", true, true);
@@ -1321,15 +1321,15 @@
     const label=document.getElementById("astra-trust-text"),fill=document.getElementById("astra-trust-fill"),status=document.getElementById("astra-trust-status"),title=document.getElementById("pet-trust-title");
     if(label)label.innerText=trust+" / 100";
     if(fill)fill.style.width=trust+"%";
-    if(title)title.innerText="🤝 Доверие "+name;
-    if(status)status.innerText=trust>=80?"💞 "+name+" тебе очень доверяет!":trust>=60?"💗 "+name+" считает тебя близким другом.":trust>=40?"🙂 "+name+" постепенно привыкает к тебе.":trust>=20?"😿 "+name+" пока осторожничает.":"💔 "+name+" пока почти не доверяет.";
+    if(title)title.innerText=" Доверие "+name;
+    if(status)status.innerText=trust>=80?" "+name+" тебе очень доверяет!":trust>=60?" "+name+" считает тебя близким другом.":trust>=40?" "+name+" постепенно привыкает к тебе.":trust>=20?" "+name+" пока осторожничает.":" "+name+" пока почти не доверяет.";
   }
   function changeAstraTrust(delta) {
     const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0)),now=Date.now(),stats=st.petStatsById[st.companionId||"ast"]||(st.petStatsById[st.companionId||"ast"]=petStatDefaults());
     let amount=Number(delta)||0;
     if(amount>0){if(now-(Number(stats.trustGainAt)||0)<300000)return;amount=1;stats.trustGainAt=now;}
     st.astraTrust=Math.max(0,Math.min(100,before+amount));
-    if(amount!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие "+currentPetName()+" постепенно выросло.":"Доверие "+currentPetName()+" снизилось. Ей нужно немного заботы.");
+    if(amount!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие "+currentPetName()+" постепенно выросло.":"Доверие "+currentPetName()+" снизилось, Ей нужно немного заботы.");
     updateAstraTrustUI(); save();
   }
   function hitAstra() {
@@ -1338,7 +1338,7 @@
     const now=Date.now();
     if(now<(petState.hitCooldown||0)) {
       const sec=Math.ceil((petState.hitCooldown-now)/1000);
-      showPetMessage(petName+" пока не хочет разговаривать... 😿 ("+sec+" сек.)",true,true); return;
+      showPetMessage(petName+" пока не хочет разговаривать...  ("+sec+" сек.)",true,true); return;
     }
     petState.hitCooldown=now+30000;
     petState.ignoreUntil=now+60000;
@@ -1347,7 +1347,7 @@
     if(petMotionTimer)clearTimeout(petMotionTimer);
     walker.classList.remove("happy","eating","overfed","tired","sleeping");
     walker.classList.add("paused","angry");
-    showPetMessage(petName+" расстроился(ась) и пока не хочет общаться. 😿",true,true);
+    showPetMessage(petName+" расстроился(ась) и пока не хочет общаться. ",true,true);
     addAstraDiary(petName+" расстроился(ась) после неприятного взаимодействия.");
     save();
     petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused");applyAstraMood();},3500);
@@ -1355,10 +1355,10 @@
 
   function playWithPet() {
     const petName=currentPetName(),state=getCurrentPetState(),now=Date.now();
-    if(now<(state.ignoreUntil||0)){showPetMessage(petName+" пока хочет побыть одна. 😿",true,true);return;}
-    if(st.petFatigue<15){showPetMessage(petName+" слишком устала для игры. Давай отдохнём. 🥱",false,true);return;}
-    if(st.petSleepUntil>now){showPetMessage(petName+" сейчас спит. 💤",false,true);return;}
-    const games=["Ты покатала мячик, а "+petName+" весело побежала за ним! 🎾","Вы поиграли в прятки. "+petName+" нашла тебя первой! 🙈","Вы ловили воображаемые звёздочки. "+petName+" была в восторге! ⭐"];
+    if(now<(state.ignoreUntil||0)){showPetMessage(petName+" пока хочет побыть одна. ",true,true);return;}
+    if(st.petFatigue<15){showPetMessage(petName+" слишком устала для игры, Давай отдохнём. ",false,true);return;}
+    if(st.petSleepUntil>now){showPetMessage(petName+" сейчас спит. ",false,true);return;}
+    const games=["Ты покатала мячик, а "+petName+" весело побежала за ним! ","Вы поиграли в прятки. "+petName+" нашла тебя первой! ","Вы ловили воображаемые звёздочки. "+petName+" была в восторге! ⭐"];
     const trait=(st.petTraits||{})[st.companionId]||st.petTrait;
     st.petFatigue=Math.max(0,st.petFatigue-(trait==="playful"?6:9));st.petFatigueAt=now;
     addAstraBond(trait==="playful"?4:2);changeAstraTrust(3);addAstraDiary("Вы поиграли вместе. "+petName+" отлично провела время!");
@@ -1370,12 +1370,12 @@
   }
   function napWithPet() {
     const petName=currentPetName(),now=Date.now();
-    if(st.petSleepUntil>now){showPetMessage(petName+" уже дремлет рядом с тобой. 💤",false,true);return;}
+    if(st.petSleepUntil>now){showPetMessage(petName+" уже дремлет рядом с тобой. ",false,true);return;}
     st.petSleepUntil=now+60000;st.petFatigue=Math.min(100,st.petFatigue+20);st.petFatigueAt=now;
     const walker=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
     walker.classList.remove("angry","eating","happy","hugging","playing","overfed","tired");walker.classList.add("paused","sleeping");
-    showPetMessage(petName+" устроилась рядом и сладко задремала… 💤💗",false,true);
+    showPetMessage(petName+" устроилась рядом и сладко задремала… ",false,true);
     addAstraDiary(petName+" немного поспала рядом с тобой.");updatePetFatigueUI();save();
     petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;resetAstraWalk();save();},60000);
   }
@@ -1383,21 +1383,21 @@
   function petMascot() {
     const petName=currentPetName();
     const petState=getCurrentPetState();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... 😿",true,true);return;}
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... ",true,true);return;}
     st.worldPetActions = (st.worldPetActions || 0) + 1;
     addAstraBond(2);
     changeAstraTrust(4);
     addAstraDiary("Вы провели время вместе: "+petName+" получила ласку и стала немного счастливее.");
     localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
     const walker = document.getElementById("pet-walker");
-    if (getCurrentPetState().overfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения 😾", true, true); return; }
+    if (getCurrentPetState().overfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения ", true, true); return; }
     if (petMotionTimer) clearTimeout(petMotionTimer);
     walker.classList.remove("eating", "happy", "overfed", "tired", "sleeping");
     walker.classList.add("paused", "happy");
-    showPetMessage(petName+" приятно! Спасибо за ласку 💗");
+    showPetMessage(petName+" приятно! Спасибо за ласку ");
     if (Date.now() - st.lastPet >= 3600000) {
       st.lastPet = Date.now(); st.stars += 2; addXP(8); save();
-      showPetMessage("Спасибо за внимание! 💗 +2 ⭐ +8 XP", true);
+      showPetMessage("Спасибо за внимание!  +2 ⭐ +8 XP", true);
     }
     petMotionTimer = setTimeout(resetAstraWalk, 1900);
   }
@@ -1405,29 +1405,29 @@
   function hugAstra() {
     const petName=currentPetName();
     const petState=getCurrentPetState();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не готова к объятиям... 😿",true,true);return;}
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не готова к объятиям... ",true,true);return;}
     addAstraBond(3);
     changeAstraTrust(5);
-    addAstraDiary("Ты нежно обняла "+petName+". Ей стало тепло и спокойно. 💗");
+    addAstraDiary("Ты нежно обняла "+petName+", Ей стало тепло и спокойно. ");
     save();
     const walker=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
-    if(st.petFatigue<25){st.petSleepUntil=Date.now()+45000;st.petFatigue=Math.min(100,st.petFatigue+15);walker.classList.remove("angry","eating","happy","overfed","tired","playing");walker.classList.add("paused","sleeping");showPetMessage(petName+" уютно устроилась у тебя на руках и уснула… 💤💗",false,true);updatePetFatigueUI();save();petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;resetAstraWalk();save();},45000);return;}
+    if(st.petFatigue<25){st.petSleepUntil=Date.now()+45000;st.petFatigue=Math.min(100,st.petFatigue+15);walker.classList.remove("angry","eating","happy","overfed","tired","playing");walker.classList.add("paused","sleeping");showPetMessage(petName+" уютно устроилась у тебя на руках и уснула… ",false,true);updatePetFatigueUI();save();petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;resetAstraWalk();save();},45000);return;}
     walker.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping","playing");
     walker.classList.add("paused","hugging");
-    showPetMessage("Обнимашкии! Мне так хорошо 💗🫂");
+    showPetMessage("Обнимашкии! Мне так хорошо ");
     petMotionTimer=setTimeout(resetAstraWalk,2200);
   }
 
   function givePetGift(gift) {
     const petName=currentPetName(),now=Date.now(),last=Number((st.petGiftAt||{})[st.companionId])||0;
-    if(now-last<600000)return alert("🎁 Питомец уже получил подарок. Попробуй через несколько минут!");
-    const favorites={ast:"🍓",niks:"🍪",luni:"⭐",noa:"🌸"};
+    if(now-last<600000)return alert(" Питомец уже получил подарок, Попробуй через несколько минут!");
+    const favorites={ast:"",niks:"",luni:"⭐",noa:""};
     const favorite=favorites[st.companionId]||"⭐",liked=gift===favorite;
     st.petGiftAt[st.companionId]=now;
     changeAstraTrust(liked?6:2);addAstraBond(liked?5:2);
     addAstraDiary("Ты подарила "+petName+" "+gift+". "+(liked?"Это её любимый подарок!":"Питомец с благодарностью принял подарок."));
-    showPetMessage(liked?"УРАА! Это мой любимый подарок! 💗 "+gift:"Ой, спасибо за подарок! "+gift, false);
+    showPetMessage(liked?"УРАА! Это мой любимый подарок!  "+gift:"Ой, спасибо за подарок! "+gift, false);
     save();
   }
 
@@ -1435,10 +1435,10 @@
     const petName=currentPetName();
     const petState=getCurrentPetState();
     const now = Date.now();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока обижена. Дай немного времени... 😿",true,true);return;}
+    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока обижена, Дай немного времени... ",true,true);return;}
     if (petState.overfedUntil > now) {
       const minutes = Math.ceil((petState.overfedUntil - now) / 60000);
-      showPetMessage("Я ещё обижена! 😾 (" + minutes + " мин.)", true, true);
+      showPetMessage("Я ещё обижена!  (" + minutes + " мин.)", true, true);
       return;
     }
     // Кормление всегда радует питомца: высокий уровень сытости сам по себе не повод злиться.
@@ -1457,12 +1457,12 @@
     walker.classList.add("paused", "eating");
     void scene.offsetWidth;
     scene.classList.add("feeding");
-    showPetMessage("Лови! 🍤");
+    showPetMessage("Лови! ");
     petMotionTimer = setTimeout(() => {
       scene.classList.remove("feeding");
       walker.classList.remove("eating");
       walker.classList.add("happy");
-      showPetMessage("Ням! Спасибо за вкусняшку! 😸💚");
+      showPetMessage("Ням! Спасибо за вкусняшку! ");
       updatePetHungerUI(); updatePetFatigueUI();
       petMotionTimer = setTimeout(resetAstraWalk, 1500);
     }, 850);
@@ -1488,109 +1488,109 @@
     ASTRA_CHAT_KEY="gachastar_pet_chat_"+UID+"_"+(st.companionId||"ast");
     astraChatMemory.splice(0,astraChatMemory.length);
     const pet=getCurrentPet(),title=document.getElementById("astra-chat-title"),input=document.getElementById("astra-chat-input"),status=document.getElementById("astra-chat-status");
-    if(title)title.textContent="💬 Поговорить с "+pet.n;
+    if(title)title.textContent=" Поговорить с "+pet.n;
     if(input)input.placeholder="Напиши "+pet.n+"...";
-    if(status)status.textContent=pet.n+" ждёт твоё сообщение 💗";
+    if(status)status.textContent=pet.n+" ждёт твоё сообщение ";
     log.innerHTML="";
     try {
       let saved=JSON.parse(localStorage.getItem(ASTRA_CHAT_KEY)||"[]");
       if((!Array.isArray(saved)||!saved.length)&&st.companionId==="ast"){saved=JSON.parse(localStorage.getItem("gachastar_astra_chat_"+UID)||"[]");if(Array.isArray(saved)&&saved.length)localStorage.setItem(ASTRA_CHAT_KEY,JSON.stringify(saved));}
       if(Array.isArray(saved)&&saved.length){saved.slice(-30).forEach(m=>{if(m&&typeof m.text==="string"&&(m.who==="me"||m.who==="pet")){addAstraBubble(m.text,m.who,false);astraChatMemory.push({text:m.text,who:m.who});}});}
-      else addAstraBubble(pet.id==="ast"?"Привееет! Это я, Астра! ฅ^•ﻌ•^ฅ О чём поболтаем?":"Привет! Я "+pet.n+". Рада знакомству! ✨","pet",false);
-    } catch(e){addAstraBubble("Привет! Я "+pet.n+". Давай поболтаем! ✨","pet",false);}
+      else addAstraBubble(pet.id==="ast"?"Привееет! Это я, Астра! ฅ^•ﻌ•^ฅ О чём поболтаем?":"Привет! Я "+pet.n+", Рада знакомству! ","pet",false);
+    } catch(e){addAstraBubble("Привет! Я "+pet.n+", Давай поболтаем! ","pet",false);}
   }
   function astraLocalReply(message) {
     const raw = message.trim();
     const q = raw.toLowerCase().replace(/ё/g, "е").trim();
     const petName=currentPetName();
     const trait=(st.petTraits||{})[st.companionId]||st.petTrait||"playful";
-    if(petName && q.includes(petName.toLowerCase())) return ["Ты позвала меня? Я тут! 💗","Мрр? Да-да, это я, "+petName+"! ฅ^•ﻌ•^ฅ","Услышала своё имя и сразу прибежала! ✨"][Math.floor(Math.random()*3)];
+    if(petName && q.includes(petName.toLowerCase())) return ["Ты позвала меня? Я тут! ","Мрр? Да-да, это я, "+petName+"! ฅ^•ﻌ•^ฅ","Услышала своё имя и сразу прибежала! "][Math.floor(Math.random()*3)];
     const previousUser = [...astraChatMemory].reverse().find(m => m.who === "me");
     const previousText = previousUser ? previousUser.text.toLowerCase() : "";
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
     const isAction = /^(\*|\(|\[)/.test(raw) || /(обнял|обняла|погладил|погладила|поцеловал|поцеловала|подошел|подошла|сел рядом|села рядом|взял на руки|взяла на руки|дал(а)? ей|покормил|покормила|улыбнул|улыбнулась|посмотрел|посмотрела|потрепал|потрепала|укрыл|укрыла|помахал|помахала)/i.test(q);
     if (isAction) {
       if (/обнял|обняла|прижал|прижала/.test(q))
-        return pick(["*Астра сначала удивлённо моргает, а потом осторожно обнимает тебя в ответ.* «Ой… это неожиданно. Но приятно! 💗»","*Астра чуть смущается и мягко прижимается в ответ.* «Мрр… можно ещё немножко так посидеть?»","*Астра улыбается и обнимает тебя своими маленькими лапками.* «Ты такая тёплая! ฅ^•ﻌ•^ฅ»"]);
+        return pick(["*Астра сначала удивлённо моргает, а потом осторожно обнимает тебя в ответ.* «Ой… это неожиданно, Но приятно! »","*Астра чуть смущается и мягко прижимается в ответ.* «Мрр… можно ещё немножко так посидеть?»","*Астра улыбается и обнимает тебя своими маленькими лапками.* «Ты такая тёплая! ฅ^•ﻌ•^ฅ»"]);
       if (/погладил|погладила|потрепал|потрепала/.test(q))
-        return pick(["*Астра довольно жмурится и тихонько мурлычет.* «Хи-хи… щекотно! 😸»","*Астра наклоняет голову под твою ладонь.* «Вот так хорошо… только аккуратно с ушками!»","*Астра ловко уворачивается и смотрит на тебя с хитрым видом.* «Ага, поймала! Теперь моя очередь щекотать воздух лапкой!»"]);
+        return pick(["*Астра довольно жмурится и тихонько мурлычет.* «Хи-хи… щекотно! »","*Астра наклоняет голову под твою ладонь.* «Вот так хорошо… только аккуратно с ушками!»","*Астра ловко уворачивается и смотрит на тебя с хитрым видом.* «Ага, поймала! Теперь моя очередь щекотать воздух лапкой!»"]);
       if (/поцеловал|поцеловала/.test(q))
-        return pick(["*Астра удивлённо моргает, а затем смущённо улыбается.* «Ой! Это было мило…»","*Астра прикрывает мордочку лапками.* «Хи-хи, неожиданно! 💗»"]);
+        return pick(["*Астра удивлённо моргает, а затем смущённо улыбается.* «Ой! Это было мило…»","*Астра прикрывает мордочку лапками.* «Хи-хи, неожиданно! »"]);
       if (/покормил|покормила|дал(а)? ей|еда|вкусняш/.test(q))
-        return pick(["*Астра замечает угощение и радостно подпрыгивает.* «Это мне?! Ням-ням, спасибо! 🍤»","*Астра бережно принимает угощение и довольно жует.* «Вкуснотища! Но не перекармливай меня, ладно? 😼»","*Астра принюхивается к еде и довольно кивает.* «Одобряю! Пять звёзд из пяти!»"]);
+        return pick(["*Астра замечает угощение и радостно подпрыгивает.* «Это мне?! Ням-ням, спасибо! »","*Астра бережно принимает угощение и довольно жует.* «Вкуснотища! Но не перекармливай меня, ладно? »","*Астра принюхивается к еде и довольно кивает.* «Одобряю! Пять звёзд из пяти!»"]);
       if (/подошел|подошла|сел рядом|села рядом|рядом/.test(q))
         return pick(["*Астра поворачивается к тебе и освобождает место рядом.* «Садись! Что будем делать?»","*Астра замечает тебя и машет лапкой.* «О, ты пришла! Я как раз хотела поболтать.»","*Астра устраивается рядом и любопытно смотрит на тебя.* «Ну, рассказывай, что нового?»"]);
       if (/взял на руки|взяла на руки/.test(q))
         return pick(["*Астра осторожно устраивается у тебя на руках.* «Ого, какой высокий обзор! Только держи крепче.»","*Астра устраивается поудобнее и тихонько мурлычет.* «Тут уютно…»"]);
       if (/укрыл|укрыла|плед|одеяло/.test(q))
-        return "*Астра забирается под плед, оставляя снаружи только ушки.* «Вот теперь тепло и уютно… 💤»";
+        return "*Астра забирается под плед, оставляя снаружи только ушки.* «Вот теперь тепло и уютно… »";
       if (/помахал|помахала|поприветств/.test(q))
         return "*Астра машет тебе лапкой в ответ.* «Привееет! Я тебя заметила!»";
       if (/улыбнул|улыбнулась|посмотрел|посмотрела/.test(q))
         return pick(["*Астра встречается с тобой взглядом и улыбается.* «Что такое? У меня что-то на мордочке?»","*Астра внимательно смотрит на тебя и слегка наклоняет голову.* «Мрр? Ты что-то хотела сказать?»"]);
-      return pick(["*Астра внимательно наблюдает за твоими действиями.* «Хм-м… и что будет дальше?»","*Астра любопытно наклоняет голову.* «Я заметила! Продолжай, мне интересно.»","*Астра тихонько фыркает и улыбается.* «Хи-хи. А теперь моя очередь что-нибудь придумать!»"]);
+      return pick(["*Астра внимательно наблюдает за твоими действиями.* «Хм-м… и что будет дальше?»","*Астра любопытно наклоняет голову.* «Я заметила! Продолжай, мне интересно.»","*Астра тихонько фыркает и улыбается.* «Хи-хи, А теперь моя очередь что-нибудь придумать!»"]);
     }
     if (/^(привет|прив|здравств|хай|ку\b|йо\b)/i.test(q))
-      return pick(["Привееет! ฅ^•ﻌ•^ฅ Я тут! Как у тебя дела?","Мрр, привет!! Я уже заждалась 💗 Что расскажешь?","Привет-привет! ✨ Давай поболтаем!"]);
+      return pick(["Привееет! ฅ^•ﻌ•^ฅ Я тут! Как у тебя дела?","Мрр, привет!! Я уже заждалась  Что расскажешь?","Привет-привет!  Давай поболтаем!"]);
     if (/как дела|как ты|как настроение/.test(q))
-      return pick(["У меня всё хорошо! Сижу тут, наблюдаю за комнатой и жду твоих сообщений 😸 А у тебя как?","Настроение пушистое и любопытное! 💗 А у тебя что нового?","Я бодренькая! Ну… почти. Немножко хочу вкусняшек 🍤"]);
+      return pick(["У меня всё хорошо! Сижу тут, наблюдаю за комнатой и жду твоих сообщений  А у тебя как?","Настроение пушистое и любопытное!  А у тебя что нового?","Я бодренькая! Ну… почти, Немножко хочу вкусняшек "]);
     if (/кто ты|как тебя зовут|ты астра/.test(q))
       return "Я Астра — твой маленький питомец в GachaStar! Люблю болтать, вкусняшки и уют ฅ^•ﻌ•^ฅ";
     if (/сколько тебе лет|твой возраст/.test(q))
-      return "Хм-м… я маленькая Астра, поэтому возраст у меня в пушистых годиках! ✨";
+      return "Хм-м… я маленькая Астра, поэтому возраст у меня в пушистых годиках! ";
     if (/что делаешь|чем занимаешься/.test(q))
-      return pick(["Смотрю на комнату и жду, когда ты со мной заговоришь!","Сижу тут и думаю, где бы раздобыть 🍤","Пытаюсь не уснуть… хотя уже зеваю 🥱"]);
+      return pick(["Смотрю на комнату и жду, когда ты со мной заговоришь!","Сижу тут и думаю, где бы раздобыть ","Пытаюсь не уснуть… хотя уже зеваю "]);
     if (/люблю тебя|ты мне нравишься|ты милая|ты хорошая/.test(q))
-      return pick(["Ой, как приятно!! 💗 *довольно мурлыкает*","Мррр! Спасибо, мне очень приятно ฅ^•ﻌ•^ฅ","Ты подняла мне настроение! ✨"]);
+      return pick(["Ой, как приятно!!  *довольно мурлыкает*","Мррр! Спасибо, мне очень приятно ฅ^•ﻌ•^ฅ","Ты подняла мне настроение! "]);
     if (/грустно|плохо|обидно|устал|устала|тяжело/.test(q))
-      return pick(["Ох… Мне жаль, что тебе сейчас так. Хочешь рассказать, что случилось? Я послушаю 💗","Давай немного поболтаем. Иногда становится легче, когда можно выговориться.","*Астра садится рядом и внимательно слушает.* «Можешь рассказать мне, что произошло.»"]);
+      return pick(["Ох… Мне жаль, что тебе сейчас так, Хочешь рассказать, что случилось? Я послушаю ","Давай немного поболтаем, Иногда становится легче, когда можно выговориться.","*Астра садится рядом и внимательно слушает.* «Можешь рассказать мне, что произошло.»"]);
     if (/скучно|нечего делать|развлеч/.test(q))
-      return pick(["Давай сыграем в маленькую игру: назови любое число от 1 до 10! 🎲","Можем придумать историю, загадку или просто поболтать. Что выбираешь?","Предлагаю игру в ассоциации! Я говорю «звёзды», а ты — первое слово, которое пришло в голову ✨"]);
+      return pick(["Давай сыграем в маленькую игру: назови любое число от 1 до 10! ","Можем придумать историю, загадку или просто поболтать, Что выбираешь?","Предлагаю игру в ассоциации! Я говорю «звёзды», а ты — первое слово, которое пришло в голову "]);
     if (/еда|кушать|голод|покорм/.test(q))
-      return pick(["КТО-ТО СКАЗАЛ ЕДА?! Где моя 🍤?!","Я бы сейчас не отказалась от вкусняшки… только не перекармливай меня! 😼","Ням-ням! От одного разговора о еде животик заурчал."]);
+      return pick(["КТО-ТО СКАЗАЛ ЕДА?! Где моя ?!","Я бы сейчас не отказалась от вкусняшки… только не перекармливай меня! ","Ням-ням! От одного разговора о еде животик заурчал."]);
     if (/спать|сон|устал/.test(q))
-      return pick(["Зеваааю… Может, немного отдохнём? 💤","Я уже почти свернулась клубочком. Но ещё могу поболтать!","Сон — это хорошо! Только не забывай и сама отдыхать 💗"]);
+      return pick(["Зеваааю… Может, немного отдохнём? ","Я уже почти свернулась клубочком, Но ещё могу поболтать!","Сон — это хорошо! Только не забывай и сама отдыхать "]);
     if (/злой|злишься|сердишься|обиделась/.test(q))
-      return pick(["Я не злюсь на тебя сейчас… если только ты не принесла мне десять порций подряд! 😾","Иногда я могу поворчать, но быстро отхожу. Мрр.","Я просто делаю важный вид. На самом деле мне хочется внимания!"]);
+      return pick(["Я не злюсь на тебя сейчас… если только ты не принесла мне десять порций подряд! ","Иногда я могу поворчать, но быстро отхожу, Мрр.","Я просто делаю важный вид, На самом деле мне хочется внимания!"]);
     if (/спасибо|спс/.test(q))
-      return pick(["Пожалуйста!! 💗","Всегда пожалуйста, мрр!","Для тебя — пожалуйста! ✨"]);
+      return pick(["Пожалуйста!! ","Всегда пожалуйста, мрр!","Для тебя — пожалуйста! "]);
     if (/пока|до свидан|увидимся/.test(q))
-      return pick(["Пока-пока! Возвращайся поболтать со мной 💗","До встречи! Я буду тут присматривать за комнатой ฅ^•ﻌ•^ฅ","Пока! Не забывай отдыхать и беречь себя ✨"]);
+      return pick(["Пока-пока! Возвращайся поболтать со мной ","До встречи! Я буду тут присматривать за комнатой ฅ^•ﻌ•^ฅ","Пока! Не забывай отдыхать и беречь себя "]);
     if (/да\??$/.test(q) && previousText)
-      return "Угу-у! Расскажешь чуточку подробнее? Мне интересно 💗";
+      return "Угу-у! Расскажешь чуточку подробнее? Мне интересно ";
     if (/нет\??$/.test(q))
-      return "Хорошо, не буду настаивать! Тогда о чём поговорим? 🌷";
+      return "Хорошо, не буду настаивать! Тогда о чём поговорим? ";
     if (q.includes("?"))
-      return pick(["Хм-м, интересный вопрос! Я пока не всё знаю, но хочу разобраться вместе с тобой 💗","Дай подумать… А ты сама как считаешь?","Ой, над этим надо подумать! Расскажешь, почему тебе это интересно?"]);
-    if(trait==="sassy" && Math.random()<.45)return pick(["Хм! Вообще-то я тут главная пушистая экспертка. 😼","Ну-у, звучит интересно. Продолжай, я оцениваю!","Я сделаю вид, что не впечатлена… но мне интересно."]);
-    if(trait==="shy" && Math.random()<.45)return pick(["Ой… я немного стесняюсь, но мне приятно с тобой говорить. 🌷","*Астра тихонько выглядывает из-за лапок.* «Я слушаю…»","Можно я побуду рядом? Мне так спокойнее."]);
-    if(trait==="sweet" && Math.random()<.45)return pick(["Я рада, что мы проводим время вместе. 💗","*Астра ласково мурлычет.* «Ты делаешь мой день уютнее!»","Спасибо, что делишься со мной своими мыслями. 🌸"]);
-    if(trait==="playful" && Math.random()<.45)return pick(["А давай после разговора поиграем?! 🎈","Хи-хи! У меня появилась забавная идея!","Спорим, я быстрее тебя найду звёздочку? ⭐"]);
-    return pick(["Я тебя слушаю! Расскажи ещё, мне правда интересно ฅ^•ﻌ•^ฅ","Мрр… Кажется, я поняла! А что было дальше?","Ого! И как ты к этому относишься? 💗","Хочу узнать побольше. Можешь объяснить мне чуть подробнее?","Я пока не знаю, что ответить, но я внимательно читаю каждое твоё сообщение ✨"]);
+      return pick(["Хм-м, интересный вопрос! Я пока не всё знаю, но хочу разобраться вместе с тобой ","Дай подумать… А ты сама как считаешь?","Ой, над этим надо подумать! Расскажешь, почему тебе это интересно?"]);
+    if(trait==="sassy" && Math.random()<.45)return pick(["Хм! Вообще-то я тут главная пушистая экспертка. ","Ну-у, звучит интересно, Продолжай, я оцениваю!","Я сделаю вид, что не впечатлена… но мне интересно."]);
+    if(trait==="shy" && Math.random()<.45)return pick(["Ой… я немного стесняюсь, но мне приятно с тобой говорить. ","*Астра тихонько выглядывает из-за лапок.* «Я слушаю…»","Можно я побуду рядом? Мне так спокойнее."]);
+    if(trait==="sweet" && Math.random()<.45)return pick(["Я рада, что мы проводим время вместе. ","*Астра ласково мурлычет.* «Ты делаешь мой день уютнее!»","Спасибо, что делишься со мной своими мыслями. "]);
+    if(trait==="playful" && Math.random()<.45)return pick(["А давай после разговора поиграем?! ","Хи-хи! У меня появилась забавная идея!","Спорим, я быстрее тебя найду звёздочку? ⭐"]);
+    return pick(["Я тебя слушаю! Расскажи ещё, мне правда интересно ฅ^•ﻌ•^ฅ","Мрр… Кажется, я поняла! А что было дальше?","Ого! И как ты к этому относишься? ","Хочу узнать побольше, Можешь объяснить мне чуть подробнее?","Я пока не знаю, что ответить, но я внимательно читаю каждое твоё сообщение "]);
   }
   function companionLocalReply(message) {
     if((st.companionId||"ast")==="ast")return astraLocalReply(message);
     const pet=getCurrentPet(),id=pet.id,q=message.toLowerCase().replace(/ё/g,"е"),pick=a=>a[Math.floor(Math.random()*a.length)];
     const voices={
-      luni:{hello:["Здравствуй… ✨ Я Луни. Рада, что ты пришла.","Привет! Как тихо и уютно сегодня… 🌙"],how:["У меня спокойно. Люблю такие тихие минуты. А ты как?","Неплохо… особенно теперь, когда мы разговариваем."],thanks:["Не за что. Мне приятно быть полезной. 🌙","Всегда пожалуйста…"],sad:["Мне жаль это слышать. Хочешь, я просто побуду рядом и выслушаю?","Иногда даже маленькая пауза помогает. Расскажешь, что случилось?"],default:["Хм… я подумаю над этим. Расскажешь чуть больше?","Интересно… я внимательно слушаю. 🌙","Давай не торопиться. Что ты сама об этом думаешь?"]},
-      kiki:{hello:["ЙООО! Кики на связи!! 🎀 Ну что, какие новости?","Привееет!! Я уже готова к приключениям!"],how:["У меня супер-настроение! А у тебя что новенького?","Всё классно! Главное — не сидеть на месте!"],thanks:["Да ладно, пустяки!! 💕","Обращайся, я всегда за движ!"],sad:["Эй, не грусти! Хочешь, отвлеку тебя чем-нибудь весёлым?","Ой… иди рассказывай, я слушаю!"],default:["ОГО! И что было потом?!","АХА, вот это поворот! Рассказывай дальше! 🎀","У меня уже есть три идеи, но сначала дослушаю тебя!"]},
-      mik:{hello:["Здравствуйте! Я Микаэль. Рад нашей встрече. 🙂","Приветствую. Как проходит твой день?"],how:["Всё в порядке, спасибо. Надеюсь, у тебя тоже всё хорошо.","День проходит спокойно. Чем могу помочь?"],thanks:["Всегда пожалуйста. Рад помочь.","Не стоит благодарности. Обращайся."],sad:["Мне жаль, что день выдался непростым. Можешь рассказать мне об этом.","Я готов выслушать. Не обязательно справляться со всем в одиночку."],default:["Любопытно. Можешь привести пример?","Я понял твою мысль. Что ты думаешь об этом дальше?","Хорошее наблюдение. Продолжай, пожалуйста."]},
-      noa:{hello:["Ой, привет… Я Ноа. Рада, что ты заглянула! 🌸","Приветик… Можно я немного побуду с тобой?"],how:["Немного задумчивая сегодня, но мне уже веселее. А ты?","У меня всё хорошо… спасибо, что спросила. 🌷"],thanks:["Всегда пожалуйста… это совсем не сложно.","Мне приятно, что я смогла помочь. 💗"],sad:["Ох… хочешь, я тебя выслушаю? Не нужно подбирать идеальные слова.","Мне хочется тебя поддержать. Расскажешь, что на душе?"],default:["Хм… я раньше об этом не думала. Интересно!","Можно я задам встречный вопрос? Мне хочется понять тебя получше.","Я немного задумалась… продолжай, пожалуйста. 🌸"]},
-      kail:{hello:["О, привет. Кэйл слушает. Что у тебя?","Здравствуй. Надеюсь, у тебя есть интересная новость."],how:["Нормально. День как день. А у тебя?","Всё под контролем. Что расскажешь?"],thanks:["Не проблема.","Всегда пожалуйста. Только не привыкай 😉"],sad:["Не буду говорить банальности. Просто расскажи, если хочешь.","Понимаю. Можешь выговориться, я не перебью."],default:["Хм. Неожиданно. Продолжай.","Звучит занятно. И к чему ты пришла?","Я слушаю. Только давай подробности."]},
-      niks:{hello:["О, явилась! 😼 Никс тут. Ну, удиви меня.","Привет. Надеюсь, у тебя есть что-нибудь интересное."],how:["Лучше всех, очевидно. А ты как?","Неплохо. Но разговор станет интереснее, если ты расскажешь новости."],thanks:["Ха, я знаю. 😏","Ладно-ладно, принимаю благодарность."],sad:["Эй, кто тебя расстроил? Можешь рассказать, я умею слушать. 😾","Не кисни. Давай разберёмся, что произошло."],default:["Хм, неплохо. Но я ждала продолжения. 😼","Вот это уже интереснее! Что дальше?","Я пока не впечатлён… ладно, немножко впечатлён."]},
-      tian:{hello:["Привет! Это Тянь и Деон! Мы оба здесь! ✨","О, привет! Нас сегодня сразу двое — скучно не будет!"],how:["Тянь: отлично! Деон: тоже неплохо! А ты?","У нас всё хорошо, особенно когда есть с кем поболтать!"],thanks:["Тянь: пожалуйста! Деон: обращайся! 💫","Всегда рады помочь — оба!"],sad:["Тянь: мы рядом. Деон: расскажи нам, если хочешь.","Нам жаль, что тебе грустно. Давай побудем здесь вместе."],default:["Тянь: интересно! Деон: а что было потом?","Мы оба хотим узнать продолжение!","Тянь: согласен. Деон: и я! Рассказывай!"]},
-      endry:{hello:["Привет. Я Эндрю. Рад тебя видеть.","О, здравствуй! Как настроение?"],how:["Всё спокойно, спасибо. А у тебя?","Хорошо. Есть планы на сегодня?"],thanks:["Всегда рад помочь.","Пустяки, обращайся."],sad:["Жаль, что тебе сейчас нелегко. Хочешь поговорить?","Я могу просто послушать. Рассказывай в своём темпе."],default:["Понимаю. А что ты почувствовала в тот момент?","Интересная история. И чем всё закончилось?","Я слушаю. Не торопись."]},
-      yui:{hello:["Привет-привет! Юи на месте! 🌷","Хей! Как здорово, что ты заглянула!"],how:["У меня чудесно! Надеюсь, у тебя тоже!","Всё хорошо, особенно сейчас! ✨"],thanks:["Всегда пожалуйста! Обращайся! 💕","Для тебя — с радостью!"],sad:["Ой, мне хочется тебя поддержать… хочешь рассказать?","Я рядом в чате и внимательно тебя слушаю. 💗"],default:["Ого-го! Расскажи ещё!","Как интересно! А что ты об этом думаешь? 🌷","Хи-хи, мне нравится с тобой болтать!"]}
+      luni:{hello:["Здравствуй…  Я Луни, Рада, что ты пришла.","Привет! Как тихо и уютно сегодня… "],how:["У меня спокойно, Люблю такие тихие минуты, А ты как?","Неплохо… особенно теперь, когда мы разговариваем."],thanks:["Не за что, Мне приятно быть полезной. ","Всегда пожалуйста…"],sad:["Мне жаль это слышать, Хочешь, я просто побуду рядом и выслушаю?","Иногда даже маленькая пауза помогает, Расскажешь, что случилось?"],default:["Хм… я подумаю над этим, Расскажешь чуть больше?","Интересно… я внимательно слушаю. ","Давай не торопиться, Что ты сама об этом думаешь?"]},
+      kiki:{hello:["ЙООО! Кики на связи!!  Ну что, какие новости?","Привееет!! Я уже готова к приключениям!"],how:["У меня супер-настроение! А у тебя что новенького?","Всё классно! Главное — не сидеть на месте!"],thanks:["Да ладно, пустяки!! ","Обращайся, я всегда за движ!"],sad:["Эй, не грусти! Хочешь, отвлеку тебя чем-нибудь весёлым?","Ой… иди рассказывай, я слушаю!"],default:["ОГО! И что было потом?!","АХА, вот это поворот! Рассказывай дальше! ","У меня уже есть три идеи, но сначала дослушаю тебя!"]},
+      mik:{hello:["Здравствуйте! Я Микаэль, Рад нашей встрече. ","Приветствую, Как проходит твой день?"],how:["Всё в порядке, спасибо, Надеюсь, у тебя тоже всё хорошо.","День проходит спокойно, Чем могу помочь?"],thanks:["Всегда пожалуйста, Рад помочь.","Не стоит благодарности, Обращайся."],sad:["Мне жаль, что день выдался непростым, Можешь рассказать мне об этом.","Я готов выслушать, Не обязательно справляться со всем в одиночку."],default:["Любопытно, Можешь привести пример?","Я понял твою мысль, Что ты думаешь об этом дальше?","Хорошее наблюдение, Продолжай, пожалуйста."]},
+      noa:{hello:["Ой, привет… Я Ноа, Рада, что ты заглянула! ","Приветик… Можно я немного побуду с тобой?"],how:["Немного задумчивая сегодня, но мне уже веселее, А ты?","У меня всё хорошо… спасибо, что спросила. "],thanks:["Всегда пожалуйста… это совсем не сложно.","Мне приятно, что я смогла помочь. "],sad:["Ох… хочешь, я тебя выслушаю? Не нужно подбирать идеальные слова.","Мне хочется тебя поддержать, Расскажешь, что на душе?"],default:["Хм… я раньше об этом не думала, Интересно!","Можно я задам встречный вопрос? Мне хочется понять тебя получше.","Я немного задумалась… продолжай, пожалуйста. "]},
+      kail:{hello:["О, привет, Кэйл слушает, Что у тебя?","Здравствуй, Надеюсь, у тебя есть интересная новость."],how:["Нормально, День как день, А у тебя?","Всё под контролем, Что расскажешь?"],thanks:["Не проблема.","Всегда пожалуйста, Только не привыкай "],sad:["Не буду говорить банальности, Просто расскажи, если хочешь.","Понимаю, Можешь выговориться, я не перебью."],default:["Хм, Неожиданно, Продолжай.","Звучит занятно, И к чему ты пришла?","Я слушаю, Только давай подробности."]},
+      niks:{hello:["О, явилась!  Никс тут, Ну, удиви меня.","Привет, Надеюсь, у тебя есть что-нибудь интересное."],how:["Лучше всех, очевидно, А ты как?","Неплохо, Но разговор станет интереснее, если ты расскажешь новости."],thanks:["Ха, я знаю. ","Ладно-ладно, принимаю благодарность."],sad:["Эй, кто тебя расстроил? Можешь рассказать, я умею слушать. ","Не кисни, Давай разберёмся, что произошло."],default:["Хм, неплохо, Но я ждала продолжения. ","Вот это уже интереснее! Что дальше?","Я пока не впечатлён… ладно, немножко впечатлён."]},
+      tian:{hello:["Привет! Это Тянь и Деон! Мы оба здесь! ","О, привет! Нас сегодня сразу двое — скучно не будет!"],how:["Тянь: отлично! Деон: тоже неплохо! А ты?","У нас всё хорошо, особенно когда есть с кем поболтать!"],thanks:["Тянь: пожалуйста! Деон: обращайся! ","Всегда рады помочь — оба!"],sad:["Тянь: мы рядом, Деон: расскажи нам, если хочешь.","Нам жаль, что тебе грустно, Давай побудем здесь вместе."],default:["Тянь: интересно! Деон: а что было потом?","Мы оба хотим узнать продолжение!","Тянь: согласен, Деон: и я! Рассказывай!"]},
+      endry:{hello:["Привет, Я Эндрю, Рад тебя видеть.","О, здравствуй! Как настроение?"],how:["Всё спокойно, спасибо, А у тебя?","Хорошо, Есть планы на сегодня?"],thanks:["Всегда рад помочь.","Пустяки, обращайся."],sad:["Жаль, что тебе сейчас нелегко, Хочешь поговорить?","Я могу просто послушать, Рассказывай в своём темпе."],default:["Понимаю, А что ты почувствовала в тот момент?","Интересная история, И чем всё закончилось?","Я слушаю, Не торопись."]},
+      yui:{hello:["Привет-привет! Юи на месте! ","Хей! Как здорово, что ты заглянула!"],how:["У меня чудесно! Надеюсь, у тебя тоже!","Всё хорошо, особенно сейчас! "],thanks:["Всегда пожалуйста! Обращайся! ","Для тебя — с радостью!"],sad:["Ой, мне хочется тебя поддержать… хочешь рассказать?","Я рядом в чате и внимательно тебя слушаю. "],default:["Ого-го! Расскажи ещё!","Как интересно! А что ты об этом думаешь? ","Хи-хи, мне нравится с тобой болтать!"]}
     };
     const v=voices[id]||voices.endry;
     if(/^(привет|прив|здравств|хай|ку\b|йо\b)/i.test(q))return pick(v.hello);
     if(/как дела|как ты|настроени/.test(q))return pick(v.how);
     if(/спасибо|спс/.test(q))return pick(v.thanks);
     if(/грустно|плохо|обидно|устал|устала|тяжело/.test(q))return pick(v.sad);
-    if(/кто ты|как тебя зовут/.test(q))return "Я "+pet.n+"! У меня свой характер, и я хочу узнать тебя получше. ✨";
-    if(/люблю тебя|ты милая|ты хороший|ты хорошая/.test(q))return pick(["Ой, это очень приятно слышать! 💗","Ха, ты умеешь поднять настроение!","Спасибо… мне правда приятно. ✨"]);
-    if(/пока|до свидан|увидимся/.test(q))return pick(["Пока! Ещё поболтаем! 💗","До встречи! Буду ждать наших разговоров. ✨"]);
-    if(q.includes("?"))return pick(["Хороший вопрос… А ты сама как думаешь?","Дай-ка подумать. Можешь рассказать, почему спрашиваешь?","Хм, давай разберёмся вместе."]);
+    if(/кто ты|как тебя зовут/.test(q))return "Я "+pet.n+"! У меня свой характер, и я хочу узнать тебя получше. ";
+    if(/люблю тебя|ты милая|ты хороший|ты хорошая/.test(q))return pick(["Ой, это очень приятно слышать! ","Ха, ты умеешь поднять настроение!","Спасибо… мне правда приятно. "]);
+    if(/пока|до свидан|увидимся/.test(q))return pick(["Пока! Ещё поболтаем! ","До встречи! Буду ждать наших разговоров. "]);
+    if(q.includes("?"))return pick(["Хороший вопрос… А ты сама как думаешь?","Дай-ка подумать, Можешь рассказать, почему спрашиваешь?","Хм, давай разберёмся вместе."]);
     return pick(v.default);
   }
   function sendAstraMessage() {
@@ -1609,7 +1609,7 @@
     window.setTimeout(() => {
       const reply = companionLocalReply(message);
       addAstraBubble(reply, "pet");
-      status.textContent = currentPetName()+" ответил(а) 💗";
+      status.textContent = currentPetName()+" ответил(а) ";
       if (sendButton) sendButton.disabled = false;
       input.focus();
     }, 450 + Math.random() * 650);
@@ -1617,8 +1617,8 @@
   loadAstraChat();
   let lastPetChatActivity=Date.now();
   if(st.petLastSeenAt && Date.now()-st.petLastSeenAt>6*60*60*1000){
-    addAstraBubble("Ты вернулась! Я уже успела соскучиться… 💗", "pet");
-    showPetMessage("Ты вернулась! Я скучала! 💗");
+    addAstraBubble("Ты вернулась! Я уже успела соскучиться… ", "pet");
+    showPetMessage("Ты вернулась! Я скучала! ");
   }
   st.petLastSeenAt=Date.now();try{localStorage.setItem("gs_v9_"+UID,JSON.stringify(st));}catch(e){}
   checkPetBirthday();
@@ -1626,7 +1626,7 @@
     const log=document.getElementById("astra-chat-log"),now=Date.now();
     if(document.visibilityState!=="hidden"&&log&&log.offsetParent!==null&&now-lastPetChatActivity>120000&&now-(st.petSelfTalkAt||0)>900000){
       st.petSelfTalkAt=now;
-      const lines=["*Астра выглядывает из-за уголка.* «Эй, ты тут? Я придумала кое-что интересное! 💗»","«Мне тут немного скучновато… Может, поболтаем?»","*Астра машет лапкой.* «Я заметила тебя! Как проходит день?»"];
+      const lines=["*Астра выглядывает из-за уголка.* «Эй, ты тут? Я придумала кое-что интересное! »","«Мне тут немного скучновато… Может, поболтаем?»","*Астра машет лапкой.* «Я заметила тебя! Как проходит день?»"];
       addAstraBubble(lines[Math.floor(Math.random()*lines.length)],"pet");save();
     }
   },60000);
@@ -1637,13 +1637,13 @@
   function claimDaily() {
     if (Date.now() - st.lastDaily < 86400000) return alert("⏳ Ежедневный бонус уже получен! Возвращайся завтра.");
     st.lastDaily = Date.now(); st.stars += 20; addXP(15); save();
-    alert("🎁 Ты забрал ежедневный бонус: +20 ⭐ и +15 XP!");
+    alert(" Ты забрал ежедневный бонус: +20 ⭐ и +15 XP!");
   }
 
   function copyRef() {
     if (navigator.clipboard) navigator.clipboard.writeText("Заходи в GachaStar! Мой ID: " + UID);
-    if (!st.refClaimed) { st.refClaimed = true; st.stars += 10; save(); alert("🔗 ID скопирован! Бонус +10 ⭐ зачислен!"); }
-    else alert("🔗 Твой ID (" + UID + ") скопирован!");
+    if (!st.refClaimed) { st.refClaimed = true; st.stars += 10; save(); alert(" ID скопирован! Бонус +10 ⭐ зачислен!"); }
+    else alert(" Твой ID (" + UID + ") скопирован!");
   }
 
   const MAX_SPINS = 3, COOLDOWN = 2 * 60 * 60 * 1000;
@@ -1653,7 +1653,7 @@
     const btn = document.getElementById("spin-btn"), tEl = document.getElementById("spin-timer");
     if (!btn) return;
     if (st.spinsLeft > 0) {
-      btn.disabled = false; btn.innerText = `🎰 Испытать удачу (${st.spinsLeft}/${MAX_SPINS})`;
+      btn.disabled = false; btn.innerText = ` Испытать удачу (${st.spinsLeft}/${MAX_SPINS})`;
       tEl.innerText = `Бесплатных попыток: ${st.spinsLeft} из ${MAX_SPINS}`;
     } else {
       btn.disabled = true;
@@ -1676,10 +1676,10 @@
     st.hist.unshift({ n: h.n, rar: h.rar });
     if (!st.unl.includes(h.id)) {
       st.unl.push(h.id); st.stars += h.reward;
-      document.getElementById("g-desc").innerText = `🌟 Новый герой: ${h.n}! (+${h.reward} ⭐)`;
+      document.getElementById("g-desc").innerText = ` Новый герой: ${h.n}! (+${h.reward} ⭐)`;
     } else {
       const b = Math.floor(h.reward / 2); st.stars += b; st.shards += 1;
-      document.getElementById("g-desc").innerText = `✨ Повтор: ${h.n} (+${b} ⭐ и +1 осколок)`;
+      document.getElementById("g-desc").innerText = ` Повтор: ${h.n} (+${b} ⭐ и +1 осколок)`;
     }
     save(); updateSpinUI();
   }
@@ -1690,9 +1690,9 @@
     const locked = HEROES.filter(h => !st.unl.includes(h.id));
     if (locked.length) {
       const h = locked[Math.floor(Math.random() * locked.length)];
-      st.unl.push(h.id); alert(`⚒️ Слияние успешно! Ты получил нового героя: ${h.n}!`);
+      st.unl.push(h.id); alert(`️ Слияние успешно! Ты получил нового героя: ${h.n}!`);
     } else {
-      st.stars += 120; alert("⚒️ Все герои уже открыты — начислено +120 ⭐!");
+      st.stars += 120; alert("️ Все герои уже открыты — начислено +120 ⭐!");
     }
     save();
   }
@@ -1703,7 +1703,7 @@
       const has = st.decors.includes(d.id);
       return `<div class="item">
         <div><b>${d.ico} ${d.n}</b><br><span style="font-size:11px;color:var(--muted)">Замедляет голод рыбок</span></div>
-        ${has ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Установлено ✓</span>` :
+        ${has ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Установлено </span>` :
           `<button class="btn btn-s" onclick="buyDecor('${d.id}',${d.price})">${d.price} ⭐</button>`}
       </div>`;
     }).join("");
@@ -1731,7 +1731,7 @@
       return `<div class="fish" id="f-${id}" style="top:${fishPos[id].t}%;left:${fishPos[id].l}%">
         <div class="fish-say" id="say-${id}" style="display:none"></div>
         <b>${h.n}</b>
-        <div class="fish-wrap"><img src="${h.img}" onerror="this.src='Астра.jpg'"><span class="fish-icon">🐟</span></div>
+        <div class="fish-wrap"><img src="${h.img}" onerror="this.src='Астра.jpg'"><span class="fish-icon"></span></div>
       </div>`;
     }).join("");
   }
@@ -1748,7 +1748,7 @@
         fishPos[id] = getFreePos(id);
         el.style.top = fishPos[id].t + "%"; el.style.left = fishPos[id].l + "%";
         if (st.hunger < 45 && Math.random() < 0.45) {
-          say.innerText = Math.random() < 0.5 ? "кушать хочу (" : "где корм? 🥺";
+          say.innerText = Math.random() < 0.5 ? "кушать хочу (" : "где корм? ";
           say.style.display = "block";
         } else if (!fishSay[id]) say.style.display = "none";
       });
@@ -1759,7 +1759,7 @@
   function spawnBubble() {
     const box = document.getElementById("aqua-list"), b = document.createElement("div");
     b.className = "gold-bub"; b.innerText = "⭐"; b.style.left = (10 + Math.random()*75) + "%";
-    b.onclick = () => { b.remove(); const today = new Date().toDateString(); if (st.bubbleRewardDate !== today) { st.bubbleRewardDate = today; st.bubbleRewardCount = 0; } if ((st.bubbleRewardCount || 0) >= 10) { document.getElementById("fish-status").innerText = "🫧 На сегодня все бонусные пузырьки собраны. Возвращайся завтра!"; return; } st.bubbleRewardCount = (st.bubbleRewardCount || 0) + 1; st.stars += 2; addXP(2); save(); document.getElementById("fish-status").innerText = "🫧 Ты лопнул золотой пузырёк (+2 ⭐)!"; };
+    b.onclick = () => { b.remove(); const today = new Date().toDateString(); if (st.bubbleRewardDate !== today) { st.bubbleRewardDate = today; st.bubbleRewardCount = 0; } if ((st.bubbleRewardCount || 0) >= 10) { document.getElementById("fish-status").innerText = " На сегодня все бонусные пузырьки собраны, Возвращайся завтра!"; return; } st.bubbleRewardCount = (st.bubbleRewardCount || 0) + 1; st.stars += 2; addXP(2); save(); document.getElementById("fish-status").innerText = " Ты лопнул золотой пузырёк (+2 ⭐)!"; };
     box.appendChild(b); setTimeout(() => b.remove(), 6000);
   }
 
@@ -1769,7 +1769,7 @@
     if (!st.unl.length) return;
     lastFeedTime = Date.now(); isFeeding = true;
     const box = document.getElementById("aqua-list"), tx = 20 + Math.random()*60, ty = 30 + Math.random()*42;
-    const food = document.createElement("div"); food.className = "food-drop"; food.innerText = "🍤";
+    const food = document.createElement("div"); food.className = "food-drop"; food.innerText = "";
     food.style.left = tx + "%"; food.style.top = "5%"; box.appendChild(food);
     setTimeout(() => food.style.top = ty + "%", 50);
 
@@ -1787,11 +1787,11 @@
       const winH = HEROES.find(x => x.id === winnerId) || HEROES[0];
       const rew = foodReward(); st.stars += rew; st.hunger = Math.min(100, st.hunger + 35);
       st.champ = winH.n; st.qFeed += 1; addXP(10);
-      document.getElementById("fish-status").innerText = `🏆 Первым съел ${winH.n}! (+${rew} ⭐)`;
+      document.getElementById("fish-status").innerText = ` Первым съел ${winH.n}! (+${rew} ⭐)`;
       st.unl.forEach(id => {
         const say = document.getElementById("say-" + id);
         if (!say) return;
-        say.innerText = id === winnerId ? "Ням! 😋" : "Не успел(";
+        say.innerText = id === winnerId ? "Ням! " : "Не успел(";
         say.style.display = "block"; fishSay[id] = true;
         setTimeout(() => { say.style.display = "none"; fishSay[id] = false; }, 2500);
       });
@@ -1802,20 +1802,20 @@
   function resetChestsUI(title) {
     document.getElementById("chest-arena").style.display = "block";
     document.getElementById("chest-title").innerText = title;
-    [0, 1, 2].forEach(i => { const b = document.getElementById("ch-" + i); b.innerText = "📦"; b.disabled = false; });
+    [0, 1, 2].forEach(i => { const b = document.getElementById("ch-" + i); b.innerText = ""; b.disabled = false; });
   }
   function cancelChest() { document.getElementById("chest-arena").style.display = "none"; chestMode = null; }
   function startHideBomb() {
     const b = parseInt(document.getElementById("bet").value);
     if (!b || b < 10 || st.stars < b) return alert("Неверная ставка (мин. 10 ⭐) или мало звёзд!");
-    pendingBet = b; chestMode = "hide"; resetChestsUI(`Ставка ${b} ⭐: выбери сундук для БОМБЫ 💣`);
+    pendingBet = b; chestMode = "hide"; resetChestsUI(`Ставка ${b} ⭐: выбери сундук для БОМБЫ `);
   }
 
   async function loadPvp() {
     const el = document.getElementById("pvp-list");
     try {
       const d = await (await fetch(DB + "/duels.json")).json();
-      if (!d) { el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Пока нет сундуков. Спрячь бомбу первым!</p>"; return; }
+      if (!d) { el.innerHTML = "<p style='color:var(--muted);font-size:12px;text-align:center;'>Пока нет сундуков, Спрячь бомбу первым!</p>"; return; }
       el.innerHTML = Object.entries(d).map(([k, v]) => `
         <div class="item">
           <div style="display:flex;align-items:center;"><img src="${v.img || 'Луни.jpg'}" onerror="this.src='Астра.jpg'" class="top-ava">
@@ -1836,7 +1836,7 @@
     if (chestMode === "hide") {
       if (st.stars < pendingBet) return alert("Мало звёзд!");
       const f = HEROES.find(x => x.id === st.fgt) || HEROES[0];
-      st.stars -= pendingBet; save(); document.getElementById("ch-" + idx).innerText = "💣";
+      st.stars -= pendingBet; save(); document.getElementById("ch-" + idx).innerText = "";
       await fetch(DB + "/duels.json", { method: "POST", body: JSON.stringify({ uid: UID, un: st.name, fn: f.n, img: st.customAva || f.img, b: pendingBet, bomb: idx }) });
       setTimeout(() => { cancelChest(); loadPvp(); }, 700);
     } else if (chestMode === "open") {
@@ -1847,13 +1847,13 @@
       st.qPvp += 1; addXP(20);
       const bombIdx = check.bomb !== undefined ? check.bomb : Math.floor(Math.random() * 3);
       if (idx !== bombIdx) {
-        document.getElementById("ch-" + idx).innerText = "✨"; document.getElementById("ch-" + bombIdx).innerText = "💣";
+        document.getElementById("ch-" + idx).innerText = ""; document.getElementById("ch-" + bombIdx).innerText = "";
         st.stars += check.b; st.wins += 1;
-        setTimeout(() => { alert(`✨ ЧИСТО! Ты забрал +${check.b} ⭐ у ${check.un}!`); cancelChest(); loadPvp(); }, 900);
+        setTimeout(() => { alert(` ЧИСТО! Ты забрал +${check.b} ⭐ у ${check.un}!`); cancelChest(); loadPvp(); }, 900);
       } else {
-        document.getElementById("ch-" + idx).innerText = "💥"; st.losses += 1;
-        if (st.shield) { st.shield = false; setTimeout(() => { alert(`🛡️ БАБАХ! Но сработал Щит PvP — твои ${check.b} ⭐ спасены!`); cancelChest(); loadPvp(); }, 900); }
-        else { st.stars -= check.b; setTimeout(() => { alert(`💥 БАБАХ! В сундуке была бомба ${check.un}! Потеряно -${check.b} ⭐`); cancelChest(); loadPvp(); }, 900); }
+        document.getElementById("ch-" + idx).innerText = ""; st.losses += 1;
+        if (st.shield) { st.shield = false; setTimeout(() => { alert(`️ БАБАХ! Но сработал Щит PvP — твои ${check.b} ⭐ спасены!`); cancelChest(); loadPvp(); }, 900); }
+        else { st.stars -= check.b; setTimeout(() => { alert(` БАБАХ! В сундуке была бомба ${check.un}! Потеряно -${check.b} ⭐`); cancelChest(); loadPvp(); }, 900); }
         const eu = await (await fetch(DB + "/users/" + check.uid + ".json")).json();
         if (eu) await fetch(DB + "/users/" + check.uid + "/stars.json", { method: "PUT", body: JSON.stringify((eu.stars || 0) + check.b * 2) });
       }
@@ -1868,20 +1868,20 @@
   }
   function updateShipOptOutUI() {
     const b = document.getElementById("ship-optout-btn");
-    if (b) b.innerText = st.shipOptOut ? "🚫 Не добавлять меня в шипы: ВКЛ." : "💗 Не добавлять меня в шипы: выкл.";
+    if (b) b.innerText = st.shipOptOut ? " Не добавлять меня в шипы: ВКЛ." : " Не добавлять меня в шипы: выкл.";
   }
   function toggleShipOptOut() {
     st.shipOptOut = !st.shipOptOut;
     save(); updateShipOptOutUI();
-    alert(st.shipOptOut ? "Хорошо! Другие игроки не смогут случайно выбрать тебя для шипа." : "Готово! Теперь тебя снова можно выбрать для шипа 💗");
+    alert(st.shipOptOut ? "Хорошо! Другие игроки не смогут случайно выбрать тебя для шипа." : "Готово! Теперь тебя снова можно выбрать для шипа ");
   }
   function shipJoke(score) {
-    if(score===100) return "СУДЬБА СВЕЛА ВАС. Даже генератор в шоке 😭";
-    if(score>=85) return "Тут уже подозрительно много химии 👀";
+    if(score===100) return "СУДЬБА СВЕЛА ВАС, Даже генератор в шоке ";
+    if(score>=85) return "Тут уже подозрительно много химии ";
     if(score>=65) return "Есть вайб! Не спугните его.";
     if(score>=40) return "Дружеский хаос — тоже совместимость.";
     if(score>=20) return "Ну… хотя бы мемы сможете обсудить.";
-    return "Генератор явно сегодня вредничает 💀";
+    return "Генератор явно сегодня вредничает ";
   }
   async function findRandomShip() {
     if(st.shipOptOut) return alert("Сначала выключи запрет на шипы, если хочешь найти пару.");
@@ -1890,7 +1890,7 @@
     try {
       const data=await (await fetch(DB+"/users.json")).json();
       const candidates=Object.entries(data||{}).filter(([id,p])=>id!==UID && p && p.shipOptOut!==true && (p.username||p.name));
-      if(!candidates.length) return alert("Пока нет других игроков, которых можно добавить в шип. Попробуй позже!");
+      if(!candidates.length) return alert("Пока нет других игроков, которых можно добавить в шип, Попробуй позже!");
       const [otherId,other]=candidates[Math.floor(Math.random()*candidates.length)];
       const me={name:TELEGRAM_NAME,username:TELEGRAM_USERNAME,img:TELEGRAM_AVATAR||((HEROES.find(x=>x.id===st.fgt)||HEROES[0]).img)};
       const them={name:other.name||"Игрок",username:other.username||"",img:other.img||"Луни.jpg"};
@@ -1901,7 +1901,7 @@
       if(!result||!result.name) throw new Error("Не удалось создать комнату");
       await openShipRoom(result.name);
       await loadShipRooms();
-    } catch(e) { alert("Не получилось создать шип-комнату. Попробуй ещё раз позже."); }
+    } catch(e) { alert("Не получилось создать шип-комнату, Попробуй ещё раз позже."); }
     finally { if(btn) btn.disabled=false; updateShipOptOutUI(); }
   }
   async function loadShipRooms() {
@@ -1912,11 +1912,11 @@
       const data=await (await fetch(DB+"/shipRooms.json")).json();
       const rooms=Object.entries(data||{}).filter(([id,r])=>r&&r.members&&r.members[UID])
         .sort((a,b)=>(Number(b[1].created)||0)-(Number(a[1].created)||0));
-      if(!rooms.length) { list.innerHTML='<p style="font-size:11px;color:var(--muted);text-align:center">Пока нет шипов. Нажми «Найти мне пару» 🎲</p>'; return; }
-      list.innerHTML='<div style="font-size:12px;font-weight:bold;margin:8px 0">💌 Твои шип-комнаты</div>'+rooms.slice(0,12).map(([id,r])=>{
+      if(!rooms.length) { list.innerHTML='<p style="font-size:11px;color:var(--muted);text-align:center">Пока нет шипов, Нажми «Найти мне пару» </p>'; return; }
+      list.innerHTML='<div style="font-size:12px;font-weight:bold;margin:8px 0"> Твои шип-комнаты</div>'+rooms.slice(0,12).map(([id,r])=>{
         const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
         const p=partner?partner[1]:{name:"Игрок"};
-        return '<div class="item"><div style="display:flex;align-items:center;gap:9px"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)"><div><b>💗 '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div></div><button class="btn btn-s" onclick="openShipRoom('+JSON.stringify(id)+')">Открыть чат</button></div>';
+        return '<div class="item"><div style="display:flex;align-items:center;gap:9px"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)"><div><b> '+shipEscape(p.name||"Игрок")+'</b><br><span style="font-size:11px;color:var(--gold)">'+Number(r.score||0)+'% совместимости</span></div></div><button class="btn btn-s" onclick="openShipRoom('+JSON.stringify(id)+')">Открыть чат</button></div>';
       }).join("");
     } catch(e) { list.innerHTML='<p style="font-size:11px;color:var(--muted)">Не удалось загрузить шипы.</p>'; }
   }
@@ -1927,11 +1927,11 @@
       activeShipRoomId=id;
       const partner=Object.entries(r.members).find(([pid])=>pid!==UID);
       const p=partner?partner[1]:{name:"Игрок"};
-      document.getElementById("ship-room-title").innerText="💞 "+TELEGRAM_NAME+" × "+(p.name||"Игрок");
+      document.getElementById("ship-room-title").innerText=" "+TELEGRAM_NAME+" × "+(p.name||"Игрок");
       const avatars=document.getElementById("ship-room-avatars");
       if(avatars) {
         const mine=r.members[UID]||{name:TELEGRAM_NAME,img:TELEGRAM_AVATAR};
-        avatars.innerHTML='<div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0"><div style="text-align:center"><img src="'+shipEscape(mine.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(mine.name||TELEGRAM_NAME)+'</div></div><div style="font-size:22px">💗</div><div style="text-align:center"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(p.name||"Игрок")+'</div></div></div>';
+        avatars.innerHTML='<div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0"><div style="text-align:center"><img src="'+shipEscape(mine.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(mine.name||TELEGRAM_NAME)+'</div></div><div style="font-size:22px"></div><div style="text-align:center"><img src="'+shipEscape(p.img||"Луни.jpg")+'" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--pink)"><div style="font-size:11px;margin-top:4px">'+shipEscape(p.name||"Игрок")+'</div></div></div>';
       }
       document.getElementById("ship-room-score").innerText=(Number(r.score)||0)+"% совместимости";
       document.getElementById("ship-room-joke").innerText=shipJoke(Number(r.score)||0);
@@ -1952,7 +1952,7 @@
     try {
       const data=await (await fetch(DB+"/shipChats/"+encodeURIComponent(activeShipRoomId)+".json")).json();
       const msgs=Object.values(data||{}).sort((a,b)=>(Number(a.created)||0)-(Number(b.created)||0)).slice(-60);
-      box.innerHTML=msgs.length?msgs.map(m=>'<div class="chat-msg"><b style="color:var(--gold)">'+shipEscape(m.name)+':</b> '+shipEscape(m.text)+'</div>').join(""):'<span style="color:var(--muted)">Пока тихо… Напиши первым(ой) 😭</span>';
+      box.innerHTML=msgs.length?msgs.map(m=>'<div class="chat-msg"><b style="color:var(--gold)">'+shipEscape(m.name)+':</b> '+shipEscape(m.text)+'</div>').join(""):'<span style="color:var(--muted)">Пока тихо… Напиши первым(ой) </span>';
       box.scrollTop=box.scrollHeight;
     } catch(e) { box.innerHTML='<span style="color:var(--muted)">Не удалось загрузить сообщения.</span>'; }
   }
@@ -1982,11 +1982,11 @@
       if (ticks >= 12) {
         clearInterval(iv); btn.disabled = false;
         if (r[0].id === r[1].id && r[1].id === r[2].id) {
-          st.stars += 100; addXP(30); document.getElementById("slot-res").innerText = "🎉 ДЖЕКПОТ ×5! Выигрыш +100 ⭐!";
+          st.stars += 100; addXP(30); document.getElementById("slot-res").innerText = " ДЖЕКПОТ ×5! Выигрыш +100 ⭐!";
         } else if (r[0].id === r[1].id || r[1].id === r[2].id || r[0].id === r[2].id) {
-          st.stars += 25; document.getElementById("slot-res").innerText = "✨ 2 совпадения! Возврат +25 ⭐";
+          st.stars += 25; document.getElementById("slot-res").innerText = " 2 совпадения! Возврат +25 ⭐";
         } else {
-          document.getElementById("slot-res").innerText = "💨 Не повезло, попробуй ещё!";
+          document.getElementById("slot-res").innerText = " Не повезло, попробуй ещё!";
         }
         save();
       }
@@ -1997,7 +1997,7 @@
     const box = document.getElementById("chat-box");
     try {
       const d = await (await fetch(DB + "/chat.json")).json();
-      if (!d) { box.innerHTML = "<span style='color:var(--muted)'>Сообщений пока нет. Напиши первым!</span>"; return; }
+      if (!d) { box.innerHTML = "<span style='color:var(--muted)'>Сообщений пока нет, Напиши первым!</span>"; return; }
       const msgs = Object.values(d).slice(-15);
       box.innerHTML = msgs.map(m => `<div class="chat-msg"><b style="color:var(--gold)">${m.u}:</b> ${m.t}</div>`).join("");
       box.scrollTop = box.scrollHeight;
@@ -2029,67 +2029,67 @@
       const leader = arr[0];
       if (leader) {
         const diff = leader.stars - st.stars;
-        document.getElementById("top-gap").innerText = diff <= 0 ? "🏆 Ты сейчас на 1-м месте среди игроков рейтинга!" : `До 1-го места (${leader.name}) осталось всего ${diff} ⭐!`;
+        document.getElementById("top-gap").innerText = diff <= 0 ? " Ты сейчас на 1-м месте среди игроков рейтинга!" : `До 1-го места (${leader.name}) осталось всего ${diff} ⭐!`;
       }
     } catch(e) {}
   }
 
   function drawQuests() {
     const qs = [
-      { id: "q1", t: "🍤 Покорми рыбок 3 раза", cur: st.qFeed, max: 3, rew: 10 },
-      { id: "q2", t: "🎰 Сделай 3 крутки карточек", cur: st.qSpin, max: 3, rew: 15 },
-      { id: "q3", t: "💣 Сыграй 1 PvP-битву", cur: st.qPvp, max: 1, rew: 20 }
+      { id: "q1", t: " Покорми рыбок 3 раза", cur: st.qFeed, max: 3, rew: 10 },
+      { id: "q2", t: " Сделай 3 крутки карточек", cur: st.qSpin, max: 3, rew: 15 },
+      { id: "q3", t: " Сыграй 1 PvP-битву", cur: st.qPvp, max: 1, rew: 20 }
     ];
     document.getElementById("quest-list").innerHTML = qs.map(q => {
       const done = st.qDone[q.id], ok = q.cur >= q.max;
       return `<div class="item">
         <div><b>${q.t}</b><br><span style="font-size:11px;color:var(--gold)">Прогресс: ${Math.min(q.cur,q.max)}/${q.max} • Награда: +${q.rew} ⭐</span></div>
-        ${done ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Получено ✓</span>` :
+        ${done ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Получено </span>` :
           `<button class="btn btn-s" ${ok?'':'disabled'} onclick="claimQ('${q.id}',${q.rew})">${ok?'Забрать':'В процессе'}</button>`}
       </div>`;
     }).join("");
   }
 
-  function claimQ(id, rew) { st.qDone[id] = true; st.stars += rew; addXP(20); save(); drawQuests(); alert(`🎯 Квест выполнен! Получено +${rew} ⭐`); }
+  function claimQ(id, rew) { st.qDone[id] = true; st.stars += rew; addXP(20); save(); drawQuests(); alert(` Квест выполнен! Получено +${rew} ⭐`); }
 
   function buy(t, pr) {
     if (t === "food") pr = foodCost();
     if (st.stars < pr) return alert("Недостаточно звёзд!");
     if (t === "skip") { st.stars -= pr; st.spinsLeft = MAX_SPINS; st.lastReset = Date.now(); updateSpinUI(); alert("⏳ Таймер сброшен! Доступно 3 новые крутки!"); }
-    if (t === "food") { if (st.foodLvl >= 5) return; st.stars -= pr; st.foodLvl += 1; alert(`🍤 Корм улучшен до ${st.foodLvl} уровня!`); }
-    if (t === "pow") { st.bp[st.fgt] = (st.bp[st.fgt] || 0) + 20; st.stars -= pr; alert("⚡ Сила бойца +20!"); }
+    if (t === "food") { if (st.foodLvl >= 5) return; st.stars -= pr; st.foodLvl += 1; alert(` Корм улучшен до ${st.foodLvl} уровня!`); }
+    if (t === "pow") { st.bp[st.fgt] = (st.bp[st.fgt] || 0) + 20; st.stars -= pr; alert(" Сила бойца +20!"); }
     if (t === "new") {
       const l = HEROES.filter(h => !st.unl.includes(h.id));
       if (!l.length) return alert("Все герои уже открыты!");
-      st.unl.push(l[0].id); st.stars -= pr; initAqua(); alert("🎉 Новый герой: " + l[0].n + "!");
+      st.unl.push(l[0].id); st.stars -= pr; initAqua(); alert(" Новый герой: " + l[0].n + "!");
     }
-    if (t === "tit") { st.tit = "Легенда Гачи 👑✨"; st.stars -= pr; alert("👑 Титул «Легенда Гачи» получен!"); }
-    if (t === "shield") { if (st.shield) return alert("У тебя уже активен Щит!"); st.shield = true; st.stars -= pr; alert("🛡️ Щит PvP активирован!"); }
+    if (t === "tit") { st.tit = "Легенда Гачи "; st.stars -= pr; alert(" Титул «Легенда Гачи» получен!"); }
+    if (t === "shield") { if (st.shield) return alert("У тебя уже активен Щит!"); st.shield = true; st.stars -= pr; alert("️ Щит PvP активирован!"); }
     save();
   }
 
 
   const WORLD_EVENTS = [
-    {t:"🌠 Звёздный дождь",d:"Сегодня над GachaStar пролетает звёздный дождь. Персонажи загадали желания!",r:15},
-    {t:"📦 Посылка без адреса",d:"У двери твоей комнаты появилась загадочная коробка. Кажется, внутри что-то полезное.",r:12},
-    {t:"🐾 День хорошего настроения",d:"Сегодня персонажи особенно общительные. Загляни к ним и подними им настроение!",r:10},
-    {t:"🪄 Маленькое чудо",d:"В мире GachaStar сегодня немного магии. Кто знает, какие секреты откроются?",r:15},
-    {t:"🌙 Тихая ночь",d:"Ночью кто-то оставил для тебя небольшой подарок. Забери его!",r:10}
+    {t:" Звёздный дождь",d:"Сегодня над GachaStar пролетает звёздный дождь, Персонажи загадали желания!",r:15},
+    {t:" Посылка без адреса",d:"У двери твоей комнаты появилась загадочная коробка, Кажется, внутри что-то полезное.",r:12},
+    {t:" День хорошего настроения",d:"Сегодня персонажи особенно общительные, Загляни к ним и подними им настроение!",r:10},
+    {t:" Маленькое чудо",d:"В мире GachaStar сегодня немного магии, Кто знает, какие секреты откроются?",r:15},
+    {t:" Тихая ночь",d:"Ночью кто-то оставил для тебя небольшой подарок, Забери его!",r:10}
   ];
   const WORLD_ROOM_SHOP = [
-    {id:"sofa",name:"Мягкий диван",ico:"🛋️",price:90},
-    {id:"lamp",name:"Звёздная лампа",ico:"💡",price:70},
-    {id:"books",name:"Полка с книгами",ico:"📚",price:110},
-    {id:"plush",name:"Плюшевый друг",ico:"🧸",price:130},
-    {id:"plant",name:"Комнатный цветок",ico:"🪴",price:60},
-    {id:"moon",name:"Лунный декор",ico:"🌙",price:160}
+    {id:"sofa",name:"Мягкий диван",ico:"️",price:90},
+    {id:"lamp",name:"Звёздная лампа",ico:"",price:70},
+    {id:"books",name:"Полка с книгами",ico:"",price:110},
+    {id:"plush",name:"Плюшевый друг",ico:"",price:130},
+    {id:"plant",name:"Комнатный цветок",ico:"",price:60},
+    {id:"moon",name:"Лунный декор",ico:"",price:160}
   ];
   const WORLD_NOTES = [
-    "«Не забывай отдыхать. Даже самым большим исследователям нужен перерыв!» — неизвестный друг",
-    "«Говорят, в аквариуме иногда появляется золотой пузырёк. Ты его уже видел(а)?»",
-    "«У каждого персонажа есть своя маленькая история. Попробуй поговорить с ними!»",
+    "«Не забывай отдыхать, Даже самым большим исследователям нужен перерыв!» — неизвестный друг",
+    "«Говорят, в аквариуме иногда появляется золотой пузырёк, Ты его уже видел(а)?»",
+    "«У каждого персонажа есть своя маленькая история, Попробуй поговорить с ними!»",
     "«Сегодня хороший день, чтобы добавить в коллекцию что-нибудь новое. ⭐»",
-    "«Если потерял(а)ся — просто начни с маленького шага. Твой мир никуда не исчезнет.»"
+    "«Если потерял(а)ся — просто начни с маленького шага, Твой мир никуда не исчезнет.»"
   ];
   function worldDayIndex() {
     const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
@@ -2100,32 +2100,32 @@
     document.getElementById("world-event-title").innerText=ev.t;
     document.getElementById("world-event-text").innerText=ev.d;
     const eb=document.getElementById("world-event-btn");
-    eb.disabled=st.worldEventClaimed; eb.innerText=st.worldEventClaimed?"Награда получена ✓":"Забрать +"+ev.r+" ⭐";
+    eb.disabled=st.worldEventClaimed; eb.innerText=st.worldEventClaimed?"Награда получена ":"Забрать +"+ev.r+" ⭐";
     document.getElementById("world-room-items").innerHTML=st.worldRoomItems.map(id=>{const cls={sofa:"room-sofa",lamp:"room-lamp-piece",books:"room-books",plush:"room-plush",plant:"room-plant",moon:"room-moon"}[id];return cls?'<div class="room-piece '+cls+'" title="'+(WORLD_ROOM_SHOP.find(a=>a.id===id)?.name||"")+'"></div>':""}).join("")+'<div class="room-floor-rug"></div>';
     document.getElementById("world-room-shop").innerHTML=WORLD_ROOM_SHOP.map(x=>{
       const owned=st.worldRoomItems.includes(x.id);
-      return '<div class="item"><div><b>'+x.ico+' '+x.name+'</b><br><span style="font-size:11px;color:var(--muted)">'+(owned?"Уже в твоей комнате":"Украшение для комнаты")+'</span></div>'+(owned?'<b style="color:#10b981">Есть ✓</b>':'<button class="btn btn-s" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
+      return '<div class="item"><div><b>'+x.ico+' '+x.name+'</b><br><span style="font-size:11px;color:var(--muted)">'+(owned?"Уже в твоей комнате":"Украшение для комнаты")+'</span></div>'+(owned?'<b style="color:#10b981">Есть </b>':'<button class="btn btn-s" onclick="buyWorldItem(\''+x.id+'\')">'+x.price+' ⭐</button>')+'</div>';
     }).join("");
     const qs=[
-      {id:"pet",t:"💖 Погладь Астру",cur:st.worldPetActions,max:1,rew:15},
-      {id:"fish",t:"🍤 Покорми рыбок",cur:st.qFeed,max:1,rew:20},
-      {id:"spin",t:"🎴 Сделай крутку",cur:st.qSpin,max:1,rew:20},
-      {id:"room",t:"🏡 Купи предмет в комнату",cur:st.worldRoomItems.length,max:1,rew:25}
+      {id:"pet",t:" Погладь Астру",cur:st.worldPetActions,max:1,rew:15},
+      {id:"fish",t:" Покорми рыбок",cur:st.qFeed,max:1,rew:20},
+      {id:"spin",t:" Сделай крутку",cur:st.qSpin,max:1,rew:20},
+      {id:"room",t:" Купи предмет в комнату",cur:st.worldRoomItems.length,max:1,rew:25}
     ];
     document.getElementById("world-quests").innerHTML=qs.map(q=>{
       const done=Boolean(st.qDone["world_"+q.id]),ok=q.cur>=q.max;
-      return '<div class="world-quest"><div><b>'+q.t+'</b><br><span style="color:var(--muted)">Прогресс: '+Math.min(q.cur,q.max)+'/'+q.max+' • +'+q.rew+' ⭐</span></div>'+(done?'<b style="color:#10b981">Получено ✓</b>':'<button class="btn btn-s" '+(ok?'':'disabled')+' onclick="claimWorldQuest(\''+q.id+'\','+q.rew+')">'+(ok?'Забрать':'В процессе')+'</button>')+'</div>';
+      return '<div class="world-quest"><div><b>'+q.t+'</b><br><span style="color:var(--muted)">Прогресс: '+Math.min(q.cur,q.max)+'/'+q.max+' • +'+q.rew+' ⭐</span></div>'+(done?'<b style="color:#10b981">Получено </b>':'<button class="btn btn-s" '+(ok?'':'disabled')+' onclick="claimWorldQuest(\''+q.id+'\','+q.rew+')">'+(ok?'Забрать':'В процессе')+'</button>')+'</div>';
     }).join("");
     const boxDone=st.worldBoxDate===new Date().toDateString();
-    for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":"📦"):"📦"):"🎁";}
-    document.getElementById("world-find-status").innerText=boxDone?"Ты уже искал(а) звезду сегодня. Возвращайся завтра!":"Выбери одну коробочку!";
+    for(let i=0;i<3;i++){const b=document.getElementById("world-box-"+i);b.disabled=boxDone;b.innerText=boxDone?(i===st.worldBoxPick?(st.worldBoxPick===worldBoxPrize()?"⭐":""):""):"";}
+    document.getElementById("world-find-status").innerText=boxDone?"Ты уже искал(а) звезду сегодня, Возвращайся завтра!":"Выбери одну коробочку!";
     const sel=document.getElementById("world-character");
     if(sel){sel.innerHTML=HEROES.filter(h=>st.unl.includes(h.id)).map(h=>'<option value="'+h.id+'">'+h.n+'</option>').join("");}
   }
   function claimWorldEvent(){
     if(st.worldEventClaimed)return;
     const ev=worldEvent();st.worldEventClaimed=true;st.stars+=ev.r;addXP(15);save();renderWorld();
-    alert("✨ Событие завершено! +"+ev.r+" ⭐ и +15 XP");
+    alert(" Событие завершено! +"+ev.r+" ⭐ и +15 XP");
   }
   function buyWorldItem(id){
     const x=WORLD_ROOM_SHOP.find(a=>a.id===id);if(!x||st.worldRoomItems.includes(id))return;
@@ -2137,16 +2137,16 @@
     const progress={pet:st.worldPetActions,fish:st.qFeed,spin:st.qSpin,room:st.worldRoomItems.length};
     if((progress[id]||0)<1)return;
     st.qDone[key]=true;st.stars+=rew;addXP(10);save();renderWorld();
-    alert("🎯 Задание выполнено! +"+rew+" ⭐");
+    alert(" Задание выполнено! +"+rew+" ⭐");
   }
   function worldBoxPrize(){return worldDayIndex()%3;}
   function pickWorldBox(i){
     if(st.worldBoxDate===new Date().toDateString())return;
     const prize=worldBoxPrize();st.worldBoxDate=new Date().toDateString();st.worldBoxPick=i;
     const found=i===prize;
-    if(found){st.stars+=15;addXP(10);document.getElementById("world-find-status").innerText="🌟 Нашла! В коробочке +15 ⭐ и +10 XP!";}
-    else{st.stars+=3;document.getElementById("world-find-status").innerText="📦 Здесь маленький утешительный подарок: +3 ⭐. Попробуй завтра!";}
-    for(let n=0;n<3;n++){const b=document.getElementById("world-box-"+n);b.disabled=true;b.innerText=n===prize?"⭐":"📦";}
+    if(found){st.stars+=15;addXP(10);document.getElementById("world-find-status").innerText=" Нашла! В коробочке +15 ⭐ и +10 XP!";}
+    else{st.stars+=3;document.getElementById("world-find-status").innerText=" Здесь маленький утешительный подарок: +3 ⭐, Попробуй завтра!";}
+    for(let n=0;n<3;n++){const b=document.getElementById("world-box-"+n);b.disabled=true;b.innerText=n===prize?"⭐":"";}
     save();
   }
   function revealWorldNote(){
@@ -2165,11 +2165,11 @@
     const log=document.getElementById("world-chat-log");const add=(txt,who)=>{const d=document.createElement("div");d.className="world-chat-line "+(who==="me"?"me":"");d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight;};
     add(st.name+": "+msg,"me");inp.value="";
     const q=msg.toLowerCase();let reply;
-    if(/привет|здравств|хай|ку\b/.test(q))reply="Привет! Это "+hero.n+"! Рад(а) тебя видеть! ✨";
-    else if(/как дела|как ты/.test(q))reply="У меня всё интересно! Сегодня в GachaStar столько всего происходит. А у тебя как?";
-    else if(/спасибо/.test(q))reply="Всегда пожалуйста! Заглядывай ко мне ещё. 💗";
-    else if(/кто ты|расскажи о себе/.test(q))reply="Я "+hero.n+"! Пока ты можешь узнавать меня постепенно. У каждого героя своя история.";
-    else reply=["Хм, интересная мысль! Расскажешь ещё?","Я запомню это на время нашего разговора! ✨","Ого! А что было дальше?","Мне нравится узнавать тебя получше как игрока GachaStar!"][Math.floor(Math.random()*4)];
+    if(/привет|здравств|хай|ку\b/.test(q))reply="Привет! Это "+hero.n+"! Рад(а) тебя видеть! ";
+    else if(/как дела|как ты/.test(q))reply="У меня всё интересно! Сегодня в GachaStar столько всего происходит, А у тебя как?";
+    else if(/спасибо/.test(q))reply="Всегда пожалуйста! Заглядывай ко мне ещё. ";
+    else if(/кто ты|расскажи о себе/.test(q))reply="Я "+hero.n+"! Пока ты можешь узнавать меня постепенно, У каждого героя своя история.";
+    else reply=["Хм, интересная мысль! Расскажешь ещё?","Я запомню это на время нашего разговора! ","Ого! А что было дальше?","Мне нравится узнавать тебя получше как игрока GachaStar!"][Math.floor(Math.random()*4)];
     window.setTimeout(()=>add(hero.n+": "+reply,"pet"),350);
   }
   function resetWorldDaily(){
@@ -2179,39 +2179,39 @@
 
   const PROFILE_FRAMES = [
     {id:"default",name:"Без рамки",ico:"⭕",price:0,css:"3px solid var(--gold)"},
-    {id:"pink",name:"Розовая",ico:"🌸",price:80,css:"4px solid #ff5d8f"},
-    {id:"ice",name:"Ледяная",ico:"❄️",price:120,css:"4px solid #7dd3fc"},
-    {id:"royal",name:"Королевская",ico:"👑",price:180,css:"4px double #fbbf24"}
+    {id:"pink",name:"Розовая",ico:"",price:80,css:"4px solid #ff5d8f"},
+    {id:"ice",name:"Ледяная",ico:"️",price:120,css:"4px solid #7dd3fc"},
+    {id:"royal",name:"Королевская",ico:"",price:180,css:"4px double #fbbf24"}
   ];
   const PROFILE_BACKGROUNDS = [
-    {id:"night",name:"Звёздная ночь",ico:"🌌",price:0,css:"linear-gradient(135deg,#21183e,#39275f)"},
-    {id:"rose",name:"Розовый рассвет",ico:"🌷",price:100,css:"linear-gradient(135deg,#542747,#8c466d)"},
-    {id:"ocean",name:"Океан",ico:"🌊",price:140,css:"linear-gradient(135deg,#123b55,#246b83)"}
+    {id:"night",name:"Звёздная ночь",ico:"",price:0,css:"linear-gradient(135deg,#21183e,#39275f)"},
+    {id:"rose",name:"Розовый рассвет",ico:"",price:100,css:"linear-gradient(135deg,#542747,#8c466d)"},
+    {id:"ocean",name:"Океан",ico:"",price:140,css:"linear-gradient(135deg,#123b55,#246b83)"}
   ];
   const EXTRA_SHOP = {
     titles: [
-      {id:"title_demon",name:"Демон рейтинга",ico:"😈",price:250},
-      {id:"title_astra",name:"Любимчик Астры",ico:"🐾",price:180},
-      {id:"title_king",name:"Король GachaStar",ico:"👑",price:500}
+      {id:"title_demon",name:"Демон рейтинга",ico:"",price:250},
+      {id:"title_astra",name:"Любимчик Астры",ico:"",price:180},
+      {id:"title_king",name:"Король GachaStar",ico:"",price:500}
     ],
     effects: [
-      {id:"effect_fire",name:"Красное пламя",ico:"🔥",price:300},
-      {id:"effect_hearts",name:"Летающие сердечки",ico:"❤️",price:350},
-      {id:"effect_lightning",name:"Красная молния",ico:"⚡",price:450}
+      {id:"effect_fire",name:"Красное пламя",ico:"",price:300},
+      {id:"effect_hearts",name:"Летающие сердечки",ico:"️",price:350},
+      {id:"effect_lightning",name:"Красная молния",ico:"",price:450}
     ],
     badges: [
       {id:"badge_star",name:"Звёздный значок",ico:"⭐",price:90},
-      {id:"badge_crown",name:"Корона профиля",ico:"👑",price:160},
-      {id:"badge_diamond",name:"Алмазный значок",ico:"💎",price:220}
+      {id:"badge_crown",name:"Корона профиля",ico:"",price:160},
+      {id:"badge_diamond",name:"Алмазный значок",ico:"",price:220}
     ],
     pets: [
-      {id:"gift_ball",name:"Мячик для Астры",ico:"🧶",price:70},
-      {id:"gift_fish",name:"Рыбка-игрушка",ico:"🐟",price:110},
-      {id:"gift_crown",name:"Мини-корона",ico:"👑",price:190}
+      {id:"gift_ball",name:"Мячик для Астры",ico:"",price:70},
+      {id:"gift_fish",name:"Рыбка-игрушка",ico:"",price:110},
+      {id:"gift_crown",name:"Мини-корона",ico:"",price:190}
     ],
     bundles: [
-      {id:"bundle_starter",name:"Набор новичка",ico:"🎁",price:450,grants:["title_astra","effect_hearts","badge_star","gift_ball"]},
-      {id:"bundle_royal",name:"Королевский набор",ico:"💎",price:1100,grants:["title_king","effect_fire","badge_crown","gift_crown"]}
+      {id:"bundle_starter",name:"Набор новичка",ico:"",price:450,grants:["title_astra","effect_hearts","badge_star","gift_ball"]},
+      {id:"bundle_royal",name:"Королевский набор",ico:"",price:1100,grants:["title_king","effect_fire","badge_crown","gift_crown"]}
     ]
   };
   function extraShopOwned(id) {
@@ -2224,7 +2224,7 @@
       el.innerHTML=EXTRA_SHOP[key].map(item => {
         const owned=key==="pets"?st.ownedPetGifts.includes(item.id):key==="bundles"?st.ownedShopBundles.includes(item.id):st.ownedShopItems.includes(item.id);
         const active=key==="titles"?st.activeShopTitle===item.id:key==="effects"?st.activeShopEffect===item.id:key==="badges"?st.activeShopBadge===item.id:key==="pets"?st.activePetGift===item.id:owned;
-        const action=owned?(key==="bundles"?"Куплено":active?"Выбрано ✓":"Надеть"):item.price+" ⭐";
+        const action=owned?(key==="bundles"?"Куплено":active?"Выбрано ":"Надеть"):item.price+" ⭐";
         return '<div class="cosmetic-item"><b>'+item.ico+' '+item.name+'</b><br><span style="color:var(--muted)">'+(owned?"Есть в коллекции":"Особый предмет")+'</span><br><button class="btn btn-s" onclick="useExtraShopItem(\''+key+'\',\''+item.id+'\')">'+action+'</button></div>';
       }).join("");
     });
@@ -2250,7 +2250,7 @@
       st.astraDiary=Array.isArray(st.astraDiary)?st.astraDiary:[];
       st.astraDiary.push({text:"Астра получила подарок: "+gift.name+" "+gift.ico+" Она очень рада!",date:new Date().toLocaleString("ru-RU")});
       st.astraDiary=st.astraDiary.slice(-30);
-      alert("🐾 Астра получила подарок! Загляни к ней.");
+      alert(" Астра получила подарок! Загляни к ней.");
     }
     save();
   }
@@ -2271,7 +2271,7 @@
     st.astraBond = Math.min(1000, (st.astraBond || 0) + points);
     const after = Math.floor(st.astraBond / 10);
     if (after > before && after > 0) {
-      st.mail.push({id:"bond_"+after,title:"💗 Новая ступень дружбы",text:"Астра стала тебе ещё ближе! Уровень дружбы: "+(after+1)+".",reward:after*2,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+      st.mail.push({id:"bond_"+after,title:" Новая ступень дружбы",text:"Астра стала тебе ещё ближе! Уровень дружбы: "+(after+1)+".",reward:after*2,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
     }
     save();
   }
@@ -2279,21 +2279,21 @@
     renderAstraExtras();
     const bondLevel = Math.floor(st.astraBond / 10) + 1;
     const bondProgress = st.astraBond % 10;
-    document.getElementById("bond-level").innerText = "Уровень " + bondLevel + " — " + (bondLevel>=10?"Лучшие друзья 💞":"дружба крепнет");
+    document.getElementById("bond-level").innerText = "Уровень " + bondLevel + " — " + (bondLevel>=10?"Лучшие друзья ":"дружба крепнет");
     document.getElementById("bond-points").innerText = bondProgress + " / 10";
     document.getElementById("bond-fill").style.width = (bondProgress*10) + "%";
-    const bondLines = ["Вы пока только знакомитесь. Астра присматривается к тебе!","Астра уже узнаёт тебя и радуется встречам.","Вы стали хорошими друзьями! Астра доверяет тебе.","Астра считает тебя очень близким другом! 💗"];
+    const bondLines = ["Вы пока только знакомитесь, Астра присматривается к тебе!","Астра уже узнаёт тебя и радуется встречам.","Вы стали хорошими друзьями! Астра доверяет тебе.","Астра считает тебя очень близким другом! "];
     document.getElementById("bond-message").innerText = bondLines[Math.min(3,Math.floor(st.astraBond/25))];
     const mailbox = document.getElementById("mailbox-list");
-    mailbox.innerHTML = st.mail.length ? st.mail.slice().reverse().map(m => '<div class="mail-row"><b>'+m.title+'</b><p>'+m.text+'</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted)">'+(m.date||"")+' • '+(m.claimed?"Получено":"Подарок: "+m.reward+" ⭐")+'</span>'+(m.claimed?'<b style="color:#22c55e">✓</b>':'<button class="btn btn-s" onclick="claimMail(\''+m.id+'\')">Забрать</button>')+'</div></div>').join("") : '<p style="font-size:12px;color:var(--muted);text-align:center">Пока писем нет. Загляни позже!</p>';
+    mailbox.innerHTML = st.mail.length ? st.mail.slice().reverse().map(m => '<div class="mail-row"><b>'+m.title+'</b><p>'+m.text+'</p><div style="display:flex;justify-content:space-between;align-items:center"><span style="color:var(--muted)">'+(m.date||"")+' • '+(m.claimed?"Получено":"Подарок: "+m.reward+" ⭐")+'</span>'+(m.claimed?'<b style="color:#22c55e"></b>':'<button class="btn btn-s" onclick="claimMail(\''+m.id+'\')">Забрать</button>')+'</div></div>').join("") : '<p style="font-size:12px;color:var(--muted);text-align:center">Пока писем нет, Загляни позже!</p>';
     const today = new Date().toDateString();
     const rewards = [10,15,20,25,30,35,50];
     const claimedToday = st.loginClaimDate === today;
-    document.getElementById("login-calendar").innerHTML = rewards.map((r,i) => '<div class="calendar-day '+(i<st.loginStreak?'done':'')+'"><b>День '+(i+1)+'</b><div style="font-size:17px;margin:3px 0">'+(i===6?'🎁':'⭐')+'</div><span>+'+r+' ⭐</span></div>').join("");
+    document.getElementById("login-calendar").innerHTML = rewards.map((r,i) => '<div class="calendar-day '+(i<st.loginStreak?'done':'')+'"><b>День '+(i+1)+'</b><div style="font-size:17px;margin:3px 0">'+(i===6?'':'⭐')+'</div><span>+'+r+' ⭐</span></div>').join("");
     document.getElementById("login-streak").innerText = "Серия: "+st.loginStreak+" дней";
     const loginBtn = document.getElementById("login-claim-btn");
     loginBtn.disabled = claimedToday;
-    loginBtn.innerText = claimedToday ? "Сегодня уже получено ✓" : "Забрать награду";
+    loginBtn.innerText = claimedToday ? "Сегодня уже получено " : "Забрать награду";
     applyProfileCosmetics();
     renderCosmeticShop();
     renderExtraShop();
@@ -2302,7 +2302,7 @@
   function claimMail(id) {
     const m=st.mail.find(x=>x.id===id); if(!m||m.claimed)return;
     m.claimed=true; st.stars+=Number(m.reward)||0; addXP(10); save();
-    alert("📬 Подарок получен: +"+(Number(m.reward)||0)+" ⭐");
+    alert(" Подарок получен: +"+(Number(m.reward)||0)+" ⭐");
   }
   function claimLoginReward() {
     const today=new Date().toDateString(); if(st.loginClaimDate===today)return;
@@ -2310,12 +2310,12 @@
     st.loginStreak = st.loginLastDate===yesterday ? (st.loginStreak%7)+1 : 1;
     const rewards=[10,15,20,25,30,35,50], reward=rewards[st.loginStreak-1];
     st.loginLastDate=today; st.loginClaimDate=today; st.stars+=reward; addXP(15+st.loginStreak*3); save();
-    alert("🗓️ День "+st.loginStreak+"! Получено +"+reward+" ⭐ и XP!");
+    alert("️ День "+st.loginStreak+"! Получено +"+reward+" ⭐ и XP!");
   }
   function renderCosmeticShop() {
     const el=document.getElementById("cosmetic-shop"); if(!el)return;
-    const frames=PROFILE_FRAMES.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedFrames.includes(x.id)?"Куплено":"Рамка аватара")+'</span><br><button class="btn btn-s" '+(st.ownedFrames.includes(x.id)?"":"onclick=\"buyCosmetic('frame','"+x.id+"',"+x.price+")\"")+'>'+ (st.selectedFrame===x.id?"Выбрано ✓":st.ownedFrames.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
-    const bgs=PROFILE_BACKGROUNDS.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedProfileBgs.includes(x.id)?"Куплено":"Фон карточки")+'</span><br><button class="btn btn-s" '+(st.ownedProfileBgs.includes(x.id)?"":"onclick=\"buyCosmetic('bg','"+x.id+"',"+x.price+")\"")+'>'+(st.selectedProfileBg===x.id?"Выбрано ✓":st.ownedProfileBgs.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
+    const frames=PROFILE_FRAMES.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedFrames.includes(x.id)?"Куплено":"Рамка аватара")+'</span><br><button class="btn btn-s" '+(st.ownedFrames.includes(x.id)?"":"onclick=\"buyCosmetic('frame','"+x.id+"',"+x.price+")\"")+'>'+ (st.selectedFrame===x.id?"Выбрано ":st.ownedFrames.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
+    const bgs=PROFILE_BACKGROUNDS.map(x=>'<div class="cosmetic-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.ownedProfileBgs.includes(x.id)?"Куплено":"Фон карточки")+'</span><br><button class="btn btn-s" '+(st.ownedProfileBgs.includes(x.id)?"":"onclick=\"buyCosmetic('bg','"+x.id+"',"+x.price+")\"")+'>'+(st.selectedProfileBg===x.id?"Выбрано ":st.ownedProfileBgs.includes(x.id)?"Выбрать":x.price+" ⭐")+'</button></div>').join("");
     el.innerHTML=frames+bgs;
   }
   function buyCosmetic(type,id,price) {
@@ -2334,27 +2334,27 @@
     if(card)card.style.background=bg.css;
   }
   const ASTRA_OUTFITS = [
-    {id:"default",name:"Домашний стиль",ico:"🐾",price:0,filter:"none"},
-    {id:"rose",name:"Розовый блеск",ico:"🌸",price:70,filter:"hue-rotate(315deg) saturate(1.15)"},
-    {id:"moon",name:"Лунный свет",ico:"🌙",price:95,filter:"hue-rotate(175deg) brightness(1.12)"},
-    {id:"mint",name:"Мятная мечта",ico:"🍃",price:110,filter:"hue-rotate(80deg) saturate(.85)"}
+    {id:"default",name:"Домашний стиль",ico:"",price:0,filter:"none"},
+    {id:"rose",name:"Розовый блеск",ico:"",price:70,filter:"hue-rotate(315deg) saturate(1.15)"},
+    {id:"moon",name:"Лунный свет",ico:"",price:95,filter:"hue-rotate(175deg) brightness(1.12)"},
+    {id:"mint",name:"Мятная мечта",ico:"",price:110,filter:"hue-rotate(80deg) saturate(.85)"}
   ];
   const ASTRA_ACCESSORIES = [
     {id:"none",name:"Без аксессуара",ico:"▫️",price:0},
-    {id:"bow",name:"Бантик",ico:"🎀",price:45},
-    {id:"crown",name:"Корона",ico:"👑",price:90},
-    {id:"flower",name:"Цветочек",ico:"🌼",price:55},
+    {id:"bow",name:"Бантик",ico:"",price:45},
+    {id:"crown",name:"Корона",ico:"",price:90},
+    {id:"flower",name:"Цветочек",ico:"",price:55},
     {id:"star",name:"Звёздочка",ico:"⭐",price:65}
   ];
   const ASTRA_ROOM = [
-    {id:"bed",name:"Уютная кроватка",ico:"🛏️",price:100},
-    {id:"books",name:"Книжная полка",ico:"📚",price:65},
-    {id:"lamp",name:"Лунная лампа",ico:"🌙",price:80},
-    {id:"plush",name:"Плюшевый друг",ico:"🧸",price:75},
-    {id:"cloud",name:"Облачный ковёр",ico:"☁️",price:90},
-    {id:"plant",name:"Цветочек",ico:"🪴",price:50}
+    {id:"bed",name:"Уютная кроватка",ico:"️",price:100},
+    {id:"books",name:"Книжная полка",ico:"",price:65},
+    {id:"lamp",name:"Лунная лампа",ico:"",price:80},
+    {id:"plush",name:"Плюшевый друг",ico:"",price:75},
+    {id:"cloud",name:"Облачный ковёр",ico:"️",price:90},
+    {id:"plant",name:"Цветочек",ico:"",price:50}
   ];
-  const MINI_MEMORY_SYMBOLS = ["⭐","🌙","💎"];
+  const MINI_MEMORY_SYMBOLS = ["⭐","",""];
   let astraMemoryTarget = -1;
   let astraMemoryShown = false;
   function addAstraDiary(note) {
@@ -2367,41 +2367,41 @@
     renderAstraNewFeatures();
     const outfitBox=document.getElementById("astra-wardrobe");
     if(outfitBox) {
-      outfitBox.innerHTML=ASTRA_OUTFITS.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraOutfit===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'outfit\',\''+x.id+'\')">'+(st.astraOutfit===x.id?"Выбрано ✓":x.price===0||st.ownedAstraOutfits?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("")+
-      ASTRA_ACCESSORIES.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraAccessory===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'accessory\',\''+x.id+'\')">'+(st.astraAccessory===x.id?"Выбрано ✓":x.price===0||st.ownedAstraAccessories?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("");
+      outfitBox.innerHTML=ASTRA_OUTFITS.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraOutfit===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'outfit\',\''+x.id+'\')">'+(st.astraOutfit===x.id?"Выбрано ":x.price===0||st.ownedAstraOutfits?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("")+
+      ASTRA_ACCESSORIES.map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(st.astraAccessory===x.id?"Надето":x.price+" ⭐")+'</span><button class="btn btn-s" onclick="chooseAstraStyle(\'accessory\',\''+x.id+'\')">'+(st.astraAccessory===x.id?"Выбрано ":x.price===0||st.ownedAstraAccessories?.includes(x.id)?"Надеть":"Купить и надеть")+'</button></div>').join("");
     }
     const room=document.getElementById("astra-room-items");
     if(room){const classes={bed:"room-bed",books:"room-books",lamp:"room-lamp-piece",plush:"room-plush",cloud:"room-cloud",plant:"room-plant"};room.innerHTML=(st.astraRoomItems||[]).map(id=>{const x=ASTRA_ROOM.find(a=>a.id===id),cls=classes[id];return x&&cls?'<div class="room-piece '+cls+'" title="'+x.name+'"></div>':""}).join("")+'<div class="room-floor-rug"></div>';}
     const shop=document.getElementById("astra-room-shop");
-    if(shop)shop.innerHTML=ASTRA_ROOM.map(x=>{const owned=(st.astraRoomItems||[]).includes(x.id);return '<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(owned?"Уже в комнате":x.price+" ⭐")+'</span><button class="btn btn-s" '+(owned?"disabled":"onclick=\"buyAstraRoomItem('"+x.id+"')\"")+'>'+(owned?"Куплено ✓":"Купить")+'</button></div>'}).join("");
+    if(shop)shop.innerHTML=ASTRA_ROOM.map(x=>{const owned=(st.astraRoomItems||[]).includes(x.id);return '<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><br><span style="color:var(--muted)">'+(owned?"Уже в комнате":x.price+" ⭐")+'</span><button class="btn btn-s" '+(owned?"disabled":"onclick=\"buyAstraRoomItem('"+x.id+"')\"")+'>'+(owned?"Куплено ":"Купить")+'</button></div>'}).join("");
     renderPetAlbum();
     const birthdayInfo=document.getElementById("pet-birthday-info");
-    if(birthdayInfo && st.petBirthday){const today=new Date(),b=new Date(st.petBirthday+"T12:00:00"),next=new Date(today.getFullYear(),b.getMonth(),b.getDate());if(next<new Date(today.getFullYear(),today.getMonth(),today.getDate()))next.setFullYear(next.getFullYear()+1);birthdayInfo.innerText="🎂 День рождения "+currentPetName()+": "+b.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+". До праздника: "+Math.ceil((next-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000)+" дн. На праздник появится особое письмо!";}
+    if(birthdayInfo && st.petBirthday){const today=new Date(),b=new Date(st.petBirthday+"T12:00:00"),next=new Date(today.getFullYear(),b.getMonth(),b.getDate());if(next<new Date(today.getFullYear(),today.getMonth(),today.getDate()))next.setFullYear(next.getFullYear()+1);birthdayInfo.innerText=" День рождения "+currentPetName()+": "+b.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+", До праздника: "+Math.ceil((next-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/86400000)+" дн, На праздник появится особое письмо!";}
     const diary=document.getElementById("astra-diary");
-    if(diary)diary.innerHTML=(st.astraDiary||[]).length?st.astraDiary.slice().reverse().map(x=>'<div class="astra-diary-entry"><span style="color:var(--gold)">'+x.date+'</span><br>'+x.text+'</div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Пока записей нет. Проведите время вместе с Астрой!</p>';
+    if(diary)diary.innerHTML=(st.astraDiary||[]).length?st.astraDiary.slice().reverse().map(x=>'<div class="astra-diary-entry"><span style="color:var(--gold)">'+x.date+'</span><br>'+x.text+'</div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Пока записей нет, Проведите время вместе с Астрой!</p>';
     applyAstraEvolution();
   }
   function renderPetAlbum(){
     const box=document.getElementById("pet-photo-album");if(!box)return;
     const photos=Array.isArray(st.petPhotos)?st.petPhotos:[];
-    box.innerHTML=photos.length?photos.slice().reverse().map(p=>'<div class="pet-photo-card"><img src="'+p.img+'" alt="'+p.name+'"><b>'+p.name+'</b><br><small>'+p.date+' • '+p.outfit+' '+p.accessory+'</small></div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Альбом пока пуст. Сохрани первый портрет!</p>';
+    box.innerHTML=photos.length?photos.slice().reverse().map(p=>'<div class="pet-photo-card"><img src="'+p.img+'" alt="'+p.name+'"><b>'+p.name+'</b><br><small>'+p.date+' • '+p.outfit+' '+p.accessory+'</small></div>').join(""):'<p style="font-size:11px;color:var(--muted);text-align:center">Альбом пока пуст, Сохрани первый портрет!</p>';
   }
   function savePetPhoto(){
     const pet=getCurrentPet(),outfit=ASTRA_OUTFITS.find(x=>x.id===st.astraOutfit)||ASTRA_OUTFITS[0],acc=ASTRA_ACCESSORIES.find(x=>x.id===st.astraAccessory)||ASTRA_ACCESSORIES[0];
     const img="https://raw.githubusercontent.com/lika92366-bit/gachastar/main/"+encodeURIComponent(pet.img);
     st.petPhotos=Array.isArray(st.petPhotos)?st.petPhotos:[];
     st.petPhotos.push({id:Date.now(),name:pet.n,img,date:new Date().toLocaleDateString("ru-RU"),outfit:outfit.name,accessory:acc.name});
-    st.petPhotos=st.petPhotos.slice(-12);addAstraDiary("В фотоальбом добавлен новый портрет "+pet.n+".");save();renderPetAlbum();showPetMessage("Щёлк! Портрет сохранён в альбом! 📸");
+    st.petPhotos=st.petPhotos.slice(-12);addAstraDiary("В фотоальбом добавлен новый портрет "+pet.n+".");save();renderPetAlbum();showPetMessage("Щёлк! Портрет сохранён в альбом! ");
   }
   function checkPetBirthday(){
     if(!st.petBirthday)return;
     const today=new Date(),date=today.toISOString().slice(0,10);
     if(date.slice(5)!==st.petBirthday.slice(5)||st.petBirthdayGiftYear===today.getFullYear())return;
     st.petBirthdayGiftYear=today.getFullYear();
-    st.mail.push({id:"pet_birthday_"+today.getFullYear(),title:"🎂 День рождения питомца!",text:"Сегодня праздник "+currentPetName()+"! Загляни в комнату и забери праздничный подарок.",reward:50,claimed:false,date:today.toLocaleDateString("ru-RU")});
+    st.mail.push({id:"pet_birthday_"+today.getFullYear(),title:" День рождения питомца!",text:"Сегодня праздник "+currentPetName()+"! Загляни в комнату и забери праздничный подарок.",reward:50,claimed:false,date:today.toLocaleDateString("ru-RU")});
     st.astraDiary=Array.isArray(st.astraDiary)?st.astraDiary:[];
-    st.astraDiary.push({text:"Сегодня день рождения "+currentPetName()+"! Вы устроили маленький праздник. 🎉",date:today.toLocaleDateString("ru-RU")});
-    try{localStorage.setItem("gs_v9_"+UID,JSON.stringify(st));}catch(e){}showPetMessage("УРАА! Сегодня мой день рождения! 🎂💗");
+    st.astraDiary.push({text:"Сегодня день рождения "+currentPetName()+"! Вы устроили маленький праздник. ",date:today.toLocaleDateString("ru-RU")});
+    try{localStorage.setItem("gs_v9_"+UID,JSON.stringify(st));}catch(e){}showPetMessage("УРАА! Сегодня мой день рождения! ");
   }
 
   function chooseAstraStyle(type,id) {
@@ -2423,17 +2423,17 @@
   }
   function applyAstraEvolution() {
     const points=Number(st.astraBond)||0,trust=Number(st.astraTrust)||0;
-    let stage=1,name="Обычная форма",emoji="🐾",filter="none";
-    if(points>=600&&trust>=90){stage=4;name="Звёздная форма";emoji="🌟";filter="brightness(1.2) saturate(1.35) drop-shadow(0 0 9px #ffe58a)";}
-    else if(points>=300&&trust>=75){stage=3;name="Лунная форма";emoji="🌙";filter="hue-rotate(160deg) saturate(1.25)";}
-    else if(points>=100&&trust>=60){stage=2;name="Сияющая форма";emoji="✨";filter="brightness(1.12) saturate(1.2)";}
+    let stage=1,name="Обычная форма",emoji="",filter="none";
+    if(points>=600&&trust>=90){stage=4;name="Звёздная форма";emoji="";filter="brightness(1.2) saturate(1.35) drop-shadow(0 0 9px #ffe58a)";}
+    else if(points>=300&&trust>=75){stage=3;name="Лунная форма";emoji="";filter="hue-rotate(160deg) saturate(1.25)";}
+    else if(points>=100&&trust>=60){stage=2;name="Сияющая форма";emoji="";filter="brightness(1.12) saturate(1.2)";}
     const outfit=ASTRA_OUTFITS.find(x=>x.id===st.astraOutfit)||ASTRA_OUTFITS[0];
     const sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label"),accessory=document.getElementById("pet-accessory-display");
     if(sprite)sprite.style.filter=[filter,outfit.filter].filter(x=>x!=="none").join(" ")||"none";
     if(label)label.innerText=emoji+" Астра • "+name;
     const acc=ASTRA_ACCESSORIES.find(x=>x.id===st.astraAccessory)||ASTRA_ACCESSORIES[0];
     if(accessory)accessory.innerText=acc.id==="none"?"":acc.ico;
-    if(stage>(Number(st.astraEvolutionSeen)||1)){st.astraEvolutionSeen=stage;st.mail.push({id:"astra_evo_"+stage,title:"✨ Новая форма Астры!",text:"Астра открыла форму «"+name+"» благодаря вашей дружбе!",reward:stage*20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});st.astraDiary.push({text:"Астра открыла новую форму: "+name+"!",date:new Date().toLocaleString("ru-RU")});}
+    if(stage>(Number(st.astraEvolutionSeen)||1)){st.astraEvolutionSeen=stage;st.mail.push({id:"astra_evo_"+stage,title:" Новая форма Астры!",text:"Астра открыла форму «"+name+"» благодаря вашей дружбе!",reward:stage*20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});st.astraDiary.push({text:"Астра открыла новую форму: "+name+"!",date:new Date().toLocaleString("ru-RU")});}
     else st.astraEvolutionSeen=Math.max(Number(st.astraEvolutionSeen)||1,stage);
   }
   function renderAstraMiniState() {
@@ -2441,7 +2441,7 @@
     if(st.miniGameDate!==today){st.miniGameDate=today;st.miniGameClaims={};}
   }
   function finishAstraMiniGame(id,reward,message) {
-    renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");
+    renderAstraMiniState();if(st.miniGameClaims[id])return alert("Эту мини-игру ты уже проходила сегодня, Возвращайся завтра!");
     st.miniGameClaims[id]=true;st.stars+=reward;addXP(8);save();
     const out=document.getElementById("astra-mini-result");if(out)out.innerText=message+" +"+reward+" ⭐";
   }
@@ -2449,54 +2449,54 @@
   function openAstraGame(id) {
     renderAstraMiniState();
     const screen=document.getElementById("astra-game-screen"),stage=document.getElementById("astra-game-stage"),title=document.getElementById("astra-game-title"),hint=document.getElementById("astra-game-instructions"),out=document.getElementById("astra-game-result");
-    if(st.miniGameClaims[id]){alert("Эту мини-игру ты уже проходила сегодня. Возвращайся завтра!");return;}
+    if(st.miniGameClaims[id]){alert("Эту мини-игру ты уже проходила сегодня, Возвращайся завтра!");return;}
     activeAstraGame=id;out.innerText="";screen.hidden=false;
-    if(id==="catch"){catchCount=0;title.innerText="🌟 Лови звёзды";hint.innerText="Нажимай на звёздочку 5 раз, пока она появляется на поле.";stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Поймано: <b id="catch-progress">0 / 5</b></div><button class="catch-star-btn" onclick="catchAstraStar()">⭐</button>';}
-    if(id==="mood"){moodAnswer=(new Date().getDate()+new Date().getMonth())%3;const clues=["Астра сегодня полна энергии и хочет играть!","Астра зевает и мечтает немного поспать.","Астра немного сердится и хочет побыть одна."];title.innerText="🔮 Настроение Астры";hint.innerText=clues[moodAnswer];stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Какое у неё настроение?</div>'+["😸 Весёлая","😴 Сонная","😾 Сердитая"].map((x,i)=>'<button class="game-choice" onclick="answerAstraMood('+i+')">'+x+'</button>').join("");}
-    if(id==="memory"){memoryAnswer=(new Date().getDate()*7+new Date().getMonth())%3;memoryVisible=true;title.innerText="🧠 Проверка памяти";hint.innerText="Запомни символ, затем нажми «Скрыть» и выбери его из вариантов.";stage.innerHTML='<div id="memory-symbol" style="font-size:58px;width:100%;text-align:center">'+MINI_MEMORY_SYMBOLS[memoryAnswer]+'</div><button class="btn btn-s" onclick="hideAstraMemory()">Скрыть символ</button>';}
+    if(id==="catch"){catchCount=0;title.innerText=" Лови звёзды";hint.innerText="Нажимай на звёздочку 5 раз, пока она появляется на поле.";stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Поймано: <b id="catch-progress">0 / 5</b></div><button class="catch-star-btn" onclick="catchAstraStar()">⭐</button>';}
+    if(id==="mood"){moodAnswer=(new Date().getDate()+new Date().getMonth())%3;const clues=["Астра сегодня полна энергии и хочет играть!","Астра зевает и мечтает немного поспать.","Астра немного сердится и хочет побыть одна."];title.innerText=" Настроение Астры";hint.innerText=clues[moodAnswer];stage.innerHTML='<div style="width:100%;text-align:center;color:#fff">Какое у неё настроение?</div>'+[" Весёлая"," Сонная"," Сердитая"].map((x,i)=>'<button class="game-choice" onclick="answerAstraMood('+i+')">'+x+'</button>').join("");}
+    if(id==="memory"){memoryAnswer=(new Date().getDate()*7+new Date().getMonth())%3;memoryVisible=true;title.innerText=" Проверка памяти";hint.innerText="Запомни символ, затем нажми «Скрыть» и выбери его из вариантов.";stage.innerHTML='<div id="memory-symbol" style="font-size:58px;width:100%;text-align:center">'+MINI_MEMORY_SYMBOLS[memoryAnswer]+'</div><button class="btn btn-s" onclick="hideAstraMemory()">Скрыть символ</button>';}
     screen.scrollIntoView({behavior:"smooth",block:"center"});
   }
   function closeAstraGame(){document.getElementById("astra-game-screen").hidden=true;activeAstraGame="";memoryVisible=false;}
-  function catchAstraStar(){if(activeAstraGame!=="catch")return;catchCount++;const p=document.getElementById("catch-progress");if(p)p.innerText=catchCount+" / 5";const stage=document.getElementById("astra-game-stage");if(catchCount>=5){stage.innerHTML='<div style="font-size:42px">🌟✨🌟</div><b>Все звёзды пойманы!</b>';finishAstraMiniGame("catch",5+Math.floor(Math.random()*5),"Ты поймала все 5 звёзд!");}else{const btn=stage.querySelector(".catch-star-btn");if(btn){btn.style.transform="translate("+((catchCount%2)?28:-24)+"px,"+((catchCount%2)?-10:12)+"px) rotate("+((catchCount*37)%70-35)+"deg)";btn.innerText=catchCount%2?"🌟":"⭐";}}}
-  function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px">💗</div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px">🐾</div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?10:3,good?"Настроение угадано!":"Попытка засчитана!");}
+  function catchAstraStar(){if(activeAstraGame!=="catch")return;catchCount++;const p=document.getElementById("catch-progress");if(p)p.innerText=catchCount+" / 5";const stage=document.getElementById("astra-game-stage");if(catchCount>=5){stage.innerHTML='<div style="font-size:42px"></div><b>Все звёзды пойманы!</b>';finishAstraMiniGame("catch",5+Math.floor(Math.random()*5),"Ты поймала все 5 звёзд!");}else{const btn=stage.querySelector(".catch-star-btn");if(btn){btn.style.transform="translate("+((catchCount%2)?28:-24)+"px,"+((catchCount%2)?-10:12)+"px) rotate("+((catchCount*37)%70-35)+"deg)";btn.innerText=catchCount%2?"":"⭐";}}}
+  function answerAstraMood(choice){if(activeAstraGame!=="mood")return;const good=Number(choice)===moodAnswer;document.getElementById("astra-game-stage").innerHTML=good?'<div style="font-size:44px"></div><b>Ты правильно поняла Астру!</b>':'<div style="font-size:44px"></div><b>Не совсем! Но спасибо, что попыталась.</b>';finishAstraMiniGame("mood",good?10:3,good?"Настроение угадано!":"Попытка засчитана!");}
   function hideAstraMemory(){if(activeAstraGame!=="memory"||!memoryVisible)return;memoryVisible=false;document.getElementById("astra-game-stage").innerHTML='<div style="width:100%;text-align:center;font-size:13px">Какой символ ты запомнила?</div>'+MINI_MEMORY_SYMBOLS.map((x,i)=>'<button class="game-choice" onclick="answerAstraMemory('+i+')">'+x+'</button>').join("");}
-  function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"🎉":"💫")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?12:3,good?"Память не подвела!":"Попытка завершена!");}
+  function answerAstraMemory(choice){if(activeAstraGame!=="memory")return;const good=Number(choice)===memoryAnswer;document.getElementById("astra-game-stage").innerHTML='<div style="font-size:42px">'+(good?"":"")+'</div><b>'+(good?"Верно! Отличная память!":"Не угадала, но хорошая попытка!")+'</b>';finishAstraMiniGame("memory",good?12:3,good?"Память не подвела!":"Попытка завершена!");}
 
 
   const ASTRA_RECIPES = [
-    {id:"berry",name:"Ягодная тарелка",ico:"🍓",cost:0,hunger:25,desc:"Сладкие ягоды — первое любимое блюдо."},
-    {id:"cake",name:"Звёздный кекс",ico:"🧁",cost:35,hunger:40,desc:"Нежный кекс с сахарной пудрой."},
-    {id:"soup",name:"Лунный суп",ico:"🍲",cost:55,hunger:55,desc:"Тёплый суп для уютного вечера."},
-    {id:"cookie",name:"Печенье-сердечко",ico:"🍪",cost:45,hunger:35,desc:"Хрустящее печенье с любовью."}
+    {id:"berry",name:"Ягодная тарелка",ico:"",cost:0,hunger:25,desc:"Сладкие ягоды — первое любимое блюдо."},
+    {id:"cake",name:"Звёздный кекс",ico:"",cost:35,hunger:40,desc:"Нежный кекс с сахарной пудрой."},
+    {id:"soup",name:"Лунный суп",ico:"",cost:55,hunger:55,desc:"Тёплый суп для уютного вечера."},
+    {id:"cookie",name:"Печенье-сердечко",ico:"",cost:45,hunger:35,desc:"Хрустящее печенье с любовью."}
   ];
   var ASTRA_TRAITS = [
-    {id:"playful",name:"Игривый",ico:"🎈",line:"Астра любит игры и весёлые занятия."},
-    {id:"shy",name:"Стеснительный",ico:"🌷",line:"Астра сначала смущается, но быстро привыкает."},
-    {id:"sassy",name:"С характером",ico:"😼",line:"Астра иногда вредничает и любит спорить."},
-    {id:"sweet",name:"Ласковый",ico:"💗",line:"Астра особенно любит заботу и добрые слова."}
+    {id:"playful",name:"Игривый",ico:"",line:"Астра любит игры и весёлые занятия."},
+    {id:"shy",name:"Стеснительный",ico:"",line:"Астра сначала смущается, но быстро привыкает."},
+    {id:"sassy",name:"С характером",ico:"",line:"Астра иногда вредничает и любит спорить."},
+    {id:"sweet",name:"Ласковый",ico:"",line:"Астра особенно любит заботу и добрые слова."}
   ];
   const ASTRA_STORY = [
-    {title:"Глава 1. Незнакомый огонёк",text:"Вечером Астра замечает за окном маленький мерцающий огонёк. «Как думаешь, нам стоит проверить, что это?»",a:"Пойти вместе",b:"Сначала подготовиться",ra:"Вы отправились к окну. Огонёк оказался крошечной звёздочкой, которая потеряла дорогу домой.",rb:"Вы приготовили фонарик и плед. Астра почувствовала себя увереннее, и звёздочка подлетела ближе."},
-    {title:"Глава 2. Звёздный подарок",text:"Звёздочка оставила вам сияющую коробочку. Астра смотрит на тебя: «Откроем сейчас или сохраним на память?»",a:"Открыть коробочку",b:"Оставить на полке",ra:"Внутри оказался блестящий значок. Астра прикрепила его к дневнику.",rb:"Вы поставили коробочку на полку. Теперь она мягко светится по вечерам."},
-    {title:"Конец первой истории",text:"Астра улыбается: «Это было наше маленькое приключение. Давай однажды отправимся ещё дальше!»",a:"Перечитать историю",b:"Завершить",ra:"Вы снова вспомнили приключение и улыбнулись.",rb:"История сохранена в дневнике Астры."}
+    {title:"Глава 1, Незнакомый огонёк",text:"Вечером Астра замечает за окном маленький мерцающий огонёк. «Как думаешь, нам стоит проверить, что это?»",a:"Пойти вместе",b:"Сначала подготовиться",ra:"Вы отправились к окну, Огонёк оказался крошечной звёздочкой, которая потеряла дорогу домой.",rb:"Вы приготовили фонарик и плед, Астра почувствовала себя увереннее, и звёздочка подлетела ближе."},
+    {title:"Глава 2, Звёздный подарок",text:"Звёздочка оставила вам сияющую коробочку, Астра смотрит на тебя: «Откроем сейчас или сохраним на память?»",a:"Открыть коробочку",b:"Оставить на полке",ra:"Внутри оказался блестящий значок, Астра прикрепила его к дневнику.",rb:"Вы поставили коробочку на полку, Теперь она мягко светится по вечерам."},
+    {title:"Конец первой истории",text:"Астра улыбается: «Это было наше маленькое приключение, Давай однажды отправимся ещё дальше!»",a:"Перечитать историю",b:"Завершить",ra:"Вы снова вспомнили приключение и улыбнулись.",rb:"История сохранена в дневнике Астры."}
   ];
   function renderAstraNewFeatures(){
     const traitsBox=document.getElementById("astra-traits");
-    if(traitsBox && Array.isArray(ASTRA_TRAITS)){const activeTrait=(st.petTraits||{})[st.companionId]||(st.companionId==="ast"?st.petTrait:"playful");traitsBox.innerHTML=ASTRA_TRAITS.map(t=>'<button class="astra-extra-item" style="border-color:'+(activeTrait===t.id?'#ef4444':'var(--muted)')+'" onclick="setAstraTrait(\''+t.id+'\')"><b>'+t.ico+' '+t.name+(activeTrait===t.id?' ✓':'')+'</b><p>'+t.line+'</p></button>').join("");}
+    if(traitsBox && Array.isArray(ASTRA_TRAITS)){const activeTrait=(st.petTraits||{})[st.companionId]||(st.companionId==="ast"?st.petTrait:"playful");traitsBox.innerHTML=ASTRA_TRAITS.map(t=>'<button class="astra-extra-item" style="border-color:'+(activeTrait===t.id?'#ef4444':'var(--muted)')+'" onclick="setAstraTrait(\''+t.id+'\')"><b>'+t.ico+' '+t.name+(activeTrait===t.id?' ':'')+'</b><p>'+t.line+'</p></button>').join("");}
     const companions=document.getElementById("companion-collection");
     if(companions)companions.innerHTML="<p class='feature-hint'>Питомцев можно менять прямо в карточке питомца на вкладке «Профиль».</p>";
     const story=document.getElementById("astra-story");
     if(story){const step=Math.min(st.storyStep,ASTRA_STORY.length-1),ch=ASTRA_STORY[step];story.innerHTML='<b>'+ch.title+'</b><p style="margin:8px 0;line-height:1.45">'+ch.text+'</p><div class="story-choices"><button class="btn btn-s" onclick="chooseAstraStory(0)">'+ch.a+'</button><button class="btn btn-s" onclick="chooseAstraStory(1)">'+ch.b+'</button></div>'+(st.storyChoices.length?'<p class="feature-hint">Последний выбор: '+st.storyChoices[st.storyChoices.length-1]+'</p>':'');}
     const visits=document.getElementById("room-visits");
-    if(visits)visits.innerHTML=[{id:"noa",name:"Комната Ноа",ico:"🌙",desc:"Тихий уголок с мягким светом."},{id:"kiki",name:"Комната Кики",ico:"🌸",desc:"Яркая комната с цветами."},{id:"yui",name:"Комната Юи",ico:"☁️",desc:"Светлая комната для отдыха."}].map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><p>'+x.desc+'</p><button class="btn btn-s" onclick="visitAstraRoom(\''+x.id+'\')">Посетить</button></div>').join("");
-    const notes=document.getElementById("guest-note-list");if(notes)notes.innerHTML=(st.guestNotes||[]).slice(-5).reverse().map(n=>'<div class="astra-diary-entry">💌 '+n+'</div>').join("");
-    const cards=document.getElementById("astra-cards");if(cards)cards.innerHTML=HEROES.map(h=>{const have=st.unl.includes(h.id)||st.cardCollection.includes(h.id);return '<div class="badge-item '+(have?'':'off')+'"><span style="font-size:20px">'+(have?'🎴':'🔒')+'</span><span>'+h.n+'<br><small>'+(have?'В коллекции':h.rar)+'</small></span></div>';}).join("");
+    if(visits)visits.innerHTML=[{id:"noa",name:"Комната Ноа",ico:"",desc:"Тихий уголок с мягким светом."},{id:"kiki",name:"Комната Кики",ico:"",desc:"Яркая комната с цветами."},{id:"yui",name:"Комната Юи",ico:"️",desc:"Светлая комната для отдыха."}].map(x=>'<div class="astra-extra-item"><b>'+x.ico+' '+x.name+'</b><p>'+x.desc+'</p><button class="btn btn-s" onclick="visitAstraRoom(\''+x.id+'\')">Посетить</button></div>').join("");
+    const notes=document.getElementById("guest-note-list");if(notes)notes.innerHTML=(st.guestNotes||[]).slice(-5).reverse().map(n=>'<div class="astra-diary-entry"> '+n+'</div>').join("");
+    const cards=document.getElementById("astra-cards");if(cards)cards.innerHTML=HEROES.map(h=>{const have=st.unl.includes(h.id)||st.cardCollection.includes(h.id);return '<div class="badge-item '+(have?'':'off')+'"><span style="font-size:20px">'+(have?'':'')+'</span><span>'+h.n+'<br><small>'+(have?'В коллекции':h.rar)+'</small></span></div>';}).join("");
     const kitchen=document.getElementById("astra-kitchen");if(kitchen)kitchen.innerHTML=ASTRA_RECIPES.map(r=>{const owned=st.recipesOwned.includes(r.id);return '<div class="astra-extra-item"><b>'+r.ico+' '+r.name+'</b><p>'+r.desc+'</p><small>'+(owned?'Рецепт открыт':r.cost+' ⭐ • +'+r.hunger+' сытости')+'</small><button class="btn btn-s" '+(owned?'onclick="cookAstraMeal(\''+r.id+'\')"':'onclick="unlockAstraRecipe(\''+r.id+'\')"')+'>'+(owned?'Приготовить':'Открыть рецепт')+'</button></div>';}).join("");
     const weather=document.getElementById("astra-weather");
-    if(weather){const today=new Date().toDateString();if(st.weatherDay!==today){st.weatherDay=today;const kinds=[["☀️","Солнечно"],["🌧️","Дождливо"],["❄️","Снежно"],["🌈","Радужно"],["☁️","Облачно"]];const pick=kinds[(new Date().getDate()+new Date().getMonth())%kinds.length];st.weatherType=pick[1];}const hour=new Date().getHours(),period=hour>=6&&hour<12?"Утро":hour>=12&&hour<18?"День":hour>=18&&hour<22?"Вечер":"Ночь";weather.innerText=st.weatherType+" • "+period+". "+(period==="Ночь"?"В окне мерцают звёзды.":"Астра наблюдает за погодой вместе с тобой.");}
-    const friends=document.getElementById("astra-friends");if(friends)friends.innerHTML=(st.localFriends||[]).length?st.localFriends.map((x,i)=>'<div class="astra-extra-item">👤 '+x+'<button class="btn btn-s" onclick="removeLocalFriend('+i+')">Удалить</button></div>').join(""):'<p class="feature-hint">Пока список пуст.</p>';
+    if(weather){const today=new Date().toDateString();if(st.weatherDay!==today){st.weatherDay=today;const kinds=[["️","Солнечно"],["️","Дождливо"],["️","Снежно"],["","Радужно"],["️","Облачно"]];const pick=kinds[(new Date().getDate()+new Date().getMonth())%kinds.length];st.weatherType=pick[1];}const hour=new Date().getHours(),period=hour>=6&&hour<12?"Утро":hour>=12&&hour<18?"День":hour>=18&&hour<22?"Вечер":"Ночь";weather.innerText=st.weatherType+" • "+period+". "+(period==="Ночь"?"В окне мерцают звёзды.":"Астра наблюдает за погодой вместе с тобой.");}
+    const friends=document.getElementById("astra-friends");if(friends)friends.innerHTML=(st.localFriends||[]).length?st.localFriends.map((x,i)=>'<div class="astra-extra-item"> '+x+'<button class="btn btn-s" onclick="removeLocalFriend('+i+')">Удалить</button></div>').join(""):'<p class="feature-hint">Пока список пуст.</p>';
     const trait=document.getElementById("astra-traits");if(trait)trait.innerHTML=ASTRA_TRAITS.map(t=>'<button class="trait-choice '+(st.petTrait===t.id?'selected':'')+'" onclick="setAstraTrait(\''+t.id+'\')">'+t.ico+' '+t.name+'</button>').join("");
-    const event=document.getElementById("astra-season-event");if(event){const m=new Date().getMonth(),season=m===11||m===0?"Зимняя сказка":m>=2&&m<=4?"Весеннее пробуждение":m>=5&&m<=7?"Летние звёзды":"Осенние огоньки";const reward=25;event.innerHTML='<b>🎉 '+season+'</b><p>Сезонное событие: загляни к Астре и забери небольшой подарок.</p><button class="btn btn-s" '+(st.eventClaimed===season?'disabled':'onclick="claimAstraSeason(\''+season+'\')"')+'>'+(st.eventClaimed===season?'Награда получена ✓':'Забрать +25 ⭐')+'</button>';}
+    const event=document.getElementById("astra-season-event");if(event){const m=new Date().getMonth(),season=m===11||m===0?"Зимняя сказка":m>=2&&m<=4?"Весеннее пробуждение":m>=5&&m<=7?"Летние звёзды":"Осенние огоньки";const reward=25;event.innerHTML='<b> '+season+'</b><p>Сезонное событие: загляни к Астре и забери небольшой подарок.</p><button class="btn btn-s" '+(st.eventClaimed===season?'disabled':'onclick="claimAstraSeason(\''+season+'\')"')+'>'+(st.eventClaimed===season?'Награда получена ':'Забрать +25 ⭐')+'</button>';}
     const dream=document.getElementById("astra-dream");if(dream&&st.petDreams.length)dream.innerText=st.petDreams[st.petDreams.length-1];
   }
   function getCurrentPet(){return HEROES.find(h=>h.id===st.companionId)||HEROES.find(h=>h.id==="ast")||HEROES[0];}
@@ -2513,12 +2513,12 @@
     if(!available.some(h=>h.id===st.companionId))st.companionId="ast";
     box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
-    if(title)title.innerText="🐾 ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
+    if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
     if(sprite){sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";}
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
-    if(hungerTitle)hungerTitle.innerText="🍽️ Голод "+pet.n;
-    if(fatigueTitle)fatigueTitle.innerText="😴 Усталость "+pet.n;
+    if(hungerTitle)hungerTitle.innerText="️ Голод "+pet.n;
+    if(fatigueTitle)fatigueTitle.innerText=" Усталость "+pet.n;
     if(fatiguePanelTitle)fatiguePanelTitle.innerText="Насколько "+pet.n+" устал(а)";
     updateAstraTrustUI();updatePetHungerUI();updatePetFatigueUI();
   }
@@ -2528,7 +2528,7 @@
   function visitAstraRoom(id){const names={noa:"Ноа",kiki:"Кики",yui:"Юи"};st.roomVisits++;st.guestNotes.push("Ты заглянула в комнату "+names[id]+". "+new Date().toLocaleDateString("ru-RU"));st.guestNotes=st.guestNotes.slice(-10);save();addAstraDiary("Ты посетила комнату "+names[id]+".");alert("Ты заглянула в комнату "+names[id]+"! Это локальная игровая комната-предпросмотр.");}
   function leaveGuestNote(){const input=document.getElementById("guest-note-input"),v=(input.value||"").trim();if(!v)return;st.guestNotes.push(TELEGRAM_NAME+": "+v);st.guestNotes=st.guestNotes.slice(-10);input.value="";save();}
   function unlockAstraRecipe(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||st.recipesOwned.includes(id))return;if(st.stars<r.cost)return alert("Не хватает звёзд!");st.stars-=r.cost;st.recipesOwned.push(id);save();}
-  function cookAstraMeal(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||!st.recipesOwned.includes(id))return;if(st.petHunger>=100)return alert(currentPetName()+" уже сыт(а)!");st.petHunger=Math.min(100,st.petHunger+r.hunger);st.petHungerAt=Date.now();st.cookedMeals++;st.astraTrust=Math.min(100,st.astraTrust+2);addAstraBond(2);save();showPetMessage(currentPetName()+" понравилось "+r.name+"! Очень вкусно! 💗");addAstraDiary("Ты приготовила для Астры: "+r.name+".");}
+  function cookAstraMeal(id){const r=ASTRA_RECIPES.find(x=>x.id===id);if(!r||!st.recipesOwned.includes(id))return;if(st.petHunger>=100)return alert(currentPetName()+" уже сыт(а)!");st.petHunger=Math.min(100,st.petHunger+r.hunger);st.petHungerAt=Date.now();st.cookedMeals++;st.astraTrust=Math.min(100,st.astraTrust+2);addAstraBond(2);save();showPetMessage(currentPetName()+" понравилось "+r.name+"! Очень вкусно! ");addAstraDiary("Ты приготовила для Астры: "+r.name+".");}
   function addLocalFriend(){const i=document.getElementById("friend-name-input"),v=(i.value||"").trim();if(!v)return;st.localFriends=Array.isArray(st.localFriends)?st.localFriends:[];if(st.localFriends.includes(v))return alert("Этот контакт уже есть.");st.localFriends.push(v);i.value="";save();}
   function removeLocalFriend(index){if(!Array.isArray(st.localFriends))return;st.localFriends.splice(index,1);save();}
   function setAstraTrait(id){const t=ASTRA_TRAITS.find(x=>x.id===id);if(!t)return;st.petTraits=st.petTraits||{};st.petTraits[st.companionId]=id;if(st.companionId==="ast")st.petTrait=id;save();showPetMessage(t.line);}
@@ -2538,14 +2538,14 @@
   function ensureWelcomeMail() {
     if(st.mailWelcomeSent)return;
     st.mailWelcomeSent=true;
-    st.mail.push({id:"welcome_"+UID,title:"🌟 Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
+    st.mail.push({id:"welcome_"+UID,title:" Добро пожаловать в GachaStar!",text:"Спасибо, что играешь! Забери небольшой приветственный подарок.",reward:20,claimed:false,date:new Date().toLocaleDateString("ru-RU")});
   }
   ensureWelcomeMail();
 
   function playEntryDecorations() {
     const layer = document.getElementById("entry-sparkles");
     if (!layer) return;
-    const symbols = ["✦", "✧", "♥", "✦", "•"];
+    const symbols = ["", "", "", "", "•"];
     for (let i = 0; i < 26; i++) {
       const spark = document.createElement("span");
       spark.className = "entry-sparkle";
@@ -2558,7 +2558,7 @@
     setTimeout(() => { layer.innerHTML = ""; }, 4000);
     const welcome = document.createElement("div");
     welcome.className = "entry-welcome";
-    welcome.innerHTML = '<i class="welcome-decor">✦ ♥ ✧ ♥ ✦</i><strong>♥ ДОБРО ПОЖАЛОВАТЬ ♥</strong><span></span><small class="welcome-sub">✧ GACHASTAR ✧</small>';
+    welcome.innerHTML = '<i class="welcome-decor">    </i><strong> ДОБРО ПОЖАЛОВАТЬ </strong><span></span><small class="welcome-sub"> GACHASTAR </small>';
     welcome.querySelector("span").textContent = (TELEGRAM_NAME || "Игрок") + ", рады видеть тебя в GachaStar!";
     document.body.appendChild(welcome);
     setTimeout(() => welcome.remove(), 4400);
