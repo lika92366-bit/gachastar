@@ -1043,7 +1043,7 @@ body{padding:64px 12px 82px!important}
 #t-prof .pet-sprite-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 7px 7px rgba(0,0,0,.25));transition:transform .28s ease,filter .28s ease}
 #t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping){width:270px!important;height:330px!important;max-height:85%;}
 #t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite{width:270px!important;height:330px!important;}
-#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite-image{position:absolute!important;top:auto!important;right:auto!important;left:50%!important;bottom:-15px!important;height:390px!important;width:auto!important;max-height:none!important;transform:translateX(-50%)!important;transform-origin:center bottom;object-fit:contain;object-position:center bottom;}
+#t-prof .pet-walker[data-pet-id="ast"]:not(.sleeping) .pet-sprite-image{position:absolute!important;top:auto!important;right:auto!important;left:50%!important;bottom:8px!important;height:335px!important;width:auto!important;max-height:none!important;transform:translateX(-50%)!important;transform-origin:center bottom;object-fit:contain;object-position:center bottom;}
 #t-prof .pet-pose-mark{position:absolute;z-index:7;right:5px;top:6px;min-width:25px;min-height:25px;display:grid;place-items:center;font-size:25px;line-height:1;filter:drop-shadow(0 2px 4px #0009);pointer-events:none}
 #t-prof .pet-pose-mark:empty{display:none}
 #t-prof .pet-walker[data-pet-id]:not([data-pet-id="ast"]).sleeping .pet-sprite-image{transform:rotate(-10deg) translateY(9px) scale(.83);filter:brightness(.82) saturate(.72) drop-shadow(0 6px 6px #0007)}
@@ -2261,9 +2261,8 @@ body{padding:64px 12px 82px!important}
     if(status)status.innerText=trust>=80?" "+name+" тебе очень доверяет!":trust>=60?" "+name+" считает тебя близким другом.":trust>=40?" "+name+" постепенно привыкает к тебе.":trust>=20?" "+name+" пока осторожничает.":" "+name+" пока почти не доверяет.";
   }
   function changeAstraTrust(delta) {
-    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0)),now=Date.now(),stats=st.petStatsById[st.companionId||"ast"]||(st.petStatsById[st.companionId||"ast"]=petStatDefaults());
-    let amount=Number(delta)||0;
-    if(amount>0){if(now-(Number(stats.trustGainAt)||0)<300000)return;amount=1;stats.trustGainAt=now;}
+    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
+    const amount=Number(delta)||0;
     st.astraTrust=Math.max(0,Math.min(100,before+amount));
     if(amount!==0 && Math.floor(before/20)!==Math.floor(st.astraTrust/20)) addAstraDiary(st.astraTrust>before?"Доверие "+currentPetName()+" постепенно выросло.":"Доверие "+currentPetName()+" снизилось, Ей нужно немного заботы.");
     updateAstraTrustUI(); save();
@@ -3949,13 +3948,32 @@ body{padding:64px 12px 82px!important}
   setInterval(updatePetHunger, 60000);
   applyTheme(); save(); initAqua(); updateSpinUI();
 
-  // Надёжная делегация: обработчики остаются рабочими даже после перерисовки карточки.
+  // Все шесть действий доступны при любом настроении и уровне доверия.
+  // Обида влияет только на отображение настроения, но не блокирует нажатия.
+  function releasePetMoodLocks() {
+    const state=getCurrentPetState();
+    state.ignoreUntil=0;
+    state.overfedUntil=0;
+    document.querySelectorAll("#t-prof .pet-actions [data-pet-action]").forEach(button=>{
+      button.disabled=false;
+      button.removeAttribute("disabled");
+      button.removeAttribute("aria-disabled");
+    });
+  }
+  document.querySelectorAll("#t-prof .pet-actions [data-pet-action]").forEach(button=>{
+    button.disabled=false;
+    button.removeAttribute("disabled");
+    button.removeAttribute("aria-disabled");
+  });
   document.addEventListener("click",function(event){
     const button=event.target&&event.target.closest?event.target.closest("#t-prof .pet-actions [data-pet-action]"):null;
     if(!button)return;
     event.preventDefault();event.stopPropagation();
     const actions={pet:petMascot,hug:hugAstra,feed:feedAstra,hit:hitAstra,play:playWithPet,nap:napWithPet};
-    const run=actions[button.dataset.petAction];if(typeof run==="function")run();
+    const run=actions[button.dataset.petAction];
+    if(typeof run!=="function")return;
+    releasePetMoodLocks();
+    run();
     const sprite=document.getElementById("pet-sprite");
     if(sprite){sprite.classList.remove("pet-action-bounce");void sprite.offsetWidth;sprite.classList.add("pet-action-bounce");setTimeout(()=>sprite.classList.remove("pet-action-bounce"),650);}
   },true);
