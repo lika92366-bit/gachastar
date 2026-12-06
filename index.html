@@ -1752,6 +1752,47 @@ body:has(#t-mailbox.active) .header .site-title{color:#fff0f5!important;text-sha
 #t-customize .customize-product-button:disabled{opacity:1;cursor:default}
 @media(max-width:360px){#t-customize .customize-grid{gap:7px}#t-customize .customize-product{padding:7px}#t-customize .customize-tab{font-size:10px}}
 body:has(#t-customize.active) header h1,body:has(#t-customize.active) .logo,body:has(#t-customize.active) .site-title{color:#f8eaf1!important}
+
+/* Unified burgundy / dusty-rose styling for More subpages */
+#t-characters,#t-bonds,#t-studio,#t-staff{padding-top:12px!important;color:#f4eaf0}
+#t-characters .more-screen-back,#t-bonds .more-screen-back,#t-studio .more-screen-back,#t-staff .more-screen-back{display:inline-flex;align-items:center;border:1px solid rgba(220,157,187,.25);border-radius:13px;background:linear-gradient(135deg,#49243a,#2c1929);color:#f7dce9;padding:10px 15px;font-size:12px;font-weight:800;margin:0 0 12px;box-shadow:0 5px 15px rgba(15,4,12,.22)}
+#t-characters .card,#t-characters .feature-card,#t-bonds .card,#t-studio .card,#t-staff .card{background:linear-gradient(155deg,rgba(72,39,58,.97),rgba(35,23,34,.99))!important;border:1px solid rgba(220,157,187,.18)!important;border-radius:18px;box-shadow:0 9px 22px rgba(12,4,10,.16)}
+#t-characters .title,#t-bonds .title,#t-studio .title,#t-staff .title,#t-characters .feature-title{color:#fff0f6!important}
+#t-characters p,#t-bonds p,#t-studio p,#t-staff p,#t-characters .feature-hint{color:#cbbac4!important}
+#t-characters .character-hub-card{background:linear-gradient(145deg,#543247,#30202f)!important;border:1px solid rgba(221,164,190,.25)!important;color:#fff!important;border-radius:14px;transition:box-shadow .2s,border-color .2s}
+#t-characters .character-hub-card.selected{border:2px solid #e8c18d!important;box-shadow:0 0 0 2px rgba(224,166,190,.2),0 0 17px rgba(230,190,139,.28)!important}
+#t-characters .character-hub-actions .btn{background:linear-gradient(145deg,#a85c7f,#713a59)!important;border:1px solid rgba(255,215,231,.2)!important;color:#fff!important;border-radius:12px;box-shadow:0 4px 0 #48263b,0 7px 13px rgba(10,3,8,.2);font-weight:800}
+#t-characters .character-hub-actions .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #48263b}
+#t-characters #character-focus-result,#t-characters #character-daily-story,#t-characters .world-note{background:linear-gradient(145deg,#392538,#291e30)!important;border:1px solid rgba(211,158,187,.2)!important;color:#eee0e8!important;border-radius:13px;padding:12px}
+#t-characters .character-hub-diary-item{background:linear-gradient(145deg,#493044,#302333)!important;border:1px solid rgba(211,158,187,.16);color:#eee0e8}
+#t-bonds .bond-select{background:#2b1d30!important;color:#f8edf3!important;border:1px solid rgba(203,143,177,.42)!important;border-radius:11px}
+#t-bonds .bond-pair-select>span{color:#e4b7ca}
+#t-bonds .bond-meter{background:#281d30!important}
+#t-bonds .bond-meter-fill{background:linear-gradient(90deg,#9b5578,#e6b88a)!important}
+#t-bonds .bond-story{background:linear-gradient(145deg,#3b293e,#2a2033)!important;border:1px solid rgba(213,161,188,.2);color:#f4e8ef!important}
+#t-bonds #bond-display .bond-hero-row{background:rgba(48,31,47,.45);border:1px solid rgba(213,161,188,.15);border-radius:14px;padding:10px}
+#t-bonds .btn,#t-studio .btn,#t-staff .btn{background:linear-gradient(135deg,#a95d80,#713951)!important;border:1px solid rgba(241,190,211,.25)!important;color:#fff!important;border-radius:11px;box-shadow:0 4px 0 #48263b,0 6px 12px rgba(10,3,8,.17)}
+#t-studio .studio-char-btn{background:linear-gradient(145deg,#543247,#302033)!important;border:1px solid rgba(221,164,190,.24)!important;color:#fff!important;border-radius:11px}
+#t-studio .studio-char-btn.active{border:2px solid #e8c18d!important;box-shadow:0 0 0 2px rgba(224,166,190,.18),0 0 16px rgba(230,190,139,.3)!important}
+#t-studio .studio-bg-choice{border:2px solid rgba(223,174,197,.35)!important;border-radius:11px}
+#t-studio .studio-bg-choice.active{border-color:#e8c18d!important;box-shadow:0 0 0 2px rgba(224,166,190,.2),0 0 13px rgba(230,190,139,.28)!important}
+#t-studio .studio-stage{background:linear-gradient(145deg,#302039,#512a43)!important;border:1px solid rgba(219,160,190,.3)!important;border-radius:16px}
+#t-studio .studio-photo{background:linear-gradient(145deg,#482c42,#2c2034)!important;border:1px solid rgba(219,160,190,.22)!important;border-radius:14px}
+#t-studio .studio-empty{color:#eadce5!important}
+#t-staff #admin-tools{background:linear-gradient(150deg,#492a43,#2b2034)!important;border:1px solid rgba(221,163,192,.35)!important;border-radius:15px}
+#t-staff #admin-tools>div:first-child,#t-staff #admin-tools div[style*="text-align:center"]{color:#f4dce8!important}
+#t-staff #admin-tools>div[style*="border-top"]{border-top:1px solid rgba(221,163,192,.25)!important}
+#t-staff #admin-tools button{background:linear-gradient(135deg,#a95d80,#713951)!important;border:1px solid rgba(241,190,211,.25)!important;color:#fff!important}
+#t-staff #admin-tools input,#t-staff #admin-tools textarea{background:#241c2d!important;color:#f8edf3!important;border:1px solid rgba(211,157,187,.42)!important;border-radius:10px;padding:10px;outline:none;box-shadow:inset 0 2px 5px rgba(0,0,0,.18)}
+#t-staff #admin-tools input::placeholder,#t-staff #admin-tools textarea::placeholder{color:#bba9b6!important}
+#t-staff #admin-tools input:focus,#t-staff #admin-tools textarea:focus{border-color:#d99ab9!important;box-shadow:0 0 0 2px rgba(217,154,185,.13)}
+#t-staff .item{background:rgba(52,34,49,.55)!important;border:1px solid rgba(220,157,187,.14)!important;border-radius:13px;margin:8px 0;padding:10px}
+#t-staff .item b{color:#edc4d5!important}
+#t-staff .item [style*="color:var(--gold)"]{color:#dfb3c8!important}
+body:has(#t-characters.active) header h1,body:has(#t-characters.active) .logo,body:has(#t-characters.active) .site-title,
+body:has(#t-bonds.active) header h1,body:has(#t-bonds.active) .logo,body:has(#t-bonds.active) .site-title,
+body:has(#t-studio.active) header h1,body:has(#t-studio.active) .logo,body:has(#t-studio.active) .site-title,
+body:has(#t-staff.active) header h1,body:has(#t-staff.active) .logo,body:has(#t-staff.active) .site-title{color:#f8eaf1!important}
 </style>
 </head>
 <body>
@@ -1887,6 +1928,7 @@ body:has(#t-customize.active) header h1,body:has(#t-customize.active) .logo,body
    </div>
   </div>
   <div id="t-characters" class="tab">
+    <button class="more-screen-back" type="button" onclick="go('more')">← Назад</button>
     <div class="card"><div class="title">ВСЕ ПЕРСОНАЖИ GACHASTAR</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Знакомься с каждым героем, проводи время вместе, открывай истории и развивай дружбу. Все персонажи доступны на равных.</p>
       <div class="character-hub-stats" id="character-hub-stats"></div></div>
@@ -2058,6 +2100,7 @@ body:has(#t-customize.active) header h1,body:has(#t-customize.active) .logo,body
   </div>
 
   <div id="t-staff" class="tab">
+    <button class="more-screen-back" type="button" onclick="go('more')">← Назад</button>
     <div class="card">
       <div class="title">👑 АДМИНЫ И СОЗДАТЕЛИ</div>
       <div class="item" style="align-items:center;">
@@ -2389,6 +2432,7 @@ body:has(#t-customize.active) header h1,body:has(#t-customize.active) .logo,body
   </div>
 
   <div id="t-studio" class="tab">
+    <button class="more-screen-back" type="button" onclick="go('more')">← Назад</button>
     <div class="card">
       <div class="title">📸 ФОТОСТУДИЯ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px">Выбери до трёх открытых персонажей, фон — и создай свой кадр.</p>
@@ -2405,6 +2449,7 @@ body:has(#t-customize.active) header h1,body:has(#t-customize.active) .logo,body
   </div>
 
   <div id="t-bonds" class="tab">
+    <button class="more-screen-back" type="button" onclick="go('more')">← Назад</button>
     <div class="card">
       <div class="title">♡ СВЯЗИ ПЕРСОНАЖЕЙ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Выбирай двух открытых персонажей, проводи с ними время и укрепляй их дружбу.</p>
