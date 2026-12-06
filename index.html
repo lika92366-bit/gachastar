@@ -1828,9 +1828,11 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
 
 
   /* Profile identity and pet UI safeguards */
-  .header h1{color:#fff0f6!important;text-shadow:0 0 14px rgba(235,151,190,.22)!important}
+  body:has(#t-prof.active) .header h1{color:#fff0f6!important;text-shadow:0 0 14px rgba(235,151,190,.22)!important}
   #t-prof .title,#t-prof #p-tit,#t-prof #p-lvl,#t-prof #p-xp,#t-prof #p-wl,#t-prof #p-shield,#t-prof #col-cnt{color:#f2dce7!important}
   #t-prof #stars,#t-prof .row b:has(#stars){color:#f4cf83!important}
+  #t-prof .row b{color:#f2dce7!important}
+  #t-prof .card>div[style*="margin-top:12px"]{color:#f2dce7!important}
   #t-prof #p-tit{color:#eab8d0!important}
   #t-prof #p-wl,#t-prof #p-shield{color:#f0dce7!important}
   #t-prof .pet-switch-wrap,#t-prof .pet-switcher{display:flex!important;visibility:visible!important;opacity:1!important}
