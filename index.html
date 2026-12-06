@@ -1277,6 +1277,18 @@ body{padding:64px 12px 82px!important}
 #t-minigames .mini-empty{text-align:center;color:var(--muted);font-size:12px;padding:24px 6px}
 @media(max-width:360px){#t-minigames .mini-game-tab{font-size:10px;padding-inline:2px}#t-minigames .mini-stat-pill{padding:9px 8px;font-size:10px}}
 
+
+/* Aquarium containment + slower, smaller fish */
+#t-fish .aqua{position:relative!important;overflow:hidden!important;isolation:isolate;contain:paint;clip-path:inset(0 round 24px)}
+#t-fish .aqua>.rays,#t-fish .aqua>.aqua-light-glow,#t-fish .aqua>.aqua-air,#t-fish .aqua>#aqua-decor,#t-fish .aqua>#aqua-list,#t-fish .aqua>.sand{position:absolute!important;inset:0;max-width:100%;max-height:100%;overflow:hidden;pointer-events:none}
+#t-fish .aqua>.sand{inset:auto 0 0!important;height:28px!important}
+#t-fish .aqua>.aqua-light-glow{inset:-40px 10% auto!important;height:130px!important}
+#t-fish #aqua-list{z-index:5;overflow:hidden!important}
+#t-fish .fish{transition:top 20s cubic-bezier(.22,.61,.36,1),left 20s cubic-bezier(.22,.61,.36,1)!important;transform:translate(-50%,-50%);will-change:top,left}
+#t-fish .fish-wrap,#t-fish .fish-wrap img{width:38px!important;height:38px!important}
+#t-fish .fish b{font-size:9px!important;padding:1px 5px!important;margin-bottom:2px!important}
+#t-fish .fish-say{font-size:9px!important}
+
 </style>
 </head>
 <body>
@@ -2935,11 +2947,34 @@ body{padding:64px 12px 82px!important}
 
   let fishPos = {}, fishSay = {}, isFeeding = false;
   function getFreePos(ignoreId) {
-    for (let k = 0; k < 25; k++) {
-      let t = 12 + Math.random() * 64, l = 8 + Math.random() * 72;
-      if (!Object.entries(fishPos).some(([id, p]) => id !== ignoreId && Math.hypot(p.l - l, p.t - t) < 22)) return { t, l };
+    const box=document.getElementById("aqua-list"),w=box?.clientWidth||320,h=box?.clientHeight||286;
+    const others=Object.entries(fishPos).filter(([id])=>id!==ignoreId).map(([,p])=>({x:p.l*w/100,y:p.t*h/100}));
+    let best=null,bestGap=-1;
+    for(let k=0;k<180;k++){
+      const x=22+Math.random()*Math.max(1,w-44),y=30+Math.random()*Math.max(1,h-78);
+      const gap=others.length?Math.min(...others.map(p=>Math.hypot(p.x-x,p.y-y))):999;
+      if(gap>bestGap){bestGap=gap;best={t:y/h*100,l:x/w*100};}
+      if(gap>=48)break;
     }
-    return { t: 12 + Math.random() * 64, l: 8 + Math.random() * 72 };
+    return best||{t:50,l:50};
+  }
+  function repelFishPositions(){
+    const box=document.getElementById("aqua-list");if(!box)return;
+    const w=box.clientWidth||320,h=box.clientHeight||286,ids=st.unl.filter(id=>fishPos[id]);
+    const pts=ids.map(id=>({id,x:fishPos[id].l*w/100,y:fishPos[id].t*h/100}));
+    for(let pass=0;pass<14;pass++){
+      let moved=false;
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+        if(d>=48)continue;
+        const angle=d?Math.atan2(dy,dx):Math.random()*Math.PI*2,shift=(48-d)/2+1;
+        const sx=Math.cos(angle)*shift,sy=Math.sin(angle)*shift;
+        a.x-=sx;a.y-=sy;b.x+=sx;b.y+=sy;moved=true;
+      }
+      pts.forEach(p=>{p.x=Math.max(22,Math.min(w-22,p.x));p.y=Math.max(30,Math.min(h-48,p.y));});
+      if(!moved)break;
+    }
+    pts.forEach(p=>{fishPos[p.id]={t:p.y/h*100,l:p.x/w*100};});
   }
 
   function initAqua() {
@@ -2953,6 +2988,8 @@ body{padding:64px 12px 82px!important}
         <div class="fish-wrap"><img src="${h.img}" onerror="this.src='Астра.jpg'"><span class="fish-icon"></span></div>
       </div>`;
     }).join("");
+    repelFishPositions();
+    st.unl.forEach(id=>{const el=document.getElementById("f-"+id);if(el){el.style.top=fishPos[id].t+"%";el.style.left=fishPos[id].l+"%";}});
   }
 
   function showAquaBubbles(ids, winnerId) {
@@ -2976,18 +3013,22 @@ body{padding:64px 12px 82px!important}
     st.hunger = Math.max(0, st.hunger - drain);
     document.getElementById("hunger-txt").innerText = Math.round(st.hunger) + "%";
     document.getElementById("hunger-fill").style.width = st.hunger + "%";
-    if (!isFeeding) {
-      st.unl.forEach(id => {
-        const el = document.getElementById("f-" + id), say = document.getElementById("say-" + id);
-        if (!el) return;
-        fishPos[id] = getFreePos(id);
-        el.style.top = fishPos[id].t + "%"; el.style.left = fishPos[id].l + "%";
-        say.style.display = "none";
-      });
-    }
     if (!isFeeding && st.hunger < 45 && document.getElementById("t-fish").classList.contains("active") && Math.random() < .65) showAquaBubbles(st.unl.filter(id => !fishSay[id]));
     if (Math.random() < 0.35 && document.getElementById("t-fish").classList.contains("active")) spawnBubble();
   }, 5500);
+
+  // Slow, independent swimming timer: hunger drain remains unchanged.
+  setInterval(()=>{
+    if(isFeeding||!document.getElementById("t-fish")?.classList.contains("active"))return;
+    st.unl.forEach(id=>{if(fishPos[id])fishPos[id]=getFreePos(id);});
+    repelFishPositions();
+    st.unl.forEach(id=>{
+      const el=document.getElementById("f-"+id),say=document.getElementById("say-"+id);
+      if(!el)return;
+      el.style.top=fishPos[id].t+"%";el.style.left=fishPos[id].l+"%";
+      if(say&&!fishSay[id])say.style.display="none";
+    });
+  },18000);
 
   function spawnBubble() {
     const box = document.getElementById("aqua-list"), b = document.createElement("div");
