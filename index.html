@@ -1134,6 +1134,31 @@ body{padding:64px 12px 82px!important}
 @media(max-height:700px){#t-activity.games-tab{padding-bottom:88px!important}#t-activity .games-shell{padding-top:4px}#t-activity .games-heading{padding-bottom:7px}#t-activity .games-feature{min-height:72px;padding:8px 11px}#t-activity .games-icon-large{width:47px;height:47px;flex-basis:47px}#t-activity .games-grid{gap:7px;margin-top:7px}#t-activity .games-tile{min-height:112px;padding:8px 9px 31px}}
 @media(max-width:360px){#t-activity .games-feature{gap:9px;padding-left:10px;padding-right:10px}#t-activity .games-grid{gap:7px}#t-activity .games-tile{min-height:119px;padding-left:9px;padding-right:8px}}
 
+/* INTERNAL GAMES — isolated screens + dark burgundy iOS styling */
+.games-back-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;margin:0 0 11px;padding:9px 13px;border-radius:15px;color:#f8dce6;background:linear-gradient(145deg,rgba(67,25,43,.9),rgba(27,15,24,.96));border:1px solid rgba(255,185,205,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);font-size:12px;font-weight:800;text-align:left;cursor:pointer}
+#t-ship .ship-main-card,#t-pvp>.card{background:linear-gradient(145deg,rgba(43,17,29,.96),rgba(19,13,20,.98))!important;border:1px solid rgba(255,185,205,.13)!important;border-radius:24px!important;padding:15px!important;box-shadow:0 10px 26px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important}
+#t-ship .ship-main-card>.title,#t-pvp>.card>.title{color:#ffe8ef!important;text-align:left!important;font-size:14px!important;font-weight:900!important;letter-spacing:.35px}
+#t-ship .ship-main-card>p{color:#bdaab2!important;text-align:left!important;font-size:11px!important;line-height:1.5}
+#t-ship .ship-find-btn{width:100%;min-height:49px;margin-top:12px!important;border-radius:16px!important;background:linear-gradient(180deg,#ff91ad 0%,#ed4778 45%,#a91e50 100%)!important;border:1px solid rgba(255,224,234,.42)!important;box-shadow:0 8px 20px rgba(203,35,91,.3),inset 0 2px 0 rgba(255,255,255,.42)!important;color:#fff!important;font-size:14px!important;font-weight:900!important;text-shadow:0 1px 2px #791536}
+#t-ship .ship-find-btn:disabled{opacity:.62}
+#t-ship .ship-optout-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:43px;margin-top:9px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);color:#e8d5dc;font-size:11px;font-weight:700;text-align:left}
+#t-ship .ship-optout-toggle:after{content:"";width:34px;height:19px;flex:0 0 34px;border-radius:999px;background:#573442;box-shadow:inset 0 1px 3px #0008;transition:background .2s}
+#t-ship .ship-optout-toggle[aria-pressed="true"]:after{background:#e94778;box-shadow:inset 0 1px 3px #0005,0 0 9px #e9477855}
+#t-ship #ship-room-list{margin-top:13px!important}
+#t-ship #ship-room-list .item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;margin:8px 0;border-radius:18px;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,190,207,.1)!important}
+#t-ship #ship-room-list .item img{width:43px!important;height:43px!important;border-radius:14px!important;object-fit:cover;border:1px solid rgba(255,180,200,.22)!important}
+#t-ship #ship-room-list .item span{display:inline-flex;margin-top:4px;padding:4px 7px;border-radius:999px;background:rgba(235,67,119,.15);border:1px solid rgba(255,139,172,.2);color:#ffb5ca!important;font-size:9px!important;font-weight:850}
+#t-ship #ship-room-list .item .btn{width:auto!important;margin:0!important;padding:9px 11px!important;border-radius:12px!important;background:linear-gradient(180deg,#d94b78,#852044)!important;border:1px solid rgba(255,190,207,.2)!important;font-size:10px!important}
+#t-ship #ship-room-view .item{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,190,207,.1)!important;border-radius:19px!important;padding:13px!important}
+#t-ship #ship-room-title{color:#ffeaf0!important}
+#t-ship .chat-box,#t-pvp .chat-box{background:rgba(17,12,19,.9)!important;border:1px solid rgba(255,185,205,.11)!important;border-radius:17px!important;color:#f4e8ed}
+#t-ship .inp,#t-pvp .inp,#t-pvp input.inp{background:linear-gradient(145deg,#24151f,#17131a)!important;border:1px solid rgba(255,170,195,.15)!important;border-radius:14px!important;color:#fff!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.22)!important}
+#t-ship .inp::placeholder,#t-pvp .inp::placeholder{color:#a9949f!important}
+#t-ship .ship-send-btn,#t-pvp .bet-row>.btn{width:43px!important;min-width:43px!important;height:43px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:linear-gradient(180deg,#f47e9e,#b52a59)!important;border:1px solid rgba(255,190,207,.25)!important;box-shadow:0 5px 13px rgba(193,36,86,.23),inset 0 1px 0 #ffffff35!important;font-size:19px!important}
+#t-pvp #chest-arena{background:rgba(45,19,33,.96)!important;border:1px solid rgba(255,185,205,.13)!important;border-radius:19px!important}
+#t-pvp #ch-0,#t-pvp #ch-1,#t-pvp #ch-2{background:linear-gradient(145deg,#472035,#241522)!important;border:1px solid rgba(255,185,205,.16)!important;border-radius:15px!important}
+@media(max-width:360px){#t-ship #ship-room-list .item{gap:7px;padding:9px}#t-ship #ship-room-list .item .btn{padding:8px 9px!important;font-size:9px!important}}
+
 </style>
 </head>
 <body>
@@ -1320,12 +1345,13 @@ body{padding:64px 12px 82px!important}
     </div>
   </div>
 
-  <div id="t-pvp" class="tab">
-    <div class="card" style="border:1.5px solid var(--pink)">
+  <div id="t-ship" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
+    <div class="card" class="card ship-main-card">
       <div class="title"> ШИПОМЁТ — СЛУЧАЙНАЯ ПАРА</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Найди случайного игрока, узнай вашу совместимость и заходи в общую комнату — можно общаться и угарать </p>
-      <button class="btn" id="ship-find-btn" style="width:100%" onclick="findRandomShip()"> Найти мне пару</button>
-      <button class="btn btn-s" id="ship-optout-btn" style="width:100%;margin-top:7px" onclick="toggleShipOptOut()"> Не добавлять меня в шипы: выкл.</button>
+      <button class="btn ship-find-btn" id="ship-find-btn" onclick="findRandomShip()"> Найти мне пару</button>
+      <button class="ship-optout-toggle" id="ship-optout-btn" onclick="toggleShipOptOut()"> Не добавлять меня в шипы: выкл.</button>
       <div id="ship-room-list" style="margin-top:10px"><p style="font-size:11px;color:var(--muted);text-align:center">Твои шип-комнаты появятся здесь </p></div>
       <div id="ship-room-view" style="display:none;margin-top:12px">
         <div class="item" style="display:block">
@@ -1337,12 +1363,16 @@ body{padding:64px 12px 82px!important}
         <div class="chat-box" id="ship-chat-box" style="min-height:150px;max-height:240px">Загрузка переписки...</div>
         <div class="bet-row" style="margin-bottom:5px">
           <input type="text" id="ship-chat-inp" class="inp" maxlength="180" placeholder="Напиши что-нибудь смешное ">
-          <button class="btn btn-s" onclick="sendShipMessage()"></button>
+          <button class="btn btn-s ship-send-btn" aria-label="Отправить сообщение" onclick="sendShipMessage()">➤</button>
         </div>
         <p style="font-size:10px;color:var(--muted);text-align:center">Не отправляй личные данные, Общайся уважительно </p>
         <button class="btn btn-s" style="width:100%" onclick="closeShipRoom()">← К моим шипам</button>
       </div>
     </div>
+  </div>
+
+  <div id="t-pvp" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="card">
       <div class="title"> СУНДУКИ С ЛОВУШКОЙ (PVP)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Спрячь бомбу в один из 3 сундуков или разминируй чужой!</p>
@@ -1379,11 +1409,12 @@ body{padding:64px 12px 82px!important}
       <div class="chat-box" id="chat-box">Загрузка сообщений...</div>
       <div class="bet-row" style="margin-bottom:0;">
         <input type="text" id="chat-inp" class="inp" maxlength="70" placeholder="Написать игрокам...">
-        <button class="btn btn-s" onclick="sendChat()"></button>
+        <button class="btn btn-s" aria-label="Отправить сообщение" onclick="sendChat()">➤</button>
       </div>
     </div>
   </div>
   <div id="t-fish" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="card">
       <div class="title"> АКВАРИУМ ГЕРОЕВ</div>
       <div class="hunger-box">
@@ -1469,6 +1500,7 @@ body{padding:64px 12px 82px!important}
   </div>
 
   <div id="t-quest" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="card">
       <div class="title"> ЕЖЕДНЕВНЫЕ КВЕСТЫ</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Выполняй задания и забирай бонусные звёзды!</p>
@@ -1722,6 +1754,7 @@ body{padding:64px 12px 82px!important}
   </div>
 
   <div id="t-minigames" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="card">
       <div class="title">МИНИ-ИГРЫ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Играй, проверяй себя и зарабатывай опыт со звёздами.</p>
@@ -1740,6 +1773,7 @@ body{padding:64px 12px 82px!important}
   </div>
 
   <div id="t-clubs" class="tab">
+    <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
     <div class="card">
       <div class="title">КЛУБЫ ИГРОКОВ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:12px">Объединяйся с другими игроками, выполняй задания и набирай очки клуба.</p>
@@ -4014,10 +4048,11 @@ body{padding:64px 12px 82px!important}
       x.setAttribute("aria-hidden", String(!isTarget));
     });
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",staff:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",ship:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",staff:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
-    if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
+    if (id === "pvp") { loadPvp(); loadChat(); }
+    if (id === "ship") { activeShipRoomId=""; loadShipRooms(); }
     if (id === "top") loadTop();
     if (id === "staff") { /* список команды статический */ }
     if (id === "quest") drawQuests();
@@ -4039,7 +4074,7 @@ body{padding:64px 12px 82px!important}
 
   loadCommunityUpdates();
   setInterval(loadCommunityUpdates, 60000);
-  setInterval(() => { const tab=document.getElementById("t-pvp"); if(tab&&tab.classList.contains("active")) { if(activeShipRoomId) loadShipMessages(); else loadShipRooms(); } }, 5000);
+  setInterval(() => { const tab=document.getElementById("t-ship"); if(tab&&tab.classList.contains("active")) { if(activeShipRoomId) loadShipMessages(); else loadShipRooms(); } }, 5000);
   resetWorldDaily();
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
