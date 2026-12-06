@@ -499,6 +499,107 @@
     .nav button:active {
       transform:scale(.95) !important;
     }
+
+
+    /* Modern one-column cards for the More tab only */
+    #t-more .more-list {
+      display:flex !important;
+      flex-direction:column !important;
+      gap:12px !important;
+      width:100% !important;
+      margin-top:10px !important;
+    }
+
+    #t-more .more-list .more-item {
+      width:100% !important;
+      min-width:0 !important;
+      min-height:80px !important;
+      box-sizing:border-box !important;
+      padding:14px 16px !important;
+      margin:0 !important;
+
+      display:flex !important;
+      flex-direction:row !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      gap:14px !important;
+
+      text-align:left !important;
+      color:#fff !important;
+      background:linear-gradient(135deg,rgba(35,17,21,.98),rgba(20,15,19,.98)) !important;
+      border:1px solid rgba(255, 59, 48, 0.25) !important;
+      border-radius:22px !important;
+      box-shadow:0 7px 20px rgba(0,0,0,.2) !important;
+      cursor:pointer !important;
+      -webkit-tap-highlight-color:transparent !important;
+      transition:transform .18s ease,background .18s ease,border-color .18s ease !important;
+    }
+
+    #t-more .more-list .more-icon {
+      width:52px !important;
+      height:52px !important;
+      min-width:52px !important;
+      flex:0 0 52px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      border-radius:16px !important;
+      background:linear-gradient(145deg,#8f202b 0%,#50131e 55%,#2b1018 100%) !important;
+      box-shadow:0 5px 15px rgba(130,20,35,.28),inset 0 1px 0 rgba(255,255,255,.12) !important;
+      font-size:27px !important;
+      line-height:1 !important;
+    }
+
+    #t-more .more-list .more-copy {
+      min-width:0 !important;
+      flex:1 1 auto !important;
+      display:flex !important;
+      flex-direction:column !important;
+      align-items:flex-start !important;
+      justify-content:center !important;
+      gap:5px !important;
+      text-align:left !important;
+    }
+
+    #t-more .more-list .more-copy b {
+      display:block !important;
+      margin:0 !important;
+      color:#fff !important;
+      font-size:16px !important;
+      line-height:1.2 !important;
+      font-weight:700 !important;
+      text-align:left !important;
+    }
+
+    #t-more .more-list .more-copy small {
+      display:block !important;
+      color:#bdaeb2 !important;
+      font-size:13px !important;
+      line-height:1.3 !important;
+      font-weight:400 !important;
+      text-align:left !important;
+      white-space:normal !important;
+    }
+
+    #t-more .more-list .more-arrow {
+      width:32px !important;
+      height:32px !important;
+      min-width:32px !important;
+      flex:0 0 32px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      border-radius:50% !important;
+      background:rgba(255,255,255,.06) !important;
+      color:#e7c9ce !important;
+      font-size:25px !important;
+      line-height:1 !important;
+    }
+
+    #t-more .more-list .more-item:active {
+      transform:scale(.98) !important;
+      background:linear-gradient(135deg,rgba(55,20,27,.99),rgba(27,15,20,.99)) !important;
+    }
 </style>
 </head>
 <body>
@@ -855,15 +956,47 @@
     <div class="card">
       <div class="title"> ДОПОЛНИТЕЛЬНО</div>
       <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:10px;">Статистика и настройки проекта.</p>
-      <div class="hub-grid">
-        <button class="hub-btn" onclick="go('top')"><span>🏆</span><b>Рейтинг</b><small>Лучшие игроки</small></button>
-        <button class="hub-btn" onclick="go('staff')"><span>👑</span><b>Админы и создатели</b><small>Команда GachaStar</small></button>
-        <button class="hub-btn" onclick="go('shop')"><span>🛍️</span><b>Магазин</b><small>Покупки за звёзды</small></button>
-        <button class="hub-btn" onclick="go('mailbox')"><span>✉️</span><b>Почтовый ящик</b><small>Письма и подарки</small></button>
-        <button class="hub-btn" onclick="go('customize')"><span>🎨</span><b>Оформление профиля</b><small>Рамки и фоны</small></button>
-        <button class="hub-btn" onclick="go('characters')"><span>✦</span><b>Персонажи</b><small>Истории, занятия и дружба со всеми</small></button>
-        <button class="hub-btn" onclick="go('studio')"><span>📸</span><b>Фотостудия</b><small>Создавай кадры с героями</small></button>
-        <button class="hub-btn" onclick="go('bonds')"><span>♡</span><b>Связи персонажей</b><small>Дружба и совместные моменты</small></button>
+      <div class="more-list">
+        <button class="hub-btn more-item" type="button" onclick="go('top')">
+          <span class="more-icon">🏆</span>
+          <span class="more-copy"><b>Рейтинг</b><small>Лучшие игроки</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('staff')">
+          <span class="more-icon">👑</span>
+          <span class="more-copy"><b>Админы и создатели</b><small>Команда GachaStar</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('shop')">
+          <span class="more-icon">🛍️</span>
+          <span class="more-copy"><b>Магазин</b><small>Покупки за звёзды</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('mailbox')">
+          <span class="more-icon">✉️</span>
+          <span class="more-copy"><b>Почтовый ящик</b><small>Письма и подарки</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('customize')">
+          <span class="more-icon">🎨</span>
+          <span class="more-copy"><b>Оформление профиля</b><small>Рамки и фоны</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('characters')">
+          <span class="more-icon">✦</span>
+          <span class="more-copy"><b>Персонажи</b><small>Истории, занятия и дружба со всеми</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('studio')">
+          <span class="more-icon">📸</span>
+          <span class="more-copy"><b>Фотостудия</b><small>Создавай кадры с героями</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="hub-btn more-item" type="button" onclick="go('bonds')">
+          <span class="more-icon">♡</span>
+          <span class="more-copy"><b>Связи персонажей</b><small>Дружба и совместные моменты</small></span>
+          <span class="more-arrow" aria-hidden="true">›</span>
+        </button>
       </div>
     </div>
 
