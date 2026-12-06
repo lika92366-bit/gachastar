@@ -915,6 +915,35 @@
 #t-prof .astra-chat-row input{background:rgba(8,7,10,.72)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important;color:#fff!important}
 #t-prof .astra-chat-row button{border-radius:14px!important;background:linear-gradient(135deg,#ed326f,#a51e54)!important;border:1px solid rgba(255,150,185,.25);box-shadow:0 5px 14px rgba(201,29,91,.2)}
 @media(max-width:360px){#t-prof .pet-actions{gap:6px!important}#t-prof .pet-actions .btn{font-size:10px!important;padding:6px 3px!important}}
+
+/* Pet interaction repair: buttons stay above decorative scene layers */
+#t-prof .pet-actions{position:relative!important;z-index:20!important;isolation:isolate;pointer-events:auto!important}
+#t-prof .pet-actions [data-pet-action]{position:relative!important;z-index:21!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+#t-prof .pet-scene{position:relative;isolation:isolate;overflow:hidden}
+#t-prof .pet-scene .pet-walker{z-index:4}
+#t-prof .pet-scene .pet-speech{z-index:8;pointer-events:none}
+#t-prof .pet-scene .pet-food{z-index:7;left:76%;top:auto;bottom:18px;font-size:30px;filter:drop-shadow(0 5px 5px #0008)}
+#t-prof .pet-scene.feeding .pet-food{animation:petFoodServe 1.25s cubic-bezier(.2,.8,.2,1) forwards}
+#t-prof .pet-food.pet-food-served{opacity:1;animation:petFoodPop .35s ease-out}
+@keyframes petFoodServe{0%{opacity:0;transform:translate(30px,-35px) scale(.45) rotate(-25deg)}45%{opacity:1;transform:translate(-5px,-12px) scale(1.18) rotate(8deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}}
+@keyframes petFoodPop{0%{transform:scale(.6)}70%{transform:scale(1.16)}100%{transform:scale(1)}}
+/* CSS bed, pillow and blanket are drawn without replacing the room artwork */
+#t-prof .pet-bed{position:absolute;z-index:2;left:50%;bottom:7px;transform:translateX(-50%);width:min(78%,330px);height:83px;border-radius:28px 28px 18px 18px;background:linear-gradient(180deg,#7c3457 0%,#4a2038 52%,#291722 100%);border:3px solid #b66b8c;box-shadow:0 9px 16px #0008,inset 0 5px 9px #f7b3d033;opacity:0;pointer-events:none;transition:opacity .25s ease}
+#t-prof .pet-bed:before{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:13px;border-radius:50%;background:#160d16;filter:blur(5px);opacity:.7}
+#t-prof .pet-bed-pillow{position:absolute;left:13px;top:8px;width:27%;height:34px;border-radius:15px;background:linear-gradient(145deg,#f8d8e6,#c68ba8);box-shadow:inset 0 -4px 5px #7c345755,0 2px 4px #160d16aa}
+#t-prof .pet-bed-blanket{position:absolute;right:10px;top:17px;width:58%;height:51px;border-radius:24px 24px 13px 13px;background:linear-gradient(145deg,#d94d82,#8e2d58 75%);border:1px solid #f5a1c2;box-shadow:inset 0 4px 8px #ffc1d744}
+#t-prof .pet-bed-blanket:after{content:"✦  ✧  ✦";position:absolute;inset:15px 0 auto;text-align:center;color:#ffd9e8;font-size:11px;letter-spacing:7px}
+#t-prof .pet-scene.bedtime .pet-bed{opacity:1}
+#t-prof .pet-walker.sleeping{z-index:5!important;left:calc(50% - 157px);bottom:26px!important}
+#t-prof .pet-walker.sleeping .pet-sprite{filter:drop-shadow(0 4px 5px #160d1688)}
+/* This is the existing user-provided angry/offended Astra sprite path; keep it intact. */
+#t-prof .pet-walker.angry .pet-sprite,
+#t-prof .pet-walker.overfed .pet-sprite{
+ background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102855994_4.png")!important;
+}
+#t-prof .pet-walker.hit-reaction .pet-sprite{animation:astraHitReaction .42s ease-in-out 3!important;filter:brightness(1.08) saturate(1.3)}
+#t-prof .pet-walker.hit-reaction:after{content:"💢";position:absolute;right:4px;top:0;z-index:9;font-size:30px;animation:petHitMark .5s ease-in-out 3;pointer-events:none}
+@keyframes petHitMark{0%,100%{opacity:0;transform:scale(.5) rotate(-15deg)}40%,75%{opacity:1;transform:scale(1.1) rotate(9deg)}}
 </style>
 </head>
 <body>
@@ -967,7 +996,7 @@
 
       <div class="pet-scene" id="pet-scene">
         <div class="pet-speech" id="pet-say"></div><span class="room-lamp"></span><span class="room-plant"></span><span class="room-rug"></span>
-        <div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Питомец"></div></div>
+        <div class="pet-bed" id="pet-bed" aria-hidden="true"><span class="pet-bed-pillow"></span><span class="pet-bed-blanket"></span></div><div class="pet-walker" id="pet-walker"><div class="pet-sprite" id="pet-sprite" role="img" aria-label="Питомец"></div></div>
         <span class="pet-accessory-display" id="pet-accessory-display"></span>
         <span class="pet-evolution-label" id="pet-evolution-label">Питомец • обычная форма</span>
         <div class="pet-food" id="pet-food"></div>
@@ -987,12 +1016,12 @@
         <div id="astra-trust-status" style="font-size:10px;color:var(--muted);margin-top:5px;text-align:center">Питомец пока присматривается к тебе.</div>
       </div>
       <div class="pet-actions">
-        <button class="btn btn-s" onclick="petMascot()">✋ Погладить</button>
-        <button class="btn btn-s" onclick="hugAstra()">🫂 Обнять</button>
-        <button class="btn btn-s" onclick="feedAstra()">🍰 Покормить</button>
-        <button class="btn btn-s" onclick="hitAstra()">💥 Ударить</button>
-        <button class="btn btn-s" onclick="playWithPet()">🎮 Играть</button>
-        <button class="btn btn-s" onclick="napWithPet()">💤 Дремать</button>
+        <button class="btn btn-s" type="button" data-pet-action="pet">✋ Погладить</button>
+        <button class="btn btn-s" type="button" data-pet-action="hug">🫂 Обнять</button>
+        <button class="btn btn-s" type="button" data-pet-action="feed">🍰 Покормить</button>
+        <button class="btn btn-s" type="button" data-pet-action="hit">💥 Ударить</button>
+        <button class="btn btn-s" type="button" data-pet-action="play">🎮 Играть</button>
+        <button class="btn btn-s" type="button" data-pet-action="nap">💤 Дремать рядом</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
 
@@ -2000,28 +2029,16 @@
   }
 
   function applyAstraMood() {
-    const walker = document.getElementById("pet-walker");
-    if (!walker || walker.classList.contains("eating") || walker.classList.contains("happy") || walker.classList.contains("hugging")) return;
+    const walker=document.getElementById("pet-walker"); if(!walker)return;
+    if(["eating","happy","hugging","playing","hit-reaction"].some(c=>walker.classList.contains(c)))return;
     walker.classList.remove("overfed","tired","sleeping","paused","angry");
-    const now = Date.now();
-    const petName = currentPetName();
-    const petState = getCurrentPetState();
-    if (petState.overfedUntil > now) {
-      walker.classList.add("paused","overfed");
-      showPetMessage(petName+" обиделся(ась)! Не хочет сейчас общаться ", true, true);
-    } else if (st.petSleepUntil > now) {
-      walker.classList.add("paused","sleeping");
-      showPetMessage(petName+" спит... ", false, true);
-    } else if (st.petFatigue <= 20) {
-      walker.classList.add("paused","tired");
-      showPetMessage(petName+" очень устал(а)... ", false, true);
-    } else if (st.petHunger <= 20) {
-      walker.classList.add("paused","angry");
-      showPetMessage("Где моя еда!ᕙ( ᗒᗣᗕ )ᕗ", true, true);
-    } else {
-      const bubble=document.getElementById("pet-say");
-      if (bubble) { bubble.innerText=""; bubble.classList.remove("angry"); }
-    }
+    const now=Date.now(),name=currentPetName(),state=getCurrentPetState();
+    if(state.overfedUntil>now){walker.classList.add("paused","overfed");showPetMessage(name+" обиделась и пока не хочет общаться.",true,true);}
+    else if(st.petSleepUntil>now){walker.classList.add("paused","sleeping");showPetMessage(name+" сладко спит на кроватке…",false,true);}
+    else if(st.petFatigue<=20){walker.classList.add("paused","tired");showPetMessage(name+" очень устала и хочет отдохнуть…",false,true);}
+    else if(st.petHunger<=20){walker.classList.add("paused","angry");showPetMessage("Где моя еда!ᕙ( ᗒᗣᗕ )ᕗ",true,true);}
+    else if((Number(st.astraTrust)||0)<=15){walker.classList.add("paused","angry");showPetMessage(name+" пока обижена и осторожничает…",true,true);}
+    else {const b=document.getElementById("pet-say");if(b){b.textContent="";b.classList.remove("angry");}}
   }
   function updatePetHunger() {
     const now = Date.now();
@@ -2085,88 +2102,89 @@
     updateAstraTrustUI(); save();
   }
   function hitAstra() {
-    const petName=currentPetName();
-    const petState=getCurrentPetState();
-    const now=Date.now();
-    if(now<(petState.hitCooldown||0)) {
-      const sec=Math.ceil((petState.hitCooldown-now)/1000);
-      showPetMessage(petName+" пока не хочет разговаривать...  ("+sec+" сек.)",true,true); return;
-    }
-    petState.hitCooldown=now+30000;
-    petState.ignoreUntil=now+60000;
-    changeAstraTrust(-25);
-    const walker=document.getElementById("pet-walker");
-    if(petMotionTimer)clearTimeout(petMotionTimer);
-    walker.classList.remove("happy","eating","overfed","tired","sleeping","hit-reaction");
-    walker.classList.add("paused","angry","hit-reaction");
-    showPetMessage(petName+" расстроился(ась) и пока не хочет общаться. ",true,true);
-    addAstraDiary(petName+" расстроился(ась) после неприятного взаимодействия.");
-    save();
-    petMotionTimer=setTimeout(()=>{walker.classList.remove("angry","paused","hit-reaction");applyAstraMood();},3500);
+    const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    if(now<(state.hitCooldown||0)){petActionFeedback(name+" всё ещё расстроена…","Мне нужно немного времени, чтобы успокоиться.",true);return;}
+    state.hitCooldown=now+30000;state.ignoreUntil=now+60000;
+    setPetTrustDirect(-25);st.petHunger=Math.max(0,st.petHunger-2);st.petHungerAt=now;
+    st.petFatigue=Math.max(0,st.petFatigue-2);st.petFatigueAt=now;
+    const w=document.getElementById("pet-walker");if(petMotionTimer)clearTimeout(petMotionTimer);
+    w.classList.remove("happy","eating","overfed","tired","sleeping","hugging","playing");
+    w.classList.add("paused","angry","hit-reaction");
+    petActionFeedback(name+" обиделась и не хочет общаться…","Мне неприятно. Пожалуйста, больше так не делай.",true);
+    addAstraDiary(name+" обиделась после неприятного взаимодействия.");save();
+    petMotionTimer=setTimeout(()=>{w.classList.remove("hit-reaction");applyAstraMood();},6000);
   }
 
   function playWithPet() {
-    const petName=currentPetName(),state=getCurrentPetState(),now=Date.now();
-    if(now<(state.ignoreUntil||0)){showPetMessage(petName+" пока хочет побыть одна. ",true,true);return;}
-    if(st.petFatigue<15){showPetMessage(petName+" слишком устала для игры, Давай отдохнём. ",false,true);return;}
-    if(st.petSleepUntil>now){showPetMessage(petName+" сейчас спит. ",false,true);return;}
-    const games=["Ты покатала мячик, а "+petName+" весело побежала за ним! ","Вы поиграли в прятки. "+petName+" нашла тебя первой! ","Вы ловили воображаемые звёздочки. "+petName+" была в восторге! ⭐"];
-    const trait=(st.petTraits||{})[st.companionId]||st.petTrait;
-    st.petFatigue=Math.max(0,st.petFatigue-(trait==="playful"?6:9));st.petFatigueAt=now;
-    addAstraBond(trait==="playful"?4:2);changeAstraTrust(3);addAstraDiary("Вы поиграли вместе. "+petName+" отлично провела время!");
-    const walker=document.getElementById("pet-walker");
-    if(petMotionTimer)clearTimeout(petMotionTimer);
-    walker.classList.remove("paused","angry","eating","happy","hugging","overfed","tired","sleeping");walker.classList.add("playing");
-    showPetMessage(games[Math.floor(Math.random()*games.length)]);
-    updatePetFatigueUI();save();petMotionTimer=setTimeout(resetAstraWalk,2400);
+    const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    if(now<(state.ignoreUntil||0)||state.overfedUntil>now){petActionFeedback(name+" пока не хочет играть…","Давай сначала помиримся.",true);return;}
+    if(st.petFatigue<15||st.petSleepUntil>now){petActionFeedback(name+" слишком устала для игры. Нужен отдых.","Я устала… Давай немного поспим.");return;}
+    const lines=["Поймали звёздочку! Было весело! ⭐","Давай ещё раз! Я почти выиграла!","Ура, как здорово играть вместе!"];
+    st.petFatigue=Math.max(0,st.petFatigue-9);st.petFatigueAt=now;
+    st.petHunger=Math.max(0,st.petHunger-3);st.petHungerAt=now;
+    setPetTrustDirect(3);addAstraBond(3);addAstraDiary("Вы весело поиграли вместе с "+name+".");
+    const w=document.getElementById("pet-walker");if(petMotionTimer)clearTimeout(petMotionTimer);
+    w.classList.remove("paused","angry","eating","happy","hugging","overfed","tired","sleeping","hit-reaction");w.classList.add("playing");
+    const line=lines[Math.floor(Math.random()*lines.length)];
+    petActionFeedback(line,line);
+    petMotionTimer=setTimeout(resetAstraWalk,2400);
   }
   function napWithPet() {
-    const petName=currentPetName(),now=Date.now();
-    if(st.petSleepUntil>now){showPetMessage(petName+" уже дремлет рядом с тобой. ",false,true);return;}
-    st.petSleepUntil=now+60000;st.petFatigue=Math.min(100,st.petFatigue+20);st.petFatigueAt=now;
-    const walker=document.getElementById("pet-walker");
+    const name=currentPetName(),now=Date.now();
+    if(st.petSleepUntil>now){petActionFeedback(name+" уже дремлет на кроватке…","Я уже почти уснула~");return;}
+    st.petSleepUntil=now+60000;st.petFatigue=Math.min(100,Number(st.petFatigue||0)+25);st.petFatigueAt=now;
+    st.petHunger=Math.max(0,st.petHunger-1);st.petHungerAt=now;
+    setPetTrustDirect(2);addAstraBond(1);
+    const scene=document.getElementById("pet-scene"),w=document.getElementById("pet-walker");
     if(petMotionTimer)clearTimeout(petMotionTimer);
-    walker.classList.remove("angry","eating","happy","hugging","playing","overfed","tired");walker.classList.add("paused","sleeping");
-    showPetMessage(petName+" устроилась рядом и сладко задремала… ",false,true);
-    addAstraDiary(petName+" немного поспала рядом с тобой.");updatePetFatigueUI();save();
-    petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;resetAstraWalk();save();},60000);
+    scene.classList.add("bedtime");
+    w.classList.remove("angry","eating","happy","hugging","playing","overfed","tired","hit-reaction");
+    w.classList.add("paused","sleeping");
+    petActionFeedback(name+" уютно устроилась на мягкой кроватке и заснула…","Спокойной ночи… Мне так уютно на кроватке. 💤");
+    addAstraDiary(name+" сладко поспала на своей кроватке.");
+    petMotionTimer=setTimeout(()=>{st.petSleepUntil=0;scene.classList.remove("bedtime");w.classList.remove("sleeping");applyAstraMood();save();},60000);
   }
 
+
+  function setPetTrustDirect(delta) {
+    const before=Math.max(0,Math.min(100,Number(st.astraTrust)||0));
+    st.astraTrust=Math.max(0,Math.min(100,before+(Number(delta)||0)));
+    updateAstraTrustUI();
+    save();
+  }
+  function petActionFeedback(message, chatMessage, angry=false) {
+    updatePetHungerUI(); updatePetFatigueUI(); updateAstraTrustUI();
+    showPetMessage(message,angry,true);
+    const status=document.getElementById("astra-chat-status");
+    if(status) status.textContent=currentPetName()+" отреагировал(а) на твоё действие";
+    if(typeof addAstraBubble==="function") addAstraBubble(chatMessage,"pet");
+    save();
+  }
   function petMascot() {
-    const petName=currentPetName();
-    const petState=getCurrentPetState();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не хочет, чтобы её трогали... ",true,true);return;}
-    st.worldPetActions = (st.worldPetActions || 0) + 1;
-    addAstraBond(2);
-    changeAstraTrust(4);
-    addAstraDiary("Вы провели время вместе: "+petName+" получила ласку и стала немного счастливее.");
-    localStorage.setItem("gs_v9_" + UID, JSON.stringify(st));
-    const walker = document.getElementById("pet-walker");
-    if (getCurrentPetState().overfedUntil > Date.now()) { showPetMessage(petName+" обиделась и пока не хочет общения ", true, true); return; }
-    if (petMotionTimer) clearTimeout(petMotionTimer);
-    walker.classList.remove("eating", "happy", "overfed", "tired", "sleeping");
-    walker.classList.add("paused", "happy");
-    showPetMessage(petName+" приятно! Спасибо за ласку ");
-    if (Date.now() - st.lastPet >= 3600000) {
-      st.lastPet = Date.now(); st.stars += 2; addXP(8); save();
-      showPetMessage("Спасибо за внимание!  +2 ⭐ +8 XP", true);
-    }
-    petMotionTimer = setTimeout(resetAstraWalk, 1900);
+    const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    if(now<(state.ignoreUntil||0)||state.overfedUntil>now){petActionFeedback(name+" пока не хочет, чтобы её трогали…","Я пока не готова к ласке.",true);return;}
+    st.worldPetActions=(st.worldPetActions||0)+1;
+    st.petHunger=Math.max(0,st.petHunger-1);st.petHungerAt=now;
+    st.petFatigue=Math.min(100,st.petFatigue+1);st.petFatigueAt=now;
+    setPetTrustDirect(4);addAstraBond(2);addAstraDiary("Ты погладила "+name+". Ей стало приятно.");
+    const w=document.getElementById("pet-walker");if(petMotionTimer)clearTimeout(petMotionTimer);
+    w.classList.remove("angry","eating","overfed","tired","sleeping","hugging","playing","hit-reaction");
+    w.classList.add("paused","happy");
+    petActionFeedback(name+" довольно мурлычет от ласки ♡","Мрр~ продолжай, мне очень приятно!");
+    if(Date.now()-(st.lastPet||0)>=3600000){st.lastPet=Date.now();st.stars+=2;addXP(8);save();}
+    petMotionTimer=setTimeout(resetAstraWalk,1900);
   }
 
   function hugAstra() {
-    const petName=currentPetName();
-    const petState=getCurrentPetState();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока не готова к объятиям... ",true,true);return;}
-    addAstraBond(3);
-    changeAstraTrust(5);
-    addAstraDiary("Ты нежно обняла "+petName+", Ей стало тепло и спокойно. ");
-    save();
-    const walker=document.getElementById("pet-walker");
-    if(petMotionTimer)clearTimeout(petMotionTimer);
-    walker.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping","playing","hugging");
-    walker.classList.add("paused","hugging");
-    showPetMessage("Обнимашкии! Мне так хорошо ");
+    const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    if(now<(state.ignoreUntil||0)||state.overfedUntil>now){petActionFeedback(name+" пока не готова к объятиям…","Дай мне немного времени, пожалуйста.",true);return;}
+    st.petHunger=Math.max(0,st.petHunger-1);st.petHungerAt=now;
+    st.petFatigue=Math.min(100,st.petFatigue+3);st.petFatigueAt=now;
+    setPetTrustDirect(5);addAstraBond(3);addAstraDiary("Ты обняла "+name+". Ей стало тепло и спокойно.");
+    const w=document.getElementById("pet-walker");if(petMotionTimer)clearTimeout(petMotionTimer);
+    w.classList.remove("paused","angry","eating","happy","overfed","tired","sleeping","playing","hit-reaction");
+    w.classList.add("paused","hugging");
+    petActionFeedback("Обнимашки! Мне так спокойно рядом с тобой ♡","Я тебя обнимаю в ответ! 💗");
     petMotionTimer=setTimeout(resetAstraWalk,2200);
   }
 
@@ -2183,43 +2201,24 @@
   }
 
   function feedAstra() {
-    const petName=currentPetName();
-    const petState=getCurrentPetState();
-    const now = Date.now();
-    if(Date.now()<(petState.ignoreUntil||0)){showPetMessage(petName+" пока обижена, Дай немного времени... ",true,true);return;}
-    if (petState.overfedUntil > now) {
-      const minutes = Math.ceil((petState.overfedUntil - now) / 60000);
-      showPetMessage("Я ещё обижена!  (" + minutes + " мин.)", true, true);
-      return;
-    }
-    // Кормление всегда радует питомца: высокий уровень сытости сам по себе не повод злиться.
-    addAstraDiary("Ты покормила "+petName+", и она благодарно замурлыкала.");
-    changeAstraTrust(3);
-    st.petHunger = Math.min(100, st.petHunger + 35);
-    st.petHungerAt = now;
-    st.petFatigue = Math.min(100, st.petFatigue + 5);
-    st.petFatigueAt = now;
-    save();
-    const scene = document.getElementById("pet-scene");
-    const walker = document.getElementById("pet-walker");
-    const food = document.getElementById("pet-food");
-    if(food) food.textContent = "🍎";
-    if (petMotionTimer) clearTimeout(petMotionTimer);
-    scene.classList.remove("feeding");
-    walker.classList.remove("angry", "happy", "eating", "overfed", "tired", "sleeping");
-    walker.classList.add("paused", "eating");
-    void scene.offsetWidth;
-    scene.classList.add("feeding");
-    showPetMessage("Лови! ");
-    petMotionTimer = setTimeout(() => {
-      scene.classList.remove("feeding");
-      walker.classList.remove("eating");
-      if(food) food.textContent = "";
-      walker.classList.add("happy");
-      showPetMessage("Ням! Спасибо за вкусняшку! :3");
-      updatePetHungerUI(); updatePetFatigueUI();
-      petMotionTimer = setTimeout(resetAstraWalk, 1500);
-    }, 1200);
+    const name=currentPetName(),state=getCurrentPetState(),now=Date.now();
+    if(now<(state.ignoreUntil||0)||state.overfedUntil>now){petActionFeedback(name+" пока обижена и не хочет есть…","Я пока не готова принимать угощение.",true);return;}
+    st.petHunger=Math.min(100,Number(st.petHunger||0)+35);st.petHungerAt=now;
+    st.petFatigue=Math.min(100,Number(st.petFatigue||0)+5);st.petFatigueAt=now;
+    setPetTrustDirect(3);addAstraBond(2);addAstraDiary("Ты покормила "+name+". Она довольно замурлыкала.");
+    const scene=document.getElementById("pet-scene"),w=document.getElementById("pet-walker"),food=document.getElementById("pet-food");
+    if(petMotionTimer)clearTimeout(petMotionTimer);
+    if(food){food.textContent="🍰  🥣";food.style.opacity="1";}
+    scene.classList.remove("feeding");w.classList.remove("angry","happy","overfed","tired","sleeping","hugging","playing","hit-reaction");
+    w.classList.add("paused","eating");void scene.offsetWidth;scene.classList.add("feeding");
+    petActionFeedback("Лови вкусняшку! 🍰","Ура, вкусняшка! Я уже проголодалась~");
+    petMotionTimer=setTimeout(()=>{
+      scene.classList.remove("feeding");w.classList.remove("eating");
+      if(food){food.textContent="🍓";food.style.opacity="1";food.classList.add("pet-food-served");}
+      w.classList.add("happy");showPetMessage("Ням-ням! Спасибо, было очень вкусно! ♡");
+      updatePetHungerUI();updatePetFatigueUI();updateAstraTrustUI();save();
+      petMotionTimer=setTimeout(()=>{if(food){food.textContent="";food.classList.remove("pet-food-served");food.style.opacity="";}resetAstraWalk();},2100);
+    },1250);
   }
   setInterval(updatePetHunger, 30000);
   let ASTRA_CHAT_KEY = "gachastar_pet_chat_" + UID + "_" + (st.companionId||"ast");
@@ -3714,6 +3713,17 @@
   updatePetHunger();
   setInterval(updatePetHunger, 60000);
   applyTheme(); save(); initAqua(); updateSpinUI();
+
+  // Надёжная делегация: обработчики остаются рабочими даже после перерисовки карточки.
+  document.addEventListener("click",function(event){
+    const button=event.target&&event.target.closest?event.target.closest("#t-prof .pet-actions [data-pet-action]"):null;
+    if(!button)return;
+    event.preventDefault();event.stopPropagation();
+    const actions={pet:petMascot,hug:hugAstra,feed:feedAstra,hit:hitAstra,play:playWithPet,nap:napWithPet};
+    const run=actions[button.dataset.petAction];if(typeof run==="function")run();
+    const sprite=document.getElementById("pet-sprite");
+    if(sprite){sprite.classList.remove("pet-action-bounce");void sprite.offsetWidth;sprite.classList.add("pet-action-bounce");setTimeout(()=>sprite.classList.remove("pet-action-bounce"),650);}
+  },true);
 </script>
 </body>
 </html>
