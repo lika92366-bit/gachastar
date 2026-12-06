@@ -1154,10 +1154,17 @@ body{padding:64px 12px 82px!important}
 #t-ship .chat-box,#t-pvp .chat-box{background:rgba(17,12,19,.9)!important;border:1px solid rgba(255,185,205,.11)!important;border-radius:17px!important;color:#f4e8ed}
 #t-ship .inp,#t-pvp .inp,#t-pvp input.inp{background:linear-gradient(145deg,#24151f,#17131a)!important;border:1px solid rgba(255,170,195,.15)!important;border-radius:14px!important;color:#fff!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.22)!important}
 #t-ship .inp::placeholder,#t-pvp .inp::placeholder{color:#a9949f!important}
-#t-ship .ship-send-btn,#t-pvp .bet-row>.btn{width:43px!important;min-width:43px!important;height:43px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:linear-gradient(180deg,#f47e9e,#b52a59)!important;border:1px solid rgba(255,190,207,.25)!important;box-shadow:0 5px 13px rgba(193,36,86,.23),inset 0 1px 0 #ffffff35!important;font-size:19px!important}
+#t-ship .ship-send-btn,#t-pvp #arena-chat-row>.btn{width:43px!important;min-width:43px!important;height:43px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:linear-gradient(180deg,#f47e9e,#b52a59)!important;border:1px solid rgba(255,190,207,.25)!important;box-shadow:0 5px 13px rgba(193,36,86,.23),inset 0 1px 0 #ffffff35!important;font-size:19px!important}
 #t-pvp #chest-arena{background:rgba(45,19,33,.96)!important;border:1px solid rgba(255,185,205,.13)!important;border-radius:19px!important}
 #t-pvp #ch-0,#t-pvp #ch-1,#t-pvp #ch-2{background:linear-gradient(145deg,#472035,#241522)!important;border:1px solid rgba(255,185,205,.16)!important;border-radius:15px!important}
 @media(max-width:360px){#t-ship #ship-room-list .item{gap:7px;padding:9px}#t-ship #ship-room-list .item .btn{padding:8px 9px!important;font-size:9px!important}}
+
+
+/* PvP submodes are separate views, never stacked together */
+#t-pvp .pvp-mode-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 11px}
+#t-pvp .pvp-mode-btn{min-width:0;padding:9px 5px;border-radius:13px;border:1px solid rgba(255,185,205,.1);background:rgba(255,255,255,.04);color:#cdb9c2;font-size:10px;font-weight:800;line-height:1.2}
+#t-pvp .pvp-mode-btn.active{background:linear-gradient(145deg,rgba(190,48,91,.38),rgba(83,24,49,.52));border-color:rgba(255,157,187,.28);color:#ffeaf0;box-shadow:inset 0 1px 0 #ffffff12,0 4px 12px #0003}
+#t-pvp .pvp-mode-panel[hidden]{display:none!important}
 
 </style>
 </head>
@@ -1373,6 +1380,12 @@ body{padding:64px 12px 82px!important}
 
   <div id="t-pvp" class="tab">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
+    <div class="pvp-mode-nav" role="tablist" aria-label="Режимы арены">
+      <button type="button" class="pvp-mode-btn active" data-pvp-mode="chests" onclick="switchPvpMode('chests')">Сундуки</button>
+      <button type="button" class="pvp-mode-btn" data-pvp-mode="slot" onclick="switchPvpMode('slot')">Автомат удачи</button>
+      <button type="button" class="pvp-mode-btn" data-pvp-mode="chat" onclick="switchPvpMode('chat')">Чат арены</button>
+    </div>
+    <section id="pvp-mode-chests" class="pvp-mode-panel">
     <div class="card">
       <div class="title"> СУНДУКИ С ЛОВУШКОЙ (PVP)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px;">Спрячь бомбу в один из 3 сундуков или разминируй чужой!</p>
@@ -1391,7 +1404,8 @@ body{padding:64px 12px 82px!important}
       </div>
       <div id="pvp-list"></div>
     </div>
-
+    </section>
+    <section id="pvp-mode-slot" class="pvp-mode-panel" hidden>
     <div class="card">
       <div class="title"> АВТОМАТ УДАЧИ (СЛОТ 777)</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);">3 одинаковых героя = Джекпот ×5! (Ставка 20 ⭐)</p>
@@ -1403,15 +1417,17 @@ body{padding:64px 12px 82px!important}
       <p id="slot-res" style="text-align:center;font-size:12px;color:var(--gold);min-height:16px;"></p>
       <button class="btn" id="slot-btn" onclick="playSlot()"> Крутить слот (20 ⭐)</button>
     </div>
-
+    </section>
+    <section id="pvp-mode-chat" class="pvp-mode-panel" hidden>
     <div class="card">
       <div class="title"> ЖИВОЙ ЧАТ АРЕНЫ</div>
       <div class="chat-box" id="chat-box">Загрузка сообщений...</div>
-      <div class="bet-row" style="margin-bottom:0;">
+      <div class="bet-row" id="arena-chat-row" style="margin-bottom:0;">
         <input type="text" id="chat-inp" class="inp" maxlength="70" placeholder="Написать игрокам...">
         <button class="btn btn-s" aria-label="Отправить сообщение" onclick="sendChat()">➤</button>
       </div>
     </div>
+    </section>
   </div>
   <div id="t-fish" class="tab">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
@@ -1562,7 +1578,7 @@ body{padding:64px 12px 82px!important}
         <div class="games-heading-subtitle">Выбери свой режим</div>
       </div>
       <div class="games-feature-list">
-        <button class="games-feature" onclick="go('pvp')">
+        <button class="games-feature" onclick="go('ship')">
           <span class="games-icon games-icon-large">⚔️</span>
           <span class="games-copy"><small>АРЕНА</small><b>PvP-битва</b><em>Сундуки и ловушки</em></span>
           <span class="games-arrow">›</span>
@@ -2944,7 +2960,7 @@ body{padding:64px 12px 82px!important}
   }
   function updateShipOptOutUI() {
     const b = document.getElementById("ship-optout-btn");
-    if (b) b.innerText = st.shipOptOut ? " Не добавлять меня в шипы: ВКЛ." : " Не добавлять меня в шипы: выкл.";
+    if (b) { b.innerText = "Не добавлять меня в шипы"; b.setAttribute("aria-pressed", String(!!st.shipOptOut)); }
   }
   function toggleShipOptOut() {
     st.shipOptOut = !st.shipOptOut;
@@ -4038,6 +4054,22 @@ body{padding:64px 12px 82px!important}
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function switchPvpMode(mode) {
+    const allowed = ["chests","slot","chat"];
+    if (!allowed.includes(mode)) mode = "chests";
+    allowed.forEach(key => {
+      const panel = document.getElementById("pvp-mode-" + key);
+      if (panel) panel.hidden = key !== mode;
+      const button = document.querySelector('.pvp-mode-btn[data-pvp-mode="' + key + '"]');
+      if (button) {
+        button.classList.toggle("active", key === mode);
+        button.setAttribute("aria-selected", String(key === mode));
+      }
+    });
+    if (mode === "chat") loadChat();
+    if (mode === "chests") loadPvp();
+  }
+
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
@@ -4051,7 +4083,7 @@ body{padding:64px 12px 82px!important}
     const parentTab = ({pvp:"activity",ship:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",staff:"more",characters:"more",minigames:"activity",clubs:"activity",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
-    if (id === "pvp") { loadPvp(); loadChat(); }
+    if (id === "pvp") { switchPvpMode("chests"); loadPvp(); loadChat(); }
     if (id === "ship") { activeShipRoomId=""; loadShipRooms(); }
     if (id === "top") loadTop();
     if (id === "staff") { /* список команды статический */ }
