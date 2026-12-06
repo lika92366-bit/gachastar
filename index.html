@@ -68,6 +68,13 @@
     .achievement-item .achievement-meta { color:var(--muted);font-size:10px;line-height:1.35; }
     .achievement-item .achievement-reward { color:#ffd166;font-weight:bold;font-size:10px; }
     .achievement-item button { margin-top:auto; }
+    .achievement-pop{position:fixed;z-index:10002;top:16px;left:50%;transform:translate(-50%,-18px) scale(.96);width:calc(100% - 28px);max-width:380px;padding:15px 16px;border:2px solid #f00;border-radius:17px;background:#050000;color:#fff;text-align:center;box-shadow:0 0 25px #f006;animation:achievementPop .35s ease-out forwards}
+    .achievement-pop-title{color:#ff3333;font-size:16px;font-weight:800;margin-bottom:6px}
+    .achievement-pop-desc{font-size:12px;line-height:1.4;margin:7px 0}
+    .achievement-pop-reward{color:#ffd166;font-size:13px;font-weight:bold;margin:8px 0}
+    .achievement-pop-close{position:absolute;right:9px;top:7px;border:0;background:transparent;color:#ff7777;font-size:20px;padding:2px 6px}
+    @keyframes achievementPop{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+
 
     .nav { position: fixed; bottom: 0; left: 0; right: 0; min-height: 68px; box-sizing: border-box; background: #000; display: flex; justify-content: space-around; align-items: stretch; padding: 5px 4px calc(5px + env(safe-area-inset-bottom)); border-top: 2px solid #ff0000; z-index: 100; }
     .nav button { background: none; border: 0; border-radius: 9px; color: #ff6666; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; flex: 1 1 20%; min-width: 0; min-height: 54px; padding: 8px 2px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(255,0,0,.18); }
@@ -1185,6 +1192,7 @@
     updateAstraTrustUI();
     renderNewFeatures();
     renderAchievements();
+    renderAchievementPopup();
     renderMysteryGift();
     renderAstraExtras();
 
@@ -2317,13 +2325,23 @@
     {id:"style",name:"Стильный профиль",desc:"Открой 2 элемента оформления",goal:2,reward:25,progress:()=>st.ownedFrames.length+st.ownedProfileBgs.length},
     {id:"star_holder",name:"Запас звёзд",desc:"Накопи 500 звёзд на балансе",goal:500,reward:20,progress:()=>st.stars}
   ];
+  function renderAchievementPopup() {
+    let pop=document.getElementById("achievement-pop");
+    if(!pop){pop=document.createElement("div");pop.id="achievement-pop";pop.className="achievement-pop";pop.style.display="none";document.body.appendChild(pop);}
+    const claims=Array.isArray(st.achievementClaims)?st.achievementClaims:[];
+    const ready=GACHASTAR_ACHIEVEMENTS.find(a=>!claims.includes(a.id)&&Number(a.progress())>=a.goal);
+    if(!ready){pop.style.display="none";return;}
+    pop.style.display="block";
+    pop.innerHTML='<button class="achievement-pop-close" aria-label="Закрыть" onclick="dismissAchievementPopup()">×</button><div style="font-size:25px;margin-bottom:4px">🏆</div><div class="achievement-pop-title">НОВОЕ ДОСТИЖЕНИЕ!</div><b>'+ready.name+'</b><div class="achievement-pop-desc">'+ready.desc+'</div><div class="achievement-pop-reward">Награда: +'+ready.reward+' ⭐</div><button class="btn" style="width:100%" onclick="claimAchievement(\''+ready.id+'\')">Забрать</button>';
+  }
+  function dismissAchievementPopup(){const pop=document.getElementById("achievement-pop");if(pop)pop.style.display="none";}
   function renderAchievements() {
     const box=document.getElementById("badges-list");if(!box)return;
     const claims=Array.isArray(st.achievementClaims)?st.achievementClaims:[];
     box.innerHTML=GACHASTAR_ACHIEVEMENTS.map(a=>{
       const value=Math.max(0,Number(a.progress())||0),done=value>=a.goal,claimed=claims.includes(a.id);
       const progress=Math.min(value,a.goal);
-      return '<div class="achievement-item '+(done?'':'locked')+'"><b>'+(done?'★ ':'')+a.name+'</b><span class="achievement-meta">'+a.desc+'</span><span class="achievement-meta">Прогресс: '+progress+' / '+a.goal+'</span><span class="achievement-reward">Награда: +'+a.reward+' ⭐</span><button class="btn btn-s" '+(!done||claimed?'disabled':'onclick="claimAchievement(\''+a.id+'\')"')+'>'+(claimed?'Получено':done?'Забрать':'В процессе')+'</button></div>';
+      return '<div class="achievement-item '+(done?'':'locked')+'"><b>'+(done?'★ ':'')+a.name+'</b><span class="achievement-meta">'+a.desc+'</span><span class="achievement-meta">Прогресс: '+progress+' / '+a.goal+'</span><span class="achievement-reward">'+(claimed?'Получено':done?'Готово к получению: +'+a.reward+' ⭐':'Награда: +'+a.reward+' ⭐')+'</span></div>';
     }).join("");
   }
   function claimAchievement(id) {
