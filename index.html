@@ -105,14 +105,14 @@
     .pet-hunger-track { height:8px; background:#130f26; border-radius:8px; overflow:hidden; margin-top:5px; }
     .pet-hunger-fill { height:100%; width:100%; background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e); transition:width .3s ease; }
     .pet-walker { position:absolute; z-index:2; bottom:0; left:2%; width:180px; height:315px; transition:left .45s ease; animation:astraPatrol 18s ease-in-out infinite; transform-origin:center bottom; }
-    .pet-sprite { width:180px; height:315px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"); background-size:contain; background-position:center bottom; background-repeat:no-repeat; animation:none; }
+    .pet-sprite { width:180px; height:315px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080000217_1.png"); background-size:auto 100%; background-position:center bottom; background-repeat:no-repeat; animation:none; }
     @keyframes astraPatrol { 0% { left:2%; transform:scaleX(1); } 46% { left:calc(98% - 180px); transform:scaleX(1); } 50% { left:calc(98% - 180px); transform:scaleX(-1); } 96% { left:2%; transform:scaleX(-1); } 100% { left:2%; transform:scaleX(1); } }
     @keyframes astraWalkBob { from { transform:translateY(0) rotate(-1deg); } to { transform:translateY(-3px) rotate(1deg); } }
     .pet-walker:not(.paused):not(.eating):not(.happy):not(.hugging):not(.playing) .pet-sprite { animation:astraWalkBob .42s ease-in-out infinite alternate; }
     .pet-walker.paused:not(.angry):not(.overfed):not(.tired):not(.sleeping):not(.eating):not(.happy) .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_080102558_2.png"); }
     .pet-walker.tired .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102557164_1.png"); }
     .pet-walker.sleeping { width:315px; height:180px; left:calc(50% - 157px); bottom:8px; animation:none; }
-    .pet-walker.sleeping .pet-sprite { width:315px; height:180px; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102641782_3.png"); }
+    .pet-walker.sleeping .pet-sprite { width:315px; height:180px; background-size:100% auto; background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102641782_3.png"); }
     .pet-walker.overfed .pet-sprite, .pet-walker.angry .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_102855994_4.png"); }
     .pet-walker.eating .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_175120786_4.png"); }
     .pet-walker.happy .pet-sprite { background-image:url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/ChibiChu_Studio_transparent_20261205_081249974_4.png"); }
@@ -2594,7 +2594,7 @@
     box.innerHTML=available.map(h=>'<button class="pet-switch-btn '+(st.companionId===h.id?'active':'')+'" onclick="selectCompanion(\''+h.id+'\')"><img src="'+h.img+'" alt=""><span>'+h.n+'</span></button>').join("");
     const pet=getCurrentPet(),title=document.getElementById("pet-card-title"),sprite=document.getElementById("pet-sprite"),label=document.getElementById("pet-evolution-label");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
-    if(sprite){if(pet.id==="ast"){sprite.style.removeProperty("background-image");}else{sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';}sprite.style.backgroundSize="contain";sprite.style.backgroundPosition="center bottom";sprite.style.backgroundRepeat="no-repeat";}
+    if(sprite){if(pet.id==="ast"){sprite.style.removeProperty("background-image");sprite.style.backgroundSize="auto 100%";}else{sprite.style.backgroundImage='url("https://raw.githubusercontent.com/lika92366-bit/gachastar/main/'+encodeURIComponent(pet.img)+'")';sprite.style.backgroundSize="contain";}sprite.style.backgroundPosition="center bottom";sprite.style.backgroundRepeat="no-repeat";}
     if(label)label.innerText=pet.n+(pet.id==="ast"?" • обычная форма":" • твой питомец");
     const hungerTitle=document.getElementById("pet-hunger-title"),fatigueTitle=document.getElementById("pet-fatigue-title"),fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
     if(hungerTitle)hungerTitle.innerText="️ Голод "+pet.n;
