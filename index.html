@@ -34,17 +34,24 @@
     .gacha-img-box { width: 150px; height: 150px; margin: 0 auto 10px; border-radius: 18px; border: 3px solid rgba(255,255,255,0.2); overflow: hidden; background: #2a2252; }
     .gacha-img-box img { width: 100%; height: 100%; object-fit: cover; }
     .stats-bar { background: var(--card); border-radius: 12px; padding: 8px; text-align: center; font-size: 12px; margin-bottom: 12px; }
-    .aqua { position: relative; width: 100%; height: 340px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #075985, #0369a1); border: 2px solid #38bdf8; }
-    .rays { position: absolute; inset: 0; height: 150px; background: repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 20px, transparent 20px, transparent 50px); pointer-events: none; }
-    .sand { position: absolute; bottom: 0; left: -5%; width: 110%; height: 28px; background: linear-gradient(180deg, #eab308, #a16207); border-radius: 50% 50% 0 0 / 14px 14px 0 0; z-index: 2; }
-    .dec-item { position: absolute; bottom: 20px; font-size: 32px; z-index: 3; pointer-events: none; }
+    .aqua { position: relative; width: 100%; height: 286px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg,#07394e 0%,#07556a 34%,#087e88 70%,#1b7780 100%); border: 1px solid rgba(133,231,235,.28); box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -18px 30px rgba(0,22,34,.22),0 10px 24px rgba(0,0,0,.22); }
+    .rays { position:absolute;inset:0;height:68%;background:repeating-conic-gradient(from 198deg at 50% -8%,rgba(196,255,247,.11) 0deg,rgba(196,255,247,.035) 7deg,transparent 13deg,transparent 24deg);filter:blur(3px);opacity:.8;pointer-events:none;z-index:1}
+    .aqua-light-glow{position:absolute;inset:-40px 10% auto;height:130px;background:radial-gradient(ellipse,rgba(174,255,241,.22),transparent 68%);filter:blur(12px);z-index:1;pointer-events:none}
+    .sand {position:absolute;bottom:0;left:-5%;width:110%;height:28px;background:linear-gradient(180deg,#e9c46a,#b77932);border-radius:50% 50% 0 0 / 14px 14px 0 0;z-index:6;box-shadow:0 -4px 12px rgba(255,220,132,.12) inset}
+    .sand-pebble{position:absolute;top:7px;width:5px;height:3px;border-radius:50%;background:#ffe5a0;opacity:.65}.pebble-one{left:18%}.pebble-two{left:53%;top:12px}.pebble-three{left:87%;top:8px}
+    .dec-item{position:absolute;bottom:18px;z-index:4;pointer-events:none}
+    .decor-weed{left:3%;width:55px;height:76px}.decor-weed i{position:absolute;bottom:0;width:10px;height:70px;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#145b52,#49b88b);transform-origin:bottom center;box-shadow:inset 2px 0 3px #a0f4be55}.decor-weed i:nth-child(1){left:8px;transform:rotate(-25deg);height:57px}.decor-weed i:nth-child(2){left:22px;transform:rotate(8deg);height:75px}.decor-weed i:nth-child(3){left:34px;transform:rotate(27deg);height:61px}
+    .decor-coral{left:29%;width:58px;height:49px}.decor-coral i{position:absolute;bottom:0;left:23px;width:11px;height:43px;border-radius:8px;background:linear-gradient(90deg,#b94e70,#ff9a9d);transform-origin:bottom}.decor-coral i:after{content:"";position:absolute;top:0;left:-8px;width:25px;height:12px;border-radius:10px;background:#ed8292}.decor-coral i:nth-child(2){height:30px;transform:rotate(-32deg);left:11px}.decor-coral i:nth-child(3){height:35px;transform:rotate(31deg);left:36px}
+    .decor-chest{left:58%;width:45px;height:29px;border-radius:5px;background:linear-gradient(180deg,#e6b75d 0 30%,#81502e 31% 100%);border:2px solid #f1d18a;box-shadow:0 3px 6px #082a2d99}.decor-chest:before{content:"";position:absolute;left:0;right:0;top:7px;height:5px;background:#c78d43;border-top:1px solid #ffe4a0;border-bottom:1px solid #603b28}.decor-chest i{position:absolute;left:18px;top:11px;width:7px;height:8px;border-radius:2px;background:#f9df87}
+    .decor-castle{right:3%;width:65px;height:77px;background:linear-gradient(90deg,#b6c8c0,#e3d8b8);clip-path:polygon(0 100%,0 48%,12% 48%,12% 22%,26% 22%,26% 48%,39% 48%,39% 0,58% 0,58% 48%,73% 48%,73% 26%,88% 26%,88% 48%,100% 48%,100% 100%);filter:drop-shadow(0 4px 5px #052d38aa)}.decor-castle:after{content:"";position:absolute;inset:24px 8px 0;background:repeating-linear-gradient(90deg,transparent 0 10px,#4c8290 10px 14px);opacity:.7}
     .fish { position: absolute; display: flex; flex-direction: column; align-items: center; transition: top 5.5s ease-in-out, left 5.5s ease-in-out; z-index: 5; }
-    .fish-say { background: #fff; color: #130f26; font-weight: bold; padding: 2px 7px; border-radius: 10px; font-size: 10px; margin-bottom: 2px; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
-    .fish b { background: rgba(15, 23, 42, 0.85); padding: 2px 7px; border-radius: 8px; font-size: 10px; margin-bottom: 3px; white-space: nowrap; }
-    .fish-wrap { position: relative; width: 44px; height: 44px; }
-    .fish-wrap img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+    .fish-say{background:rgba(248,253,255,.92);color:#163b49;font-weight:800;padding:3px 7px;border-radius:10px;font-size:10px;margin-bottom:2px;white-space:nowrap;box-shadow:0 3px 9px rgba(0,26,38,.22);border:1px solid rgba(255,255,255,.58)}
+    .fish b{background:rgba(8,31,43,.74);padding:2px 6px;border-radius:8px;font-size:9px;margin-bottom:3px;white-space:nowrap;color:#e4fbf7;border:1px solid rgba(160,239,231,.12);text-shadow:0 1px 2px #001c25}
+    .fish-wrap{position:relative;width:44px;height:44px}
+    .fish-wrap img{width:100%;height:100%;border-radius:50%;border:1px solid rgba(160,245,238,.5);object-fit:cover;box-shadow:0 0 0 3px rgba(67,205,198,.12),0 0 15px rgba(98,245,229,.32)}
     .fish-icon { position: absolute; right: -8px; bottom: 2px; font-size: 14px; }
-    .food-drop { position: absolute; font-size: 22px; z-index: 4; transition: top 1s ease-out; transform: translate(-50%, -50%); }
+    .food-drop{position:absolute;font-size:22px;z-index:7;transition:top 1s ease-out;transform:translate(-50%,-50%)}
+    .aqua-air{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.aqua-air i{position:absolute;bottom:-24px;width:8px;height:8px;border:1px solid rgba(205,255,250,.55);border-radius:50%;background:radial-gradient(circle at 30% 25%,#eaffff99,transparent 65%);box-shadow:inset -1px -1px 2px #d6fffa55;animation:aquaBubble 8s linear infinite}.aqua-air i:nth-child(1){left:12%;animation-delay:-2s}.aqua-air i:nth-child(2){left:25%;width:5px;height:5px;animation-delay:-6s}.aqua-air i:nth-child(3){left:42%;animation-delay:-4s}.aqua-air i:nth-child(4){left:57%;width:6px;height:6px;animation-delay:-1s}.aqua-air i:nth-child(5){left:72%;animation-delay:-5s}.aqua-air i:nth-child(6){left:87%;width:5px;height:5px;animation-delay:-3s}.aqua-air i:nth-child(7){left:34%;animation-delay:-7s}.aqua-air i:nth-child(8){left:94%;animation-delay:-4.5s}@keyframes aquaBubble{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}15%{opacity:.7}100%{transform:translate3d(12px,-330px,0) scale(1.2);opacity:0}}
     .gold-bub { position: absolute; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; z-index: 10; animation: floatUp 6s linear forwards; box-shadow: 0 0 12px #ffd166; }
     @keyframes floatUp { from { bottom: -30px; } to { bottom: 350px; } }
     .hunger-box { background: var(--card2); border-radius: 10px; padding: 8px; margin-bottom: 8px; }
@@ -1166,6 +1173,33 @@ body{padding:64px 12px 82px!important}
 #t-pvp .pvp-mode-btn.active{background:linear-gradient(145deg,rgba(190,48,91,.38),rgba(83,24,49,.52));border-color:rgba(255,157,187,.28);color:#ffeaf0;box-shadow:inset 0 1px 0 #ffffff12,0 4px 12px #0003}
 #t-pvp .pvp-mode-panel[hidden]{display:none!important}
 
+
+/* AQUARIUM — deep sea iOS theme */
+#t-fish .aqua-main-card,#t-fish .aqua-decor-card{background:linear-gradient(145deg,rgba(34,20,34,.95),rgba(17,14,23,.97))!important;border:1px solid rgba(255,190,207,.12)!important;border-radius:24px!important;padding:13px!important;box-shadow:0 10px 25px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035)!important}
+#t-fish .aqua-main-card>.title,#t-fish .aqua-decor-card>.title{color:#fff0f4!important;font-size:14px!important;font-weight:900!important;letter-spacing:.3px;text-align:left!important;margin-bottom:9px!important}
+#t-fish .hunger-box{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,190,207,.09)!important;border-radius:15px!important;padding:8px 10px!important;margin-bottom:8px!important}
+#t-fish .hunger-box span{color:#d8c3cc!important}
+#t-fish .hunger-bar{height:6px!important;background:rgba(0,0,0,.32)!important}
+#t-fish .hunger-fill{background:linear-gradient(90deg,#e84b75,#f5bd68)!important;border-radius:9px}
+#t-fish #fish-status{color:#a8e9df!important;font-size:10px!important;margin:5px 0 8px!important}
+#t-fish .aqua-feed-btn{width:100%;min-height:45px;margin:9px 0 0!important;border-radius:16px!important;background:linear-gradient(180deg,#ffb45e 0%,#ed6a3e 42%,#b72e4f 100%)!important;border:1px solid rgba(255,230,177,.42)!important;box-shadow:0 7px 17px rgba(205,79,51,.25),inset 0 2px 0 rgba(255,255,255,.42)!important;color:#fff!important;font-size:13px!important;font-weight:900!important;text-shadow:0 1px 2px #702b2b}
+#t-fish .aqua-decor-card{margin-top:0!important}
+#t-fish .aqua-decor-card>p{font-size:9px!important;color:#b9a7b0!important;text-align:left!important;margin:0 0 8px!important}
+#t-fish .aqua-decor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#t-fish .aqua-decor-item{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:7px;padding:9px!important;margin:0!important;border-radius:16px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,190,207,.09)!important}
+#t-fish .aqua-decor-copy{display:flex;align-items:center;gap:7px;min-width:0}
+#t-fish .aqua-decor-icon{font-size:21px;flex:0 0 24px}
+#t-fish .aqua-decor-copy b{display:block;color:#f8e9ee!important;font-size:10px;line-height:1.2}
+#t-fish .aqua-decor-copy small{display:block;color:#aa98a1;font-size:8px;line-height:1.2;margin-top:3px}
+#t-fish .aqua-installed{font-size:9px;font-weight:850;color:#9be2d3;background:rgba(67,185,158,.12);border:1px solid rgba(118,224,199,.16);border-radius:9px;padding:5px 7px}
+#t-fish .aqua-buy-btn{width:100%;margin:0!important;padding:7px 8px!important;border-radius:11px!important;background:linear-gradient(180deg,#a83b61,#61213e)!important;border:1px solid rgba(255,190,207,.17)!important;color:#ffeaf0!important;font-size:10px!important}
+#t-fish .fish{z-index:5}
+#t-fish .fish-say{font-size:10px!important;padding:3px 7px!important;max-width:100px;overflow:hidden;text-overflow:ellipsis}
+#t-fish .dec-item{bottom:17px}
+#t-fish .sand{z-index:6}
+@media(max-height:760px){#t-fish .aqua{height:258px}#t-fish .aqua-main-card,#t-fish .aqua-decor-card{padding:11px!important}#t-fish .aqua-decor-item{padding:7px!important}#t-fish .aqua-feed-btn{min-height:41px}}
+@media(max-width:360px){#t-fish .aqua{height:245px}#t-fish .aqua-decor-grid{gap:6px}#t-fish .aqua-decor-item{padding:7px!important}}
+
 </style>
 </head>
 <body>
@@ -1431,7 +1465,7 @@ body{padding:64px 12px 82px!important}
   </div>
   <div id="t-fish" class="tab">
     <button class="games-back-btn" type="button" onclick="go('activity')">← Назад к играм</button>
-    <div class="card">
+    <div class="card aqua-main-card">
       <div class="title"> АКВАРИУМ ГЕРОЕВ</div>
       <div class="hunger-box">
         <div style="display:flex;justify-content:space-between;font-size:11px;">
@@ -1443,17 +1477,19 @@ body{padding:64px 12px 82px!important}
       <p id="fish-status" style="text-align:center;font-size:11px;color:var(--gold);margin-bottom:8px;">Брось корм в воду — рыбки поплывут наперегонки!</p>
       <div class="aqua">
         <div class="rays"></div>
+        <div class="aqua-light-glow"></div>
+        <div class="aqua-air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div id="aqua-decor"></div>
         <div id="aqua-list"></div>
-        <div class="sand"></div>
+        <div class="sand"><span class="sand-pebble pebble-one"></span><span class="sand-pebble pebble-two"></span><span class="sand-pebble pebble-three"></span></div>
       </div>
-      <button class="btn" id="feed-btn" onclick="dropFood()"> Покормить рыбок (+<span id="food-rew">5</span> ⭐)</button>
+      <button class="btn aqua-feed-btn" id="feed-btn" onclick="dropFood()">🍤 Покормить рыбок (+<span id="food-rew">5</span> ⭐)</button>
     </div>
 
-    <div class="card">
+    <div class="card aqua-decor-card">
       <div class="title"> ОБУСТРОЙСТВО АКВАРИУМА</div>
       <p style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px;">Купи декор — он появится на дне и замедлит голод рыбок!</p>
-      <div id="decor-shop"></div>
+      <div id="decor-shop" class="aqua-decor-grid"></div>
     </div>
   </div>
 
@@ -2789,14 +2825,21 @@ body{padding:64px 12px 82px!important}
     save();
   }
   function renderDecor() {
+    const decorMarkup = {
+      weed: '<div class="dec-item decor-weed" aria-label="Водоросли"><i></i><i></i><i></i></div>',
+      coral: '<div class="dec-item decor-coral" aria-label="Кораллы"><i></i><i></i><i></i></div>',
+      chest: '<div class="dec-item decor-chest" aria-label="Сундук сокровищ"><i></i></div>',
+      castle: '<div class="dec-item decor-castle" aria-label="Подводный замок"><i></i><i></i><i></i></div>'
+    };
     document.getElementById("aqua-decor").innerHTML = DECORS.filter(d => st.decors.includes(d.id))
-      .map(d => `<div class="dec-item" style="left:${d.left}">${d.ico}</div>`).join("");
+      .map(d => (decorMarkup[d.id] || '')).join("");
     document.getElementById("decor-shop").innerHTML = DECORS.map(d => {
       const has = st.decors.includes(d.id);
-      return `<div class="item">
-        <div><b>${d.ico} ${d.n}</b><br><span style="font-size:11px;color:var(--muted)">Замедляет голод рыбок</span></div>
-        ${has ? `<span style="color:#10b981;font-size:12px;font-weight:bold;">Установлено </span>` :
-          `<button class="btn btn-s" onclick="buyDecor('${d.id}',${d.price})">${d.price} ⭐</button>`}
+      const icon = {weed:"🌿",coral:"🪸",chest:"🧰",castle:"🏰"}[d.id] || "✦";
+      return `<div class="item aqua-decor-item">
+        <div class="aqua-decor-copy"><span class="aqua-decor-icon">${icon}</span><div><b>${d.n}</b><small>Замедляет голод рыбок</small></div></div>
+        ${has ? `<span class="aqua-installed">✓ Установлено</span>` :
+          `<button class="btn btn-s aqua-buy-btn" onclick="buyDecor('${d.id}',${d.price})">${d.price} ⭐</button>`}
       </div>`;
     }).join("");
   }
@@ -2828,6 +2871,22 @@ body{padding:64px 12px 82px!important}
     }).join("");
   }
 
+  function showAquaBubbles(ids, winnerId) {
+    st.unl.forEach(id => {
+      const say = document.getElementById("say-" + id);
+      if (say && !fishSay[id]) say.style.display = "none";
+    });
+    const candidates = ids.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    candidates.forEach(id => {
+      const say = document.getElementById("say-" + id);
+      if (!say) return;
+      say.innerText = id === winnerId ? "Ням!" : (Math.random() < .5 ? "кушать хочу" : "где корм?");
+      say.style.display = "block";
+      fishSay[id] = true;
+      setTimeout(() => { say.style.display = "none"; fishSay[id] = false; }, 2400);
+    });
+  }
+
   setInterval(() => {
     const drain = Math.max(0.4, 1.5 - st.decors.length * 0.25);
     st.hunger = Math.max(0, st.hunger - drain);
@@ -2839,12 +2898,10 @@ body{padding:64px 12px 82px!important}
         if (!el) return;
         fishPos[id] = getFreePos(id);
         el.style.top = fishPos[id].t + "%"; el.style.left = fishPos[id].l + "%";
-        if (st.hunger < 45 && Math.random() < 0.45) {
-          say.innerText = Math.random() < 0.5 ? "кушать хочу (" : "где корм? ";
-          say.style.display = "block";
-        } else if (!fishSay[id]) say.style.display = "none";
+        say.style.display = "none";
       });
     }
+    if (!isFeeding && st.hunger < 45 && document.getElementById("t-fish").classList.contains("active") && Math.random() < .65) showAquaBubbles(st.unl.filter(id => !fishSay[id]));
     if (Math.random() < 0.35 && document.getElementById("t-fish").classList.contains("active")) spawnBubble();
   }, 5500);
 
@@ -2880,13 +2937,7 @@ body{padding:64px 12px 82px!important}
       const rew = foodReward(); st.stars += rew; st.hunger = Math.min(100, st.hunger + 35);
       st.champ = winH.n; st.qFeed += 1; addXP(10);
       document.getElementById("fish-status").innerText = ` Первым съел ${winH.n}! (+${rew} ⭐)`;
-      st.unl.forEach(id => {
-        const say = document.getElementById("say-" + id);
-        if (!say) return;
-        say.innerText = id === winnerId ? "Ням! " : "Не успел(";
-        say.style.display = "block"; fishSay[id] = true;
-        setTimeout(() => { say.style.display = "none"; fishSay[id] = false; }, 2500);
-      });
+      showAquaBubbles(st.unl, winnerId);
       save();
     }, 2800);
   }
