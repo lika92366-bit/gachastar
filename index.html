@@ -356,46 +356,38 @@
         <button class="btn btn-s" style="background:#526b8f" onclick="napWithPet()"> Дремать рядом</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
-      <div class="astra-chat">
-        <b id="astra-chat-title" style="color:var(--gold);font-size:13px;"> Поговорить с питомцем</b>
-        <div class="astra-chat-log" id="astra-chat-log" aria-live="polite"><div class="astra-bubble pet">Привет! Давай познакомимся! </div></div>
-        <div class="astra-chat-row">
-          <input id="astra-chat-input" maxlength="500" placeholder="Напиши питомцу..." onkeydown="if(event.key==='Enter')sendAstraMessage()">
-          <button onclick="sendAstraMessage()"></button>
-        </div>
-        <div id="astra-chat-status" style="font-size:10px;color:var(--muted);margin-top:5px;">Питомец ждёт твоё сообщение </div>
-      </div>
+
    </div>
   </div>
   <div id="t-astra" class="tab">
     <div class="card">
-      <div class="title"> МОЯ АСТРА</div>
+      <div class="title"> МОИ ПИТОМЦЫ</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Заботься о ней, укрепляй доверие и открывай новые формы.</p>
     </div>
 
 
     <div class="feature-card">
-      <div class="feature-title"> ДРУЖБА С АСТРОЙ</div>
+      <div class="feature-title"> ДРУЖБА С ПИТОМЦЕМ</div>
       <div style="display:flex;justify-content:space-between;font-size:12px"><b id="bond-level">Уровень 1</b><span id="bond-points" style="color:var(--muted)">0 / 10</span></div>
       <div class="bond-track"><div class="bond-fill" id="bond-fill"></div></div>
       <p id="bond-message" style="font-size:11px;color:var(--muted);text-align:center">Поглаживай Астру, корми её и общайся — ваша дружба будет крепнуть!</p>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> ГАРДЕРОБ АСТРЫ</div>
+      <div class="feature-title"> ГАРДЕРОБ ПИТОМЦА</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Выбирай стиль и аксессуар, Все покупки сохраняются.</p>
       <div id="astra-wardrobe" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> КОМНАТА АСТРЫ</div>
+      <div class="feature-title"> КОМНАТА ПИТОМЦА</div>
       <div class="astra-room-scene room-illustration"><div class="room-window"><i></i></div><div class="room-wall-art">ASTRA’S ROOM</div><div id="astra-room-items" class="room-furniture"><div class="room-piece room-bed"></div><div class="room-piece room-plant"></div></div><div class="world-floor"></div></div>
       <div id="astra-room-shop" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> ИГРОВАЯ КОМНАТА АСТРЫ</div>
+      <div class="feature-title"> ИГРОВАЯ КОМНАТА ПИТОМЦА</div>
       <p style="font-size:11px;color:var(--muted);text-align:center">Выбери игру — откроется отдельное игровое поле, За каждую игру награда раз в день.</p>
       <div class="astra-extra-grid">
         <div class="astra-extra-item"><b> Лови звёзды</b><p>Поймай 5 звёзд на поле!</p><button class="btn btn-s" onclick="openAstraGame('catch')">Начать игру</button></div>
-        <div class="astra-extra-item"><b> Настроение Астры</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
+        <div class="astra-extra-item"><b> Настроение питомца</b><p>Разгадай подсказку.</p><button class="btn btn-s" onclick="openAstraGame('mood')">Начать игру</button></div>
         <div class="astra-extra-item" style="grid-column:1/-1"><b> Проверка памяти</b><p>Запомни символ и найди его после скрытия.</p><button class="btn btn-s" onclick="openAstraGame('memory')">Начать игру</button></div>
       </div>
       <div id="astra-game-screen" class="astra-game-screen" hidden>
@@ -412,7 +404,7 @@
       <div id="companion-collection" class="astra-extra-grid"></div>
       <div class="feature-title" style="font-size:13px;margin-top:14px"> ИСТОРИЯ GACHASTAR</div>
       <div id="astra-story" class="story-panel"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ГОСТЕВЫЕ КОМНАТЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ГОСТЕВЫЕ КОМНАТЫ ПЕРСОНАЖЕЙ</div>
       <p class="feature-hint">Пока доступны комнаты-персонажи для знакомства, не реальные профили игроков.</p>
       <div id="room-visits" class="astra-extra-grid"></div>
       <div id="guest-note" class="world-note">Оставь Астре доброе послание в гостевой книге.</div>
@@ -420,25 +412,25 @@
       <div id="guest-note-list"></div>
       <div class="feature-title" style="font-size:13px;margin-top:14px"> КОЛЛЕКЦИЯ КАРТОЧЕК</div>
       <div id="astra-cards" class="badge-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> КУХНЯ АСТРЫ</div>
-      <p class="feature-hint">Готовь угощения из рецептов и восстанавливай голод Астры.</p>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> КУХНЯ ПИТОМЦА</div>
+      <p class="feature-hint">Готовь угощения из рецептов и восстанавливай голод питомца.</p>
       <div id="astra-kitchen" class="astra-extra-grid"></div>
       <div class="feature-title" style="font-size:13px;margin-top:14px">️ ПОГОДА И ВРЕМЯ</div>
       <div id="astra-weather" class="world-note"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ДРУЗЬЯ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ДРУЗЬЯ ПИТОМЦА</div>
       <p class="feature-hint">Локальный список имён для заметок, Он пока не отправляет приглашения другим игрокам.</p>
       <div class="bet-row"><input id="friend-name-input" class="inp" maxlength="32" placeholder="Имя или @username"><button class="btn btn-s" onclick="addLocalFriend()">Добавить</button></div>
       <div id="astra-friends" class="astra-extra-grid"></div>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> СНЫ АСТРЫ</div>
-      <div id="astra-dream" class="world-note">После отдыха Астра может рассказать сон.</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> СНЫ ПИТОМЦА</div>
+      <div id="astra-dream" class="world-note">После отдыха питомец может рассказать сон.</div>
       <button class="btn btn-s" style="width:100%" onclick="generateAstraDream()">Вспомнить сон</button>
-      <div class="feature-title" style="font-size:13px;margin-top:14px"> ХАРАКТЕР АСТРЫ</div>
+      <div class="feature-title" style="font-size:13px;margin-top:14px"> ХАРАКТЕР ПИТОМЦА</div>
       <div id="astra-traits" class="astra-extra-grid"></div>
       <div class="feature-title" style="font-size:13px;margin-top:14px"> СОБЫТИЕ СЕЗОНА</div>
       <div id="astra-season-event" class="world-note"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> ДЕНЬ РОЖДЕНИЯ ПИТОМЦА</div>
+      <div class="feature-title"> ДЕНЬ РОЖДЕНИЯ СПУТНИКА</div>
       <div id="pet-birthday-info" class="world-note">Скоро праздник!</div>
     </div>
     <div class="feature-card">
@@ -458,8 +450,8 @@
       <div id="pet-photo-album" class="astra-extra-grid"></div>
     </div>
     <div class="feature-card">
-      <div class="feature-title"> ДНЕВНИК АСТРЫ</div>
-      <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты.</p>
+      <div class="feature-title"> ДНЕВНИК ПИТОМЦА</div>
+      <p style="font-size:11px;color:var(--muted);text-align:center">Здесь сохраняются ваши важные моменты с выбранным питомцем.</p>
       <div id="astra-diary"></div>
     </div>
   </div>
@@ -719,7 +711,6 @@
         <button class="hub-btn" onclick="go('astra')"><span>🐾</span><b>Астра</b><small>Питомец и её комнаты</small></button>
         <button class="hub-btn" onclick="go('studio')"><span>📸</span><b>Фотостудия</b><small>Создавай кадры с героями</small></button>
         <button class="hub-btn" onclick="go('bonds')"><span>♡</span><b>Связи персонажей</b><small>Дружба и совместные моменты</small></button>
-        <button class="hub-btn" onclick="go('phone')"><span>▣</span><b>Телефон персонажей</b><small>Их личные переписки</small></button>
       </div>
     </div>
 
@@ -803,8 +794,6 @@
       <div id="bond-history"></div>
     </div>
   </div>
-
-  <div id="t-phone" class="tab"><div class="card"><div class="title">ТЕЛЕФОН ПЕРСОНАЖЕЙ</div><p style="font-size:11px;color:var(--muted);text-align:center">Выбери двух открытых героев и переписывайся от их имени.</p><div class="phone-pair"><select id="phone-first" class="bond-select" onchange="setPhonePair()"></select><select id="phone-second" class="bond-select" onchange="setPhonePair()"></select></div><div id="phone-chat" class="phone-chat"></div><div class="phone-compose"><textarea id="phone-input" maxlength="240" placeholder="Напиши сообщение..."></textarea><button class="btn btn-s" onclick="sendPhoneMessage()">Отправить</button></div><p style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px">После сообщения второй персонаж ответит автоматически.</p></div></div>
 
   <div id="t-shop" class="tab">
     <div class="card">
@@ -905,8 +894,6 @@
     characterBonds: raw.characterBonds && typeof raw.characterBonds === "object" ? raw.characterBonds : {},
     characterBondDaily: raw.characterBondDaily && typeof raw.characterBondDaily === "object" ? raw.characterBondDaily : {},
     characterBondPair: Array.isArray(raw.characterBondPair) ? raw.characterBondPair : [],
-    phonePair: Array.isArray(raw.phonePair) ? raw.phonePair : [],
-    phoneChats: raw.phoneChats && typeof raw.phoneChats === "object" ? raw.phoneChats : {},
     decors: Array.isArray(raw.decors) ? raw.decors : ["weed"],
     fgt: raw.fgt || "luni",
     bp: raw.bp || {},
@@ -2829,48 +2816,13 @@
   }
 
 
-  function phoneChatKey(a,b) { return [a,b].sort().join("__"); }
-  function getPhonePair() {
-    const owned=HEROES.filter(h=>st.unl.includes(h.id)),saved=Array.isArray(st.phonePair)?st.phonePair:[];
-    const a=owned.find(h=>h.id===saved[0])||owned[0],b=owned.find(h=>h.id===saved[1]&&h.id!==a?.id)||owned.find(h=>h.id!==a?.id);
-    return [a,b].filter(Boolean);
-  }
-  function setPhonePair() {
-    const a=document.getElementById("phone-first")?.value,b=document.getElementById("phone-second")?.value;
-    if(!a||!b||a===b)return renderCharacterPhone();
-    st.phonePair=[a,b];save();renderCharacterPhone();
-  }
-  function phoneEscape(value) { return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
-  function renderCharacterPhone() {
-    const first=document.getElementById("phone-first"),second=document.getElementById("phone-second"),chat=document.getElementById("phone-chat");
-    if(!first||!second||!chat)return;
-    const owned=HEROES.filter(h=>st.unl.includes(h.id));
-    if(owned.length<2){first.innerHTML=second.innerHTML="";chat.innerHTML='<div class="phone-msg">Открой ещё одного персонажа, чтобы начать переписку.</div>';return;}
-    const [a,b]=getPhonePair(),options=owned.map(h=>'<option value="'+h.id+'">'+phoneEscape(h.n)+'</option>').join("");
-    first.innerHTML=options;second.innerHTML=options;first.value=a.id;second.value=b.id;
-    const messages=(st.phoneChats||{})[phoneChatKey(a.id,b.id)]||[];
-    chat.innerHTML=messages.length?messages.map(m=>'<div class="phone-msg '+(m.from===a.id?'mine':'')+'"><small>'+phoneEscape(m.name||"Персонаж")+'</small>'+phoneEscape(m.text)+'</div>').join(""):'<div class="phone-msg">Чат пока пустой. Напиши первое сообщение!</div>';
-    chat.scrollTop=chat.scrollHeight;
-  }
-  function sendPhoneMessage() {
-    const [a,b]=getPhonePair(),input=document.getElementById("phone-input");
-    if(!a||!b)return alert("Нужно открыть двух персонажей.");
-    const message=(input?.value||"").trim();if(!message)return;
-    const key=phoneChatKey(a.id,b.id);st.phoneChats=st.phoneChats||{};
-    st.phoneChats[key]=Array.isArray(st.phoneChats[key])?st.phoneChats[key]:[];
-    st.phoneChats[key].push({from:a.id,name:a.n,text:message,date:Date.now()});
-    const replies=["Хаха, правда? Расскажи ещё!","О, я тебя слушаю.","Ахах, вот это новости!","Согласен, звучит интересно.","Подожди, а что было дальше?","Хорошо, давай так и сделаем!","Ты всегда умеешь меня удивить.","Кстати, я тоже об этом думал."];
-    st.phoneChats[key].push({from:b.id,name:b.n,text:replies[Math.floor(Math.random()*replies.length)],date:Date.now()+1});
-    st.phoneChats[key]=st.phoneChats[key].slice(-100);input.value="";save();renderCharacterPhone();
-  }
-
   function go(id, b) {
     const target = document.getElementById("t-" + id);
     if (!target) return;
     document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
     document.querySelectorAll(".nav button").forEach(x => x.classList.remove("active"));
     target.classList.add("active");
-    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more",phone:"more"})[id] || id;
+    const parentTab = ({pvp:"activity",fish:"activity",quest:"activity",top:"more",shop:"more",astra:"more",mailbox:"more",customize:"more",studio:"more",bonds:"more"})[id] || id;
     const navButton = b || document.querySelector('.nav button[data-tab="' + parentTab + '"]');
     if (navButton) navButton.classList.add("active");
     if (id === "pvp") { loadPvp(); loadChat(); loadShipRooms(); }
@@ -2882,7 +2834,6 @@
     if (id === "astra") renderAstraExtras();
     if (id === "studio") renderPhotoStudio();
     if (id === "bonds") renderCharacterBonds();
-    if (id === "phone") renderCharacterPhone();
   }
 
   loadCommunityUpdates();
