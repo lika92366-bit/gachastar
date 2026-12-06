@@ -1956,7 +1956,7 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
         <button class="btn btn-s" type="button" data-pet-action="feed">🍰 Покормить</button>
         <button class="btn btn-s" type="button" data-pet-action="hit">💥 Ударить</button>
         <button class="btn btn-s" type="button" data-pet-action="play">🎮 Играть</button>
-        <button class="btn btn-s" type="button" data-pet-action="nap">💤 Дремать рядом</button>
+        <button class="btn btn-s" type="button" data-pet-action="nap" id="pet-nap-button">💤 Уложить спать Астру</button>
       </div>
       <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px;">Бонус за поглаживание: +10 ⭐ и +15 XP раз в час</div>
 
@@ -4828,6 +4828,8 @@ scroll-margin-top:calc(70px + env(safe-area-inset-top));
     const pet=getCurrentPet();
     const title=document.getElementById("pet-card-title");
     if(title)title.innerText=" ПИТОМЕЦ-ТАЛИСМАН — "+pet.n.toUpperCase();
+    const napButton=document.getElementById("pet-nap-button");
+    if(napButton)napButton.textContent="💤 Уложить спать "+pet.n;
     const hungerTitle=document.getElementById("pet-hunger-title");
     const fatigueTitle=document.getElementById("pet-fatigue-title");
     const fatiguePanelTitle=document.getElementById("pet-fatigue-panel-title");
